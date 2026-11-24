@@ -7,3 +7,12 @@ dist/
 coverage/
 *.tsbuildinfo
 .vite/
+
+# Local tooling / secrets
+opencode.jsonc
+.netlify/
+.wrangler/
+.dev.vars*
+worker-configuration.d.ts
+.agents/
+skills-lock.json

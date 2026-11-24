@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "focus-academy",
+  "compatibility_date": "2026-11-15",
+  // Le Worker ne répond qu'à /api/* ; tout le reste est servi par les fichiers statiques.
+  "main": "./worker/index.ts",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "focus-academy",
+      // Base créée le 24/11/2026 (région WEUR).
+      "database_id": "88f168cc-ae5d-4226-8496-766b1b99cc17",
+      "migrations_dir": "migrations"
+    }
+  ]
+  // Secrets (jamais dans ce fichier) : ADMIN_SETUP_CODE, PAYSTACK_SECRET_KEY.
+  // En local : fichier .dev.vars ; en ligne : `wrangler secret put NOM`.
+}

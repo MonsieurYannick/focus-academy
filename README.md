@@ -1,112 +1,110 @@
 # FOCUS Academy
 
-Plateforme pédagogique React/TypeScript conçue pour la photographie, la vidéo et la post-production. Le dépôt contient le frontend, le modèle PostgreSQL versionné, les règles d’accès Supabase et les fondations des parcours de cours, progression, devoirs, sessions et certificats.
+École de photo et vidéo en ligne : parcours de cours, quiz, exercices, deux labos interactifs et un simulateur de studio en 3D temps réel. Les cours sont réservés aux élèves inscrits (compte obligatoire, code d’invitation ou paiement unique) ; le studio 3D est ouvert à tous en version limitée.
 
-## Déploiement Netlify
+En ligne : https://focus-academy.homilia.workers.dev · Reprise du projet : [CLAUDE.md](CLAUDE.md), [docs/REPRISE.md](docs/REPRISE.md), [docs/JOURNAL.md](docs/JOURNAL.md).
 
-Le projet est une application statique Vite. Aucun backend n’est requis pour utiliser le studio.
+## Comptes, accès et administration
 
-1. Connectez le dépôt à Netlify.
-2. Commande de build : `npm run build`
-3. Dossier de publication : `dist`
-4. Aucune variable d’environnement n’est nécessaire pour le studio.
-5. Pour activer Supabase, ajoutez `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` dans les variables Netlify, puis appliquez la migration. Ces deux variables sont désormais définies dans la section `[build.environment]` de `netlify.toml`.
+- **Compte obligatoire** (e-mail + mot de passe) pour les leçons, quiz, labos et la progression. Le catalogue (titres, programme) reste visible pour donner envie.
+- **Ouvrir l’accès** : code d’invitation (élèves de l’école, gratuit, un code par élève) ou paiement unique : par lien Wave ou virement (l’élève déclare son paiement, l’administration le valide), ou en ligne par Paystack quand la clé est posée. L’administration peut aussi ouvrir ou retirer un accès à la main.
+- **Contenu protégé** : le texte des leçons et les quiz ne sont plus dans le code envoyé au navigateur. Le Worker (`worker/`) les sert aux seuls comptes autorisés ; les quiz sont corrigés par le serveur.
+- **Progression** : enregistrée sur le compte (base Cloudflare D1), donc visible sur tous les appareils et par l’école. L’ancienne progression du navigateur est reprise une fois, à la première connexion.
+- **Administration** (`/admin`) : absente des menus, le serveur répond « introuvable » à tout autre compte. Élèves et progression détaillée, codes d’invitation, paiements (déclarations Wave/virement à valider), prix, lien Wave, RIB, contact, mot de passe provisoire.
+- **Studio gratuit** (sans compte ou sans accès) : 2 missions sur 11, 1 décor sur 5, matériel entrée de gamme et intermédiaire, filigrane sur les photos, pas de sauvegarde de scène. Ces verrous sont dans le navigateur : ils freinent, sans protéger comme le serveur protège les cours.
 
-Le fichier `netlify.toml` et `public/_redirects` gèrent le routage SPA.
+## Cours et labos
 
-## Lancer le frontend
+- **Parcours disponibles** : Photo studio & lumière (17 leçons, 10 quiz), Retouche beauté (11 leçons, 8 quiz), Étalonnage (9 leçons, 6 quiz). Montage vidéo : programme seulement.
+- **Labo retouche** (`/labo/retouche`) : séparation de fréquences, correcteur, dodge & burn.
+- **Labo couleur** (`/labo/couleur`) : scopes, correction primaire et secondaire, Log et LUT, looks, 4 défis.
+- **Progression** : enregistrée sur le compte de l’élève.
+- Les photos chargées dans les labos restent sur l’ordinateur.
 
-Prérequis : Node.js 20.19+ (ou 22.12+) et npm.
+## Studio 3D
+
+- **Personnages réalistes** : 12 modèles humains (femmes et hommes d’âges et d’origines variés, dont une cheffe) avec 18 poses issues de captures de mouvement : debout, assis, au téléphone, avec un casque, en train de parler.
+- **5 décors** : studio cyclorama, table de packshot, salon lifestyle avec fenêtre, cuisine pour la photo culinaire, plateau d’interview vidéo. Chaque décor charge une scène complète, déjà exposée correctement.
+- **Matériel inspiré de modèles réels, de l’entrée de gamme au haut de gamme** :
+  - **Boîtiers (12)** : du Canon EOS 2000D au Hasselblad X2D et à l’ARRI ALEXA Mini LF. Capteur, plage ISO, vitesse de synchro flash, cadences vidéo et bruit sont propres à chaque modèle.
+  - **Objectifs (9)** : du zoom 18–55 d’initiation au 85 mm f/1,4, au macro 100 mm et à une optique cinéma. Ouverture maximale et distance minimale de mise au point sont respectées.
+  - **Lumières (17)** : flash cobra Godox TT600, Godox AD200/AD600, Profoto B10X Plus, D2 et Pro-11, Broncolor Siros ; LED Neewer, Godox, Aputure ; ARRI SkyPanel, Fresnel tungstène, HMI M18 ; lumière d’une fenêtre. La puissance se règle comme sur l’appareil (1/1, 1/2…, ou %).
+- **Objets pour la publicité** : 41 objets.
+  - **Studio** : V-flat, réflecteurs, socles, bloc acrylique, table de packshot.
+  - **Produits** : parfum en verre, canette, cosmétiques, smartphone, casque, basket, montre, bouteilles de vin, appareil argentique.
+  - **Food** : gâteau, croissant, fruits, service à thé.
+  - **Mobilier et déco** : canapé, fauteuil, tables, plantes, lampes.
+- **Sujet personne ou produit** : un produit peut devenir le sujet d’un packshot, posé sur une table ou un socle.
+- **Photométrie réaliste** :
+  - **Distance** : loi du carré inverse.
+  - **Modificateurs** : pertes estimées (une softbox coûte ≈ 2,7 IL par rapport au réflecteur).
+  - **Flash ou continu** : le flash ignore la vitesse sous la synchro, et le rideau devient visible au-delà ; la lumière continue dépend de la vitesse.
+  - **Réflecteurs** : ils renvoient réellement la lumière.
+  - **Verre et métal** : ils reflètent les boîtes à lumière.
+- **Vue photo** : exposition, balance des blancs, profondeur de champ calculée à partir du capteur et de l’objectif, bruit selon l’ISO et le boîtier, noir et blanc.
+- **Mesure et formation** :
+  - **Mesure** : posemètre incident (lecture et ratio par source) et histogramme réel.
+  - **Missions guidées (11)** : exposition, carré inverse, choix de la puissance, Rembrandt, ratio, contre-jour, high-key, fenêtre et réflecteur, packshot de parfum, faible profondeur de champ, vidéo à 180°.
+  - **Schémas d’éclairage (10)**, dont un dédié au verre.
+- **Confort** : planche contact avec téléchargement PNG, annuler/rétablir, sauvegarde automatique dans le navigateur.
+
+Raccourcis clavier : `Espace` déclenche, `1`/`2`/`3` changent de vue, `R` tourne le modèle, `Suppr` retire l’objet sélectionné, `Ctrl+Z`/`Ctrl+Maj+Z` annulent et rétablissent.
+
+Les caractéristiques du matériel sont indicatives : elles n’ont pas encore été contrôlées sur les fiches des constructeurs. Les pertes des modificateurs, le bruit et le rendement des lumières continues sont des estimations, qui servent à comparer les gammes.
+
+## Technique
+
+- Vite + React 19 + TypeScript, Tailwind CSS 4.
+- Three.js via React Three Fiber, drei et @react-three/postprocessing.
+- zustand pour l’état (historique, scène du studio sauvegardée dans le navigateur pour les élèves inscrits).
+- Hébergement : Cloudflare Workers. Les fichiers statiques sont servis directement ; `/api/*` passe par le Worker (`worker/index.ts`), avec une base D1 (`migrations/`).
+- Mots de passe : PBKDF2-SHA256 (100 000 itérations, limite des Workers). Sessions : cookie HttpOnly, seule l’empreinte du jeton est stockée.
+
+Le même modèle photométrique (`src/lib/photometry.ts`, `src/studio/model.ts`) pilote à la fois le posemètre, les missions et l’exposition du rendu. Les tests (`npm test`) vérifient la physique, la calibration de chaque schéma et le fait qu’aucune mission n’est déjà résolue au départ.
+
+Le studio a besoin de WebGL. Si le navigateur ne le fournit pas, l’interface reste utilisable et un message l’explique à la place de la 3D.
+
+## Développement
+
+Prérequis : Node.js 20.19+ (ou 22.12+).
 
 ```sh
 npm install
-npm run dev
+npm run db:local   # crée la base D1 locale (une fois, puis à chaque nouvelle migration)
+npm run dev        # serveur local (runtime Cloudflare et D1 locale inclus)
+npm test           # tests
+npm run build      # types Cloudflare + typecheck + build de production dans dist/
 ```
 
-Ouvrez l’adresse locale affichée par Vite. Sans configuration Supabase, les pages publiques et le simulateur restent utilisables ; les comptes, le catalogue réel, la progression, les remises et les documents indiquent qu’ils ne sont pas configurés. Aucune progression n’est enregistrée dans le stockage local du navigateur.
+Secrets locaux dans `.dev.vars` (ignoré par git) : `ADMIN_SETUP_CODE` (code qui crée le premier compte administrateur à l’inscription, une seule fois) et `PAYSTACK_SECRET_KEY` (vide = paiement fermé).
 
-## Vérifications locales
+## Déploiement sur Cloudflare
 
 ```sh
-npm run typecheck
-npm test
-npm run build
+npx wrangler login   # une seule fois, ouvre le navigateur
+npm run deploy       # build + wrangler deploy
 ```
 
-## Préparer Supabase
+Première mise en ligne des comptes (une seule fois) :
 
-1. Créez un projet Supabase dans votre compte et choisissez la région adaptée à vos apprenants. Le dépôt n’est associé à aucun projet distant.
-2. Copiez `.env.example` vers `.env.local` et renseignez `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` depuis les paramètres API du projet.
-3. N’ajoutez jamais une clé `service_role` ou une clé secrète à une variable `VITE_`.
-4. Appliquez `supabase/migrations/20261027000100_initial_platform.sql` sur un projet de développement/test. Les migrations ne sont pas exécutées depuis le frontend.
-5. Vérifiez le flux d’inscription par e-mail et les URLs de redirection Auth dans le tableau de bord Supabase.
-6. Avec Supabase CLI et une base locale démarrée, générez les types à partir du schéma appliqué (`supabase gen types typescript --local > src/lib/database.types.ts`), puis remplacez le type client provisoire dans `src/lib/supabase.ts` par ces types générés.
-7. Créez le premier profil administrateur depuis un environnement d’administration de confiance après inscription :
-
-```sql
--- Remplacez l’adresse par celle du compte que vous venez de créer.
-update public.profiles p
-set role = 'admin'
-from auth.users u
-where p.id = u.id
-  and u.email = 'admin@example.invalid';
+```sh
+npx wrangler d1 create focus-academy                           # puis recopier l’identifiant dans wrangler.jsonc
+npx wrangler d1 migrations apply focus-academy --remote
+npx wrangler secret put ADMIN_SETUP_CODE                       # code secret du premier compte admin
+npx wrangler secret put PAYSTACK_SECRET_KEY                    # clé secrète Paystack (sk_test_… puis sk_live_…)
 ```
 
-La commande est un exemple à adapter et à exécuter manuellement dans le SQL Editor de votre projet de test. Aucun administrateur par défaut ni mot de passe codé en dur n’est créé.
+Dans le tableau de bord Paystack, l’URL du webhook est `https://<adresse du site>/api/pay/webhook`.
 
-Les comptes suivants s’inscrivent avec le rôle étudiant par défaut. Après avoir créé l’administrateur, un opérateur autorisé peut attribuer d’autres rôles et associations dans le SQL Editor. Adaptez ces exemples aux comptes et IDs existants :
+L’application est publiée comme Worker « focus-academy » (voir `wrangler.jsonc`), à une adresse `*.workers.dev`. On peut ensuite lui associer un domaine personnalisé depuis le tableau de bord Cloudflare.
 
-```sql
--- Promouvoir un compte existant en formateur.
-update public.profiles p
-set role = 'instructor'
-from auth.users u
-where p.id = u.id
-  and u.email = 'formateur@example.invalid';
+## Ressources 3D et licences
 
--- Associer un compte parent à un profil étudiant déjà créé.
-insert into public.guardian_student_links (guardian_id, student_id, linked_by)
-select parent_profile.id, student_profile.id, admin_profile.id
-from auth.users parent_user
-join public.profiles parent_profile on parent_profile.id = parent_user.id and parent_profile.role = 'guardian'
-join auth.users student_user on student_user.email = 'etudiant@example.invalid'
-join public.profiles student_profile on student_profile.id = student_user.id and student_profile.role = 'student'
-join auth.users admin_user on admin_user.email = 'admin@example.invalid'
-join public.profiles admin_profile on admin_profile.id = admin_user.id and admin_profile.role = 'admin'
-where parent_user.email = 'parent@example.invalid';
+- **Personnages** : [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), licence MIT, © 2020 Microsoft. Le texte de la licence est dans `public/assets/people/LICENSE-Rocketbox.txt`. Les textures ont été converties en JPG/PNG 1024 px. Les poses ont été extraites des animations Rocketbox par `scripts/bake-poses.mjs`.
+- **Objets** : [Poly Haven](https://polyhaven.com), licence CC0 (domaine public), voir `public/assets/props/CREDITS.txt`. Leurs dimensions viennent de `scripts/measure-props.mjs`.
+- **Portraits des labos** : [Unsplash](https://unsplash.com/license), auteurs dans `public/assets/retouche/CREDITS.txt`.
+- Les produits (parfum, canette, cosmétiques, smartphone, casque, basket), les accessoires de studio et les décors sont modélisés dans le code.
 
--- Affecter un formateur à une formation.
-insert into public.course_instructors (course_id, instructor_id, assigned_by)
-select c.id, instructor.id, admin_profile.id
-from public.courses c
-join auth.users instructor_user on instructor_user.email = 'formateur@example.invalid'
-join public.profiles instructor on instructor.id = instructor_user.id and instructor.role = 'instructor'
-join auth.users admin_user on admin_user.email = 'admin@example.invalid'
-join public.profiles admin_profile on admin_profile.id = admin_user.id and admin_profile.role = 'admin'
-where c.slug = 'slug-de-la-formation';
-```
+## Suite prévue
 
-Ces opérations ne sont pas exposées comme auto-attribution de rôle dans le navigateur. Vérifiez le nombre de lignes affectées avant de poursuivre.
-
-## Architecture
-
-- `src/ui/` : routes, pages et interface responsive.
-- `src/state/auth.tsx` : session Supabase Auth et chargement du profil.
-- `src/lib/photography.ts` : calculs pédagogiques du simulateur.
-- `src/lib/storage.ts` : validation côté interface et dépôt dans le bucket privé `student-work`.
-- `supabase/migrations/` : schéma versionné, fonctions RPC et politiques RLS.
-- `supabase/config.toml` : valeurs de développement local de Supabase CLI.
-
-Les données pédagogiques ne sont pas inventées ou préchargées : les formations doivent être ajoutées par l’équipe et publiées. Les rôles et les accès sont revérifiés par PostgreSQL/RLS ; l’interface seule n’est pas une frontière de sécurité.
-
-## État des intégrations
-
-- **Auth, base, stockage et sessions :** code prêt à raccorder. Le client est typé sur le schéma Supabase généré (`src/lib/database.types.ts`) et branché via `createClient<Database>` dans `src/lib/supabase.ts`. Le projet distant `jbrnflhhexcemmwaloub` (Supabase, eu-west-1) a eu la migration initiale appliquée, les types générés depuis la base appliquée, et le client branché sur les clés publiques (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`).
-- **Ressources vidéo :** les URL HTTP(S) autorisées s’ouvrent chez leur fournisseur. FOCUS ne télécharge ni ne réhéberge de contenus tiers.
-- **Sessions en direct :** la plateforme stocke date, formateur et lien facultatif ; aucune visioconférence n’est intégrée.
-- **Rapports :** le rapport à l’écran utilise les données autorisées et peut être imprimé/enregistré en PDF depuis le navigateur. Aucun document n’est généré côté serveur.
-- **Certificats :** la migration prévoit une délivrance contrôlée, une révocation et une vérification RPC (`issue_certificate`, `revoke_certificate`, `verify_certificate`) opérationnels avec le schéma appliqué.
-
-## Limites connues
-
-La plateforme a été livrée contre un projet Supabase de démonstration (`jbrnflhhexcemmwaloub`, Postgres 17) : schéma appliqué, types générés et client typé en place. Avant toute donnée réelle, les autorisations doivent être éprouvées avec des comptes de test distincts (admin, formateur, étudiant, tuteur) ; le stockage vidéo volumineux dépend aussi des quotas et limites du forfait Supabase choisi. Le déploiement est publié sur Netlify (`focus-academy-d73ca764`) et reste une instance partagée du domaine public.
+Mise en ligne des comptes (base D1, secrets, Paystack), puis parcours Montage vidéo. Défauts connus et points à vérifier : [docs/REPRISE.md](docs/REPRISE.md).
