@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut. Modèle : **Demande · Changements · Décisions · Vérifié · Non vérifié · Commit/déploiement · Reste**. Ne pas réécrire une ancienne entrée ; ajouter une correction. Heures UTC.
 
+## 25/11/2026 — 18 leçons de plus (session d'enrichissement)
+
+- **Fait par la session d'enrichissement**, à la demande de la personne propriétaire (« approfondis-les ») : commit `320093f`, 18 leçons ajoutées dans les parcours mode, produit, smartphone, réseaux et drone, avec leurs quiz et `catalog.ts` (115 leçons en tout). Aucune migration. Son rapport : 233 tests sur 233, build OK, `npm run deploy` → version `ed8d53ff-d2a1-446c-9007-b7c19d08522a` ; en ligne : accueil 200, leçon sans compte 401, nouveaux titres présents, aucun texte de leçon dans le script client. Détails : `docs/programme-ecole.md`.
+- **Vérifié par moi :** arbre de travail propre, commit présent dans l'historique ; dans ce cas, une seule session a déployé (je n'ai pas déployé en parallèle).
+- **Non vérifié par moi :** le contenu des 18 leçons.
+
 ## 25/11/2026 — Second déploiement (session d'enrichissement) et correction
 
 - **Fait par la session d'enrichissement**, à la demande de la personne propriétaire : `npm run deploy` (221/221, code 0) → version `e23e4007-6e8c-4142-a7cf-2fd2e23adbcf`, quelques minutes après mon déploiement `9109043b…` et sur le même commit de travail `d1f5ba2` : même contenu, version plus récente. Migration 0003 trouvée déjà appliquée en ligne, non réappliquée. Elle a aussi commité `docs/programme-ecole.md` (vérifications en ligne, § « Mise en ligne »).
