@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut. Modèle : **Demande · Changements · Décisions · Vérifié · Non vérifié · Commit/déploiement · Reste**. Ne pas réécrire une ancienne entrée ; ajouter une correction. Heures UTC.
 
+## 25/11/2026 — Second déploiement (session d'enrichissement) et correction
+
+- **Fait par la session d'enrichissement**, à la demande de la personne propriétaire : `npm run deploy` (221/221, code 0) → version `e23e4007-6e8c-4142-a7cf-2fd2e23adbcf`, quelques minutes après mon déploiement `9109043b…` et sur le même commit de travail `d1f5ba2` : même contenu, version plus récente. Migration 0003 trouvée déjà appliquée en ligne, non réappliquée. Elle a aussi commité `docs/programme-ecole.md` (vérifications en ligne, § « Mise en ligne »).
+- **Correction :** l'entrée « Report du travail de la session d'enrichissement » (25/11) indique « Commit/déploiement : aucun » ; c'était vrai au moment de l'écrire, plus maintenant : le travail est commité (`d1f5ba2`) et en ligne (`9109043b…` puis `e23e4007…`).
+- **Leçon :** deux sessions ont déployé presque en même temps. À l'avenir, une seule session déploie ; l'autre la prévient.
+
 ## 25/11/2026 — Mise en ligne des cours enrichis, des nouveaux parcours et des certificats
 
 - **Demande :** « oui mets toujours en ligne, il faut toujours déployer ». Réponse à ma question (certificats dans la base en ligne, déploiement, commit), et consigne durable : déployer chaque changement terminé sans redemander.
