@@ -8,6 +8,7 @@ import { COURSES, hasQuiz } from '../courses/catalog'
 import { QUIZ_PASS } from '../courses/types'
 import type { ProgressData } from '../courses/progress'
 import { NotFoundPage } from '../site/NotFoundPage'
+import { Certificates } from './Certificates'
 
 interface Student {
   id: string; email: string; name: string; role: 'student' | 'admin'; access: Access
@@ -338,6 +339,7 @@ const TABS = [
   { id: 'eleves', label: 'Élèves' },
   { id: 'codes', label: 'Codes d’invitation' },
   { id: 'paiements', label: 'Paiements' },
+  { id: 'certificats', label: 'Certificats' },
   { id: 'reglages', label: 'Réglages' },
 ] as const
 
@@ -358,6 +360,7 @@ export function AdminPage() {
       {tab === 'eleves' && (student ? <StudentDetail id={student} onBack={() => setStudent(null)} /> : <Students onOpen={setStudent} />)}
       {tab === 'codes' && <Invites />}
       {tab === 'paiements' && <Payments />}
+      {tab === 'certificats' && <Certificates />}
       {tab === 'reglages' && <Settings />}
     </div>
   </div>

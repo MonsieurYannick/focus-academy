@@ -1,4 +1,8 @@
-La plupart des étalonnages ratés ne sont pas dus à un manque d’outils, mais à un **mauvais ordre**. Cette leçon vous donne l’ordre qui évite 80 % des images boueuses, trop vertes ou trop orangées.
+La plupart des étalonnages ratés ne sont pas dus à un manque d’outils, mais à un **mauvais ordre**. Cette leçon vous donne l’ordre qui évite la majorité des images boueuses, trop vertes ou trop orangées, et la façon de l’organiser dans un logiciel.
+
+## Pourquoi l’ordre compte
+
+Chaque réglage travaille sur **le résultat du précédent**. Si vous colorez les ombres en bleu avant d’avoir corrigé une dominante jaune, la roue bleue sert d’abord à annuler le jaune : vous croyez styliser, vous corrigez. Puis, quand vous corrigez enfin la balance, votre « style » se transforme en dominante bleue. Chaque retour en arrière défait le travail d’après. L’ordre « corriger, puis styliser » n’est pas une convention : c’est ce qui permet que chaque réglage ait **un seul rôle**.
 
 ## Les sept outils et leur rôle
 
@@ -27,17 +31,36 @@ La plupart des étalonnages ratés ne sont pas dus à un manque d’outils, mais
 **Corriger, puis styliser.** Les étapes 2 à 5 sont de la correction : l’image doit y devenir neutre et saine. Les étapes 6 à 8 sont du style.
 :::
 
+## Le workflow dans DaVinci Resolve : les nœuds
+
+Dans la page **Color** de Resolve, chaque réglage vit dans un **nœud** ; les nœuds s’enchaînent de gauche à droite et chacun reçoit l’image du précédent. C’est la traduction visuelle de l’ordre ci-dessus. Une structure simple et lisible pour débuter :
+
+| Nœud | Rôle | Outils |
+|---|---|---|
+| 1 · Balance | neutraliser la dominante | roues, température/teinte, scopes |
+| 2 · Exposition | noirs, blancs, contraste | roues lift/gamma/gain, courbe |
+| 3 · Couleurs | nettoyer verts, bleus, peau | courbes teinte/saturation, qualificateur |
+| 4 · Peau | protéger ou ajuster le visage | qualificateur + fenêtre, suivi |
+| 5 · Look | l’ambiance | roues, courbe, éventuelle LUT créative |
+| 6 · Finition | vignette, grain | fenêtre, effets |
+
+**Nommez chaque nœud** (clic droit › étiquette). Un nœud = une intention : si un réglage pose problème, vous le désactivez seul (raccourci de désactivation du nœud) et vous voyez immédiatement son effet. Les outils cités ici sont disponibles dans la version gratuite de Resolve ; quelques outils avancés (par exemple le masque automatique « Magic Mask » et la réduction de bruit intégrée) sont réservés à la version Studio payante, d’après les comparatifs consultés.
+
 ## La table de décision : « je veux… donc je touche à… »
+
+Les valeurs ci-dessous sont des **points de départ** issus de la pratique, à ajuster à chaque image et à chaque logiciel :
 
 | Je veux… | Outil principal | Première action |
 |---|---|---|
-| Un fond bleu plus teal | TSL bleu / aqua | teinte bleue négative, teinte aqua négative, puis ombres à 200° |
+| Un fond bleu plus teal | TSL bleu / aqua | teinte bleue négative, teinte aqua négative, puis ombres vers 200° |
 | Des hautes lumières dorées | Color Grading | hautes lumières vers 42–50°, saturation 8–22 |
 | Des verts olive | TSL vert / jaune | teinte verte négative, saturation verte négative |
 | Une peau plus lumineuse | TSL orange | luminance orange +5 à +10, sans augmenter la saturation |
 | Des noirs bleu nuit | Color Grading ombres | ombres 215–230°, saturation 15–30, noirs baissés avec modération |
 | Un effet mat pastel | Courbe + saturation | remonter les noirs, contraste modéré, saturation plus faible |
-| Une lumière chaude sans peau orange | Roue des hautes lumières | hautes lumières à 45°, saturation modérée — pas la balance des blancs |
+| Une lumière chaude sans peau orange | Roue des hautes lumières | hautes lumières vers 45°, saturation modérée — pas la balance des blancs |
+
+Les angles de cette table sont ceux des roues de **Color Grading** de Lightroom (même repère que la roue TSL). Dans Resolve, les roues se poussent à la main, en regardant les scopes : visez la même direction de couleur, pas le même chiffre.
 
 ## Lightroom ↔ Capture One
 
@@ -50,9 +73,26 @@ La plupart des étalonnages ratés ne sont pas dus à un manque d’outils, mais
 | Ombres / hautes lumières colorées | Color Grading | Color Balance 3 voies |
 | Contraste sans saturation | Courbe légère | **Luma Curve** |
 
-Ne copiez pas des valeurs d’un logiciel à l’autre : même intention, rendu différent.
+Ne copiez pas des valeurs d’un logiciel à l’autre : même intention, rendu différent. Sans logiciel payant, **Camera Raw dans Photopea** (Filtre › Camera Raw) pour la photo et **DaVinci Resolve** gratuit pour la vidéo couvrent l’essentiel de ce workflow.
 
 ::labocouleur{panneau="primaire" image="peau-claire-yeux-bleus"}
+
+:::erreurs
+- **Commencer par un preset** : il colore une image non corrigée, et chaque correction ultérieure le déforme.
+- **Tout faire dans un seul nœud** (Resolve) : impossible de savoir quel réglage a abîmé la peau.
+- **Corriger la balance à la fin** : tout le look bascule.
+- **Juger sans pause** : l’œil s’habitue à une dominante en quelques minutes.
+:::
+
+:::atelier{duree="60 min"}
+**Monter son arbre de nœuds.**
+
+1. Installez DaVinci Resolve (gratuit, sous Windows) si ce n’est pas fait, et importez un plan ou une photo.
+2. Dans la page Color, créez les six nœuds en série du tableau, et nommez-les.
+3. Faites chaque étape dans son nœud, scopes ouverts (forme d’onde, parade, vectorscope).
+4. Désactivez les nœuds un par un : décrivez ce que chacun apporte.
+5. Enregistrez cet arbre comme point de départ réutilisable.
+:::
 
 :::exercice
 **Une photo, trois intentions.**

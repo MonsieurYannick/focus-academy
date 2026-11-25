@@ -10,6 +10,10 @@ Un **look** est une intention visuelle : une ambiance, une cohérence entre plus
 
 Une image réussie n’a pas cinq idées à la fois. Choisissez **deux décisions fortes** et gardez les autres discrètes.
 
+### Pourquoi deux décisions, pas cinq
+
+Chaque décision forte attire l’œil. Deux décisions se renforcent (ombres teal + peaux chaudes : elles s’opposent et se mettent en valeur). Cinq décisions se disputent : contraste dur, ombres violettes, hautes lumières vertes, saturation poussée et grain lourd, et le spectateur ne voit plus le sujet. Un look se décrit en **une phrase** : « chaud et doux », « froid et contrasté ». Si votre phrase en compte quatre, enlevez-en.
+
 ## Les recettes à connaître
 
 | Look | Usage | Direction |
@@ -22,7 +26,21 @@ Une image réussie n’a pas cinq idées à la fois. Choisissez **deux décision
 | **Pastel pêche & bleu doux** | beauté, lifestyle | noirs relevés, faible contraste, couleurs tendres |
 | **Olive, crème & terre** | mode, documentaire | verts sourds, bruns, blancs crème |
 
-Les préréglages de l’onglet **Looks** du labo couleur reprennent plusieurs de ces recettes : ce sont des points de départ, pas des résultats.
+Les préréglages de l’onglet **Looks** du labo couleur (Clean luxe, Golden luxe, Teal & orange, Pastel doux, Froid éditorial, Noir & blanc) reprennent plusieurs de ces recettes : ce sont des points de départ, pas des résultats.
+
+### Une recette décortiquée : le clean luxe
+
+1. **Correction** parfaite d’abord : blancs neutres, peau dans la zone.
+2. **Hautes lumières** très légèrement réchauffées (gain vers le jaune-orange, quelques pour cent) : les blancs deviennent crème.
+3. **Ombres** neutres ou à peine froides, **noirs** pas tout à fait bouchés : douceur.
+4. **Contraste** modéré, **saturation** légèrement réduite sauf sur la peau (TSL orange à peine remonté en luminance).
+5. **Contrôle** : la robe blanche est-elle crème, ou jaune ? Si elle est jaune, réduisez le gain.
+
+Deux décisions fortes ici : **blancs crème** et **douceur**. Le reste est discret.
+
+## Le noir et blanc est aussi un look
+
+Passer en noir et blanc n’est pas « retirer la couleur » : c’est **choisir comment chaque couleur devient un gris**. Un mélangeur noir et blanc (ou le TSL en luminance avant désaturation) permet d’éclaircir les orangés pour rendre la peau lumineuse, ou d’assombrir les bleus pour un ciel dramatique. Sur une peau foncée, assombrir les orangés rend vite le visage trop sombre : vérifiez la forme d’onde.
 
 ## Décliner sans repartir de zéro
 
@@ -32,8 +50,10 @@ Sur une série, un look ne se copie pas tel quel : chaque plan a sa lumière.
 - **Ne synchronisez jamais la température et l’exposition** sans vérifier : deux plans sous des LED différentes n’ont pas les mêmes besoins.
 - Gardez **une version naturelle de secours** pour chaque image : le client change souvent d’avis.
 
+Dans Resolve, c’est la raison de la séparation en nœuds : les nœuds de **correction** se règlent plan par plan, le nœud de **look** se partage entre tous les plans (en le copiant, ou avec des groupes de plans).
+
 :::retenir
-- **Deux décisions fortes**, le reste discret.
+- **Deux décisions fortes**, le reste discret, une phrase pour décrire le look.
 - La peau reste crédible dans **tous** les looks : si elle vire, le look est trop fort.
 - Un preset est un point de départ ; l’exposition et la peau se règlent toujours à la main.
 :::
@@ -42,16 +62,27 @@ Sur une série, un look ne se copie pas tel quel : chaque plan a sa lumière.
 
 :::terrain
 **Selon l’événement** :
-- **Mariage** : peaux et blancs avant tout.
+- **Mariage** : peaux et blancs avant tout. Les tenues traditionnelles (kita, bazin brodé, wax) ont des couleurs fortes que les mariés ont choisies : un look ne doit pas les dénaturer.
 - **Shooting mode** : l’intention, le décor et les vêtements doivent raconter la même palette.
 - **Anniversaire** : gardez l’énergie et les couleurs de la décoration, sans rendre les visages fluorescents.
-- **Concert** : respectez l’ambiance LED, mais **isolez et protégez les visages**.
+- **Concert** : respectez l’ambiance LED (souvent très saturée, violette, bleue ou rouge), mais **isolez et protégez les visages**. Sous une LED rouge pure, une peau ne peut pas redevenir neutre : visez une peau lisible, pas « normale ».
 :::
 
 :::erreurs
 - **Appliquer un preset et livrer** sans regarder les peaux.
 - **Saturer pour « faire pro »** : c’est souvent l’inverse.
 - **Changer de look d’une image à l’autre** dans la même série.
+- **Teinter les blancs d’une robe de mariée** au point qu’elle paraisse sale.
+:::
+
+:::atelier{duree="60 min"}
+**Un look en une phrase.**
+
+1. Choisissez une image corrigée du labo (« Lifestyle » ou un portrait).
+2. Écrivez votre look en une phrase de deux mots-clés maximum (« doré et doux »).
+3. Construisez-le avec les roues et le TSL, sans preset.
+4. Comparez avec le préréglage le plus proche du labo : qu’est-ce qui diffère ?
+5. Appliquez votre look à une deuxième image et corrigez ce qui doit l’être : notez les réglages modifiés.
 :::
 
 :::exercice

@@ -6,6 +6,67 @@ const lesson = (id: string, title: string, minutes: number, summary: string): Le
 
 export const COURSES: Course[] = [
   {
+    id: 'fondamentaux',
+    title: 'Fondamentaux de l’image',
+    tagline: 'Lire une image, composer, cadrer, connaître les genres et les styles, choisir son matériel : la base commune de la photo et de la vidéo.',
+    level: 'Débutant',
+    hours: 10,
+    status: 'available',
+    accent: '#7fc8b0',
+    tools: ['Votre appareil ou smartphone', 'Grille des tiers activée'],
+    outcomes: [
+      'Comprendre comment le regard parcourt une image et organiser la hiérarchie',
+      'Utiliser les outils de composition : tiers, symétrie, lignes, cadre, profondeur, espace négatif',
+      'Maîtriser les valeurs de plan, les angles et les formats',
+      'Situer les grands genres et styles de la photo et de la vidéo',
+      'Choisir son matériel selon son métier',
+    ],
+    modules: [
+      { id: 'composition', title: 'Lire et composer une image', summary: 'Le regard, le poids visuel, les outils de composition.', lessons: [
+        lesson('lire-image', 'Comment l’œil lit une image', 25, 'Ce qui attire le regard, le poids visuel et la hiérarchie.'),
+        lesson('composition', 'Les outils de composition', 35, 'Tiers, symétrie, lignes, cadre dans le cadre, profondeur, espace négatif.'),
+      ] },
+      { id: 'cadrage', title: 'Cadrer', summary: 'Valeurs de plan, coupes, angles, formats.', lessons: [
+        lesson('cadrage', 'Valeurs de plan, angles et formats', 30, 'La grammaire du cadrage, commune à la photo et à la vidéo.'),
+      ] },
+      { id: 'styles', title: 'Genres et styles', summary: 'La carte des domaines de l’image.', lessons: [
+        lesson('genres-styles', 'Les genres et les styles', 30, 'Codes, contraintes et marchés de chaque domaine, et comment les explorer.'),
+      ] },
+      { id: 'materiel', title: 'Le matériel et projet', summary: 'Capteurs, montures, objectifs, accessoires ; une série de 12 images.', lessons: [
+        lesson('materiel-photo', 'Le matériel photo en profondeur', 35, 'Capteurs, hybrides, montures, objectifs, accessoires, achat.'),
+        lesson('projet-fondamentaux', 'Projet : une série de 12 images', 180, 'Composition, cadrage et style au service d’un récit.'),
+      ] },
+    ],
+  },
+  {
+    id: 'smartphone',
+    title: 'Photo au smartphone',
+    tagline: 'Tirer le meilleur de son téléphone, éclairer avec presque rien, retoucher sur mobile et gagner ses premiers revenus.',
+    level: 'Débutant',
+    hours: 6,
+    status: 'available',
+    accent: '#ffd36e',
+    tools: ['Votre smartphone', 'Snapseed ou Lightroom mobile (versions gratuites)'],
+    outcomes: [
+      'Comprendre la photographie computationnelle et les réglages de son téléphone',
+      'Éclairer portraits, produits et plats avec la lumière naturelle et des accessoires maison',
+      'Retoucher sur mobile dans le bon ordre et livrer une série cohérente',
+      'Construire une offre payante honnête et rentable',
+    ],
+    modules: [
+      { id: 'bases', title: 'Maîtriser son téléphone et la lumière', summary: 'Réglages, modules, lumière gratuite, sujets courants.', lessons: [
+        lesson('maitriser', 'Maîtriser son smartphone', 30, 'Ce qui se passe dans le téléphone, les modules, les réglages, la prise en main.'),
+        lesson('lumiere-sujets', 'Lumière et sujets au téléphone', 35, 'Fenêtre, ombre ouverte, accessoires maison ; portraits, produits, plats, événements.'),
+      ] },
+      { id: 'retouche', title: 'Retoucher sur mobile', summary: 'Snapseed, Lightroom mobile, série cohérente.', lessons: [
+        lesson('retouche-mobile', 'Retouche et série sur mobile', 30, 'L’ordre de travail, les pièges du téléphone, la cohérence d’une série.'),
+      ] },
+      { id: 'vendre', title: 'Vendre ses images au smartphone', summary: 'Offres, prix, professionnalisme, projet.', lessons: [
+        lesson('vendre-smartphone', 'Une porte d’entrée payante', 30, 'Ce que le téléphone vend bien, les offres, les prix, le projet du pack commerce.'),
+      ] },
+    ],
+  },
+  {
     id: 'photo',
     title: 'Photo studio & lumière',
     tagline: 'Exposer juste, sculpter la lumière, réussir portraits et packshots — avec le studio 3D comme terrain d’entraînement.',
@@ -58,6 +119,101 @@ export const COURSES: Course[] = [
       { id: 'video', title: 'Vers la vidéo & projet final', summary: 'Lumière continue, règle des 180°, et le projet de fin de parcours.', lessons: [
         lesson('video', 'Lumière continue et règle des 180°', 20, 'Ce qui change quand l’image bouge : obturateur, ND et sources continues.'),
         lesson('projet', 'Projet final : une mini-campagne', 60, 'Un portrait, un packshot, une image lifestyle : la même marque, trois images cohérentes.'),
+      ] },
+    ],
+  },
+  {
+    id: 'evenementiel',
+    title: 'Mariage & événements',
+    tagline: 'Couvrir un mariage ivoirien de la dot à la réception, maîtriser la lumière difficile, les concerts, les événements d’entreprise et la livraison.',
+    level: 'Intermédiaire → avancé',
+    hours: 18,
+    status: 'available',
+    accent: '#f08a7e',
+    tools: ['Votre boîtier et un flash cobra', 'Logiciel de développement (Camera Raw dans Photopea, ou équivalent)'],
+    outcomes: [
+      'Comprendre et respecter les cérémonies coutumières, civiles et religieuses',
+      'Préparer un mariage : questionnaire, repérage, liste de plans, matériel sans point de panne',
+      'Exposer en lumière difficile : flash indirect, obturateur traîné, gélatines, soleil de midi',
+      'Diriger une séance couple et des photos de groupe rapides',
+      'Photographier concerts, spectacles et événements d’entreprise',
+      'Trier, développer et livrer une série cohérente dans les délais',
+    ],
+    modules: [
+      { id: 'mariage', title: 'Le mariage ivoirien et sa préparation', summary: 'Cérémonies, familles, respect, organisation.', lessons: [
+        lesson('mariage-ivoirien', 'Comprendre le mariage ivoirien', 30, 'Dot, civil, religieux, réception : ce que vous photographiez et pour qui.'),
+        lesson('preparation', 'Préparer un mariage', 35, 'Questionnaire, repérage, liste de plans, matériel et équipe.'),
+      ] },
+      { id: 'lumiere', title: 'La lumière difficile', summary: 'Flash indirect, ambiance, gélatines, soleil, églises sombres.', lessons: [
+        lesson('flash-evenement', 'Flash et lumière en événement', 40, 'Doser l’ambiance et le flash, partout et sans mise en place.'),
+      ] },
+      { id: 'jour-j', title: 'Le jour J', summary: 'Cérémonies, séance couple, groupes, invités.', lessons: [
+        lesson('ceremonies', 'Photographier les cérémonies', 30, 'Anticiper, se placer, être silencieux, ne rien manquer.'),
+        lesson('couple-groupes', 'Couple, groupes et invités', 35, 'Diriger sans figer, organiser les groupes avec une autorité souriante.'),
+      ] },
+      { id: 'evenements', title: 'Concerts et événements d’entreprise', summary: 'Scène, fosse, conférences, galas, livraison express.', lessons: [
+        lesson('concert', 'Concerts et spectacles', 30, 'Accréditation, trois chansons sans flash, lumière de scène, récit.'),
+        lesson('corporate', 'Événements d’entreprise', 30, 'Brief, personnalités, orateurs, protocole, livraison pendant l’événement.'),
+      ] },
+      { id: 'livraison', title: 'Livrer et projet final', summary: 'Sécuriser, trier, développer, livrer, album.', lessons: [
+        lesson('livraison', 'Trier, développer, livrer', 30, 'Du soir même à l’album : une livraison qui fait recommander.'),
+        lesson('projet-evenementiel', 'Projet final : couvrir un événement réel', 240, 'Préparer, couvrir, livrer, analyser.'),
+      ] },
+    ],
+  },
+  {
+    id: 'mode',
+    title: 'Mode, lookbook & éditorial',
+    tagline: 'Diriger un modèle, maîtriser les poses, produire le lookbook d’un créateur et des séries éditoriales qui affirment votre style.',
+    level: 'Intermédiaire → avancé',
+    hours: 12,
+    status: 'available',
+    accent: '#e58fb3',
+    tools: ['Votre boîtier', 'Flash ou lumière continue', 'Studio 3D FOCUS'],
+    outcomes: [
+      'Diriger un modèle professionnel ou débutant avec confiance et respect',
+      'Choisir et adapter les poses au vêtement et au corps',
+      'Produire un lookbook cohérent aux couleurs fidèles avec un créateur local',
+      'Concevoir et réaliser une série éditoriale à partir d’un concept',
+    ],
+    modules: [
+      { id: 'direction', title: 'Direction de modèle et poses', summary: 'Communication, détails du corps, répertoire de poses.', lessons: [
+        lesson('direction-modele', 'Diriger un modèle', 30, 'Créer la confiance, communiquer, surveiller les détails, respecter.'),
+        lesson('poses', 'Les poses en mode', 30, 'Principes du corps en image, répertoire, adaptation au vêtement et au corps.'),
+      ] },
+      { id: 'collection', title: 'Créateurs et lookbook', summary: 'Brief créateur, catalogue, lookbook, campagne, équipe.', lessons: [
+        lesson('createurs-lookbook', 'Travailler avec les créateurs : le lookbook', 40, 'Cohérence, tissus, couleurs fidèles, équipe et planning.'),
+      ] },
+      { id: 'editorial', title: 'Éditorial et projet final', summary: 'Concept, lumière éditoriale, lieu, série.', lessons: [
+        lesson('editorial', 'L’image éditoriale', 40, 'Du concept à la série : lumière, lieu, récit, style d’auteur.'),
+      ] },
+    ],
+  },
+  {
+    id: 'produit',
+    title: 'Produit, e-commerce, publicité & branding',
+    tagline: 'Des catalogues e-commerce avec peu de matériel, des mises en scène qui font rêver, l’identité visuelle d’une marque et la campagne publicitaire.',
+    level: 'Intermédiaire → avancé',
+    hours: 12,
+    status: 'available',
+    accent: '#9ad0ec',
+    tools: ['Fenêtre, fond papier, cartons blancs, trépied', 'Photopea', 'Studio 3D FOCUS'],
+    outcomes: [
+      'Monter un studio de produit à petit budget et produire un catalogue homogène',
+      'Créer des mises en scène lifestyle et culinaires',
+      'Construire la charte photo d’une marque',
+      'Lire un brief d’agence et produire une campagne pour la mise en page',
+    ],
+    modules: [
+      { id: 'ecommerce', title: 'E-commerce avec peu de matériel', summary: 'Studio économique, fond blanc, vues, série, couleurs.', lessons: [
+        lesson('ecommerce', 'Photo de produits pour l’e-commerce', 35, 'Ce que veulent les vendeurs en ligne, et comment le produire en série.'),
+      ] },
+      { id: 'mise-en-scene', title: 'Mise en scène et culinaire', summary: 'Stylisme d’objets, flat lay, food.', lessons: [
+        lesson('mise-en-scene', 'Mise en scène, flat lay et food', 35, 'Raconter un usage, choisir les accessoires, photographier la cuisine.'),
+      ] },
+      { id: 'marque', title: 'Branding et publicité', summary: 'Charte photo, campagne, brief, mise en page.', lessons: [
+        lesson('branding', 'Le branding photographique', 35, 'Construire et livrer l’identité visuelle d’une marque.'),
+        lesson('publicite', 'La campagne publicitaire', 40, 'Brief, maquette, produit héros, prise de vue connectée, responsabilité.'),
       ] },
     ],
   },
@@ -136,22 +292,170 @@ export const COURSES: Course[] = [
     ],
   },
   {
-    id: 'montage',
-    title: 'Montage vidéo',
-    tagline: 'Raconter, rythmer, faire entendre : du dérushage à l’export pour les réseaux et le client.',
+    id: 'video',
+    title: 'Vidéo : caméra, lumière, son, réalisation',
+    tagline: 'Filmer en ingénieur : réglages de caméra, matériel, mouvements, lumière, son, styles, réalisation et film de mariage.',
     level: 'Débutant → avancé',
-    hours: 14,
-    status: 'soon',
+    hours: 20,
+    status: 'available',
+    accent: '#5fd4a0',
+    tools: ['Hybride, caméra ou smartphone', 'Micro-cravate', 'DaVinci Resolve (gratuit)', 'Studio 3D FOCUS'],
+    outcomes: [
+      'Choisir résolution, cadence, codec, débit et profondeur de couleur en connaissance de cause',
+      'Composer son kit vidéo par fonctions et par étapes',
+      'Maîtriser mouvements de caméra, continuité, champ-contrechamp et plans de coupe',
+      'Éclairer une interview et des personnes en mouvement',
+      'Enregistrer un son professionnel et livrer à la bonne sonie',
+      'Préparer une production et réaliser un film de mariage',
+    ],
+    modules: [
+      { id: 'technique', title: 'La caméra et le matériel', summary: 'Réglages vidéo, codecs, débits, kit par fonctions.', lessons: [
+        lesson('camera-video', 'Réglages de la caméra vidéo', 40, 'Résolution, cadence, codec, débit, bits, profils, exposition, mise au point.'),
+        lesson('materiel-video', 'Le matériel vidéo', 35, 'Caméras, objectifs, stabilisation, son, lumière : le kit par étapes.'),
+      ] },
+      { id: 'image', title: 'Cadrer, bouger, éclairer', summary: 'Mouvements, continuité, plans de coupe, lumière vidéo.', lessons: [
+        lesson('cadrage-mouvements', 'Mouvements de caméra et continuité', 40, 'Ce que racontent les mouvements, raccords, axe, plans de coupe.'),
+        lesson('lumiere-video', 'La lumière en vidéo', 35, 'Trois points, lumière motivée, mouvement, couleur, jour.'),
+      ] },
+      { id: 'son', title: 'Le son', summary: 'Micros, niveaux, bruits, sonie, musique.', lessons: [
+        lesson('son', 'Enregistrer un son professionnel', 40, 'La moitié du film : micros, réglages, pratiques, sonie et droits.'),
+      ] },
+      { id: 'realisation', title: 'Styles, réalisation et film de mariage', summary: 'Styles d’image, préproduction, film de mariage.', lessons: [
+        lesson('styles-video', 'Les styles d’image en vidéo', 30, 'Cinématique, documentaire, clip, corporate, publicité, réseaux.'),
+        lesson('realisation', 'Préparer et réaliser un film', 35, 'Intention, découpage, storyboard, plan de tournage, équipe, autorisations.'),
+        lesson('film-mariage', 'Filmer un mariage', 40, 'Livrables, préparation, tournage, montage autour des voix, teaser.'),
+      ] },
+    ],
+  },
+  {
+    id: 'reseaux',
+    title: 'Vidéo pour les réseaux sociaux',
+    tagline: 'Reels, TikTok, Shorts et statuts : format vertical, accroche, son, sous-titres, montage rapide et stratégie.',
+    level: 'Débutant → intermédiaire',
+    hours: 8,
+    status: 'available',
+    accent: '#ff9f6e',
+    tools: ['Smartphone ou caméra', 'Application de montage mobile (ex. CapCut)', 'DaVinci Resolve (gratuit)'],
+    outcomes: [
+      'Tourner et cadrer en vertical en respectant les zones de sécurité',
+      'Construire une vidéo courte qui accroche et retient',
+      'Soigner la voix, la musique et des sous-titres lisibles',
+      'Monter vite et tenir un calendrier éditorial',
+      'Vendre des packs de contenus vidéo',
+    ],
+    modules: [
+      { id: 'format', title: 'Le format vertical', summary: '9:16, zones de sécurité, cadrage, réglages.', lessons: [
+        lesson('vertical', 'Tourner en vertical', 25, 'Format, zones de sécurité, cadrer en vertical, réglages au téléphone.'),
+      ] },
+      { id: 'accroche', title: 'Accroche et structure', summary: 'Les premières secondes, la rétention, les formats.', lessons: [
+        lesson('accroche', 'Accrocher et retenir', 30, 'Structure d’une vidéo courte, types d’accroche, mini-script.'),
+      ] },
+      { id: 'son', title: 'Son et sous-titres', summary: 'Voix, musique, licences, sous-titres, textes.', lessons: [
+        lesson('son-sous-titres', 'Son, sous-titres et textes', 30, 'Une vidéo qui fonctionne avec et sans le son.'),
+      ] },
+      { id: 'strategie', title: 'Montage rapide et stratégie', summary: 'Méthode de montage, rythme, calendrier, statistiques, offre.', lessons: [
+        lesson('montage-strategie', 'Monter vite et publier avec un but', 35, 'Méthode en sept étapes, rythme, calendrier, statistiques, packs.'),
+      ] },
+    ],
+  },
+  {
+    id: 'montage',
+    title: 'Montage vidéo & effets',
+    tagline: 'Raconter, rythmer, faire entendre et finir : grammaire, DaVinci Resolve, interview, musique, mixage, export et effets visuels.',
+    level: 'Débutant → avancé',
+    hours: 16,
+    status: 'available',
     accent: '#8bd17c',
     tools: ['DaVinci Resolve (gratuit)', 'CapCut ou Shotcut sur PC modestes'],
-    outcomes: ['Organiser et dérusher un projet', 'Monter une interview, une pub et un clip réseaux sociaux', 'Utiliser coupes J/L et raccords', 'Mixer voix, musique et ambiances', 'Exporter au bon format'],
+    outcomes: ['Comprendre la grammaire du montage et les figures', 'Organiser et dérusher un projet dans DaVinci Resolve', 'Monter une interview avec coupes J et L', 'Monter sur la musique avec tension et respiration', 'Mixer voix, musique et ambiances à la bonne sonie', 'Exporter et livrer au bon format', 'Réaliser titres, stabilisation, suivi et incrustation'],
     modules: [
-      { id: 'grammaire', title: 'Grammaire du montage', summary: 'Plans, raccords, ellipses, point de vue.', lessons: [] },
-      { id: 'organisation', title: 'Organisation et dérushage', summary: 'Dossiers, chutiers, sélection.', lessons: [] },
-      { id: 'interview', title: 'Monter une interview', summary: 'Coupes J et L, plans de coupe, rythme de parole.', lessons: [] },
-      { id: 'rythme', title: 'Rythme et musique', summary: 'Monter sur la musique, tension, respiration.', lessons: [] },
-      { id: 'son', title: 'Le son', summary: 'Niveaux, nettoyage, mixage voix-musique.', lessons: [] },
-      { id: 'formats', title: 'Formats et export', summary: 'Codecs, débits, verticaux, livraison client.', lessons: [] },
+      { id: 'grammaire', title: 'Grammaire du montage', summary: 'Coupes, raccords, figures, point de vue, rythme.', lessons: [
+        lesson('grammaire', 'La grammaire du montage', 30, 'Ce que fait une coupe, la coupe invisible, les figures, le rythme.'),
+      ] },
+      { id: 'organisation', title: 'Organisation et dérushage', summary: 'Resolve, dossiers, chutiers, proxies, sélection.', lessons: [
+        lesson('organisation', 'Organiser et dérusher dans Resolve', 35, 'Les pages de Resolve, ranger, importer, proxies, dérusher, sauvegarder.'),
+      ] },
+      { id: 'interview', title: 'Monter une interview', summary: 'Radio edit, plans de coupe, coupes J et L.', lessons: [
+        lesson('interview', 'Monter une interview', 35, 'Construire le récit par la parole, cacher les coupes, éthique.'),
+      ] },
+      { id: 'rythme', title: 'Rythme et musique', summary: 'Structure musicale, coupes, tension, vitesses.', lessons: [
+        lesson('rythme-musique', 'Monter sur la musique', 30, 'Lire une musique, couper sans mécanique, tension et respiration.'),
+      ] },
+      { id: 'son', title: 'Le son au montage', summary: 'Pistes, nettoyage, EQ, compression, ducking, sonie.', lessons: [
+        lesson('son-montage', 'Mixer dans Fairlight', 30, 'L’ordre du mixage, la musique sous la voix, les niveaux.'),
+      ] },
+      { id: 'formats', title: 'Formats et export', summary: 'Codecs, débits, livrables, vérification, livraison.', lessons: [
+        lesson('export', 'Exporter et livrer', 30, 'Conteneurs, codecs, préréglages, vérification, livraison, archives.'),
+      ] },
+      { id: 'fx', title: 'Effets visuels et projet final', summary: 'Titres, stabilisation, suivi, incrustation.', lessons: [
+        lesson('effets', 'Titres et effets visuels', 40, 'Fusion, titres, stabilisation, suivi, fond vert, sobriété.'),
+      ] },
+    ],
+  },
+  {
+    id: 'drone',
+    title: 'Drone : réglementation et image aérienne',
+    tagline: 'Voler dans les règles et en sécurité, puis composer des plans aériens utiles aux mariages, à l’hôtellerie, à l’immobilier et aux clips.',
+    level: 'Intermédiaire',
+    hours: 5,
+    status: 'available',
+    accent: '#a3b8ff',
+    tools: ['Drone (selon la réglementation en vigueur)', 'Filtres ND', 'DaVinci Resolve (gratuit)'],
+    outcomes: [
+      'Connaître le cadre et la démarche de vérification auprès de l’ANAC',
+      'Appliquer une liste de vérification avant chaque vol',
+      'Régler l’image aérienne et composer des mouvements motivés',
+      'Intégrer le drone dans une prestation et un contrat',
+    ],
+    modules: [
+      { id: 'reglementation', title: 'Réglementation et sécurité', summary: 'Autorisations, principes de sécurité, contrat.', lessons: [
+        lesson('reglementation', 'Voler dans les règles', 30, 'Ce que disent les sources, la démarche auprès de l’ANAC, les principes de sécurité.'),
+      ] },
+      { id: 'pilotage', title: 'Pilotage et image aérienne', summary: 'Procédure, climat, réglages, mouvements, usages.', lessons: [
+        lesson('pilotage-image', 'Piloter et filmer', 35, 'Liste de vérification, batteries et chaleur, réglages, grammaire du plan aérien.'),
+      ] },
+    ],
+  },
+  {
+    id: 'metier',
+    title: 'Vivre de l’image : prix, contrats, clients',
+    tagline: 'Trouver son style et sa niche, fixer ses prix en Côte d’Ivoire et à l’international, maîtriser contrats, droit d’auteur et droit à l’image.',
+    level: 'Tous niveaux',
+    hours: 16,
+    status: 'available',
+    accent: '#c9a0ff',
+    tools: ['Tableur et traitement de texte gratuits', 'Instagram (compte professionnel)', 'WhatsApp Business'],
+    outcomes: [
+      'Définir son style, sa niche et son positionnement',
+      'Calculer son prix plancher et construire trois formules',
+      'Chiffrer une licence d’utilisation pour un client international',
+      'Rédiger devis, factures, contrats de prestation et de licence, autorisations de modèle',
+      'Appliquer la loi ivoirienne sur le droit d’auteur et respecter le droit à l’image',
+      'Trouver des clients et les fidéliser avec Instagram et WhatsApp Business',
+    ],
+    modules: [
+      { id: 'positionnement', title: 'Style, niche, portfolio', summary: 'Se découvrir, se spécialiser, montrer ce qu’on veut vendre.', lessons: [
+        lesson('style-niche', 'Trouver son style et sa niche', 35, 'Style, niche, positionnement : la méthode pour devenir la référence d’un domaine.'),
+        lesson('portfolio', 'Construire un portfolio qui vend', 30, 'Tri à froid, séquence, supports et projets personnels.'),
+      ] },
+      { id: 'prix', title: 'Fixer ses prix', summary: 'Prix plancher, marché, valeur, formules, international, devis et factures.', lessons: [
+        lesson('tarifs', 'Fixer ses prix et se positionner', 40, 'La méthode pour décider soi-même de son prix selon son rendu et ses ambitions.'),
+        lesson('international', 'Travailler à l’international', 35, 'Création, licence, frais : la logique des tarifs commerciaux et des devises.'),
+        lesson('devis-facture', 'Devis, factures, paiements', 30, 'Le parcours d’une commande, un devis qui vend, une facture qui se paie.'),
+      ] },
+      { id: 'droit', title: 'Droit et contrats', summary: 'Droit d’auteur ivoirien, droit à l’image, contrats types.', lessons: [
+        lesson('droit-auteur', 'Le droit d’auteur du photographe', 40, 'Ce que dit la loi ivoirienne n° 2016-555 : vos droits, leur durée, leur cession.'),
+        lesson('droit-image', 'Le droit à l’image', 30, 'Photographier et publier des personnes sans faute : consentement, mineurs, modèles.'),
+        lesson('contrats', 'Les contrats du métier', 45, 'Prestation, licence, autorisation de modèle, collaboration : les clauses indispensables.'),
+      ] },
+      { id: 'clients', title: 'Trouver et garder ses clients', summary: 'Instagram, WhatsApp Business, prospection, expérience client.', lessons: [
+        lesson('reseaux-pro', 'Instagram et WhatsApp Business', 35, 'Être découvert, convertir une conversation en commande, gagner du temps.'),
+        lesson('clients', 'Prospecter et fidéliser', 30, 'Partenaires, prospection, expérience client et situations difficiles.'),
+      ] },
+      { id: 'entreprise', title: 'Gérer son entreprise et projet final', summary: 'Se formaliser, organiser son argent, présenter son plan.', lessons: [
+        lesson('statut', 'Se formaliser et s’organiser', 25, 'RCCM, DFE, statut, séparation de l’argent, assurance.'),
+        lesson('projet-metier', 'Projet final : mon plan d’entreprise', 120, 'Positionnement, prix, documents, vitrine, organisation : un dossier complet.'),
+      ] },
     ],
   },
 ]

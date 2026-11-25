@@ -10,6 +10,7 @@ import { NotFoundPage } from './site/NotFoundPage'
 import { AccessPage, AccountPage, LoginPage, PaymentReturnPage, PrivacyPage, RequireAccess, RequireLogin, SignupPage } from './account/pages'
 import { useAccount } from './account/store'
 import { useProgress } from './courses/progress'
+import { CertificatePage, CertificatesPage } from './account/certificates'
 
 // Le studio 3D (Three.js, modèles), les labos et l'administration ne sont chargés que lorsqu'on les ouvre.
 const ColorLab = lazy(() => import('./labs/ColorLab').then((module) => ({ default: module.ColorLab })))
@@ -25,6 +26,8 @@ const lazyPage = (page: ReactNode) => <Suspense fallback={<div className="p-10 t
 
 const router = createBrowserRouter([
   { path: '/studio', element: <Suspense fallback={<StudioLoading />}><StudioPage /></Suspense> },
+  // Page publique et imprimable, hors de la mise en page du site (en-tête et pied de page absents à l’impression).
+  { path: '/certificat/:code', element: <CertificatePage /> },
   {
     element: <Layout />,
     children: [
@@ -33,6 +36,7 @@ const router = createBrowserRouter([
       { path: 'parcours/:courseId', element: <CoursePage /> },
       { path: 'parcours/:courseId/:lessonId', element: <RequireAccess><LessonPage /></RequireAccess> },
       { path: 'progression', element: <RequireAccess><ProgressPage /></RequireAccess> },
+      { path: 'certificats', element: <RequireAccess><CertificatesPage /></RequireAccess> },
       { path: 'labo/couleur', element: <RequireAccess>{lazyPage(<ColorLab />)}</RequireAccess> },
       { path: 'labo/retouche', element: <RequireAccess>{lazyPage(<RetouchLab />)}</RequireAccess> },
       { path: 'connexion', element: <LoginPage /> },

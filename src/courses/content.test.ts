@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { COURSES } from './catalog'
 import { MISSIONS } from '../studio/missions'
@@ -35,6 +35,11 @@ describe('contenu des parcours', () => {
             if (kind === 'mission') expect(MISSIONS.map((item) => item.id)).toContain(id)
             if (kind === 'decor') expect(SETS.map((item) => item.id)).toContain(id)
             if (kind === 'widget') expect(WIDGETS).toContain(id)
+          }
+          // Chaque photo citée existe dans public/ et porte une légende (crédit de l'auteur).
+          for (const [, src, caption] of body.matchAll(/!\[[^\]]*\]\(([^ )]+)(?: "([^"]*)")?\)/g)) {
+            expect(existsSync(join(__dirname, '../../public', src))).toBe(true)
+            expect(caption ?? '').toMatch(/Photo : .+, Unsplash\./)
           }
           // Chaque bloc ::: ouvert est refermé.
           const opens = (body.match(/^:::[a-z]/gm) ?? []).length

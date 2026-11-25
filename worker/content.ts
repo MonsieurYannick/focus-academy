@@ -5,6 +5,16 @@ import type { QuizQuestion } from '../src/courses/types'
 import { PHOTO_QUIZZES } from '../src/courses/photo/quizzes'
 import { RETOUCHE_QUIZZES } from '../src/courses/retouche/quizzes'
 import { ETALONNAGE_QUIZZES } from '../src/courses/etalonnage/quizzes'
+import { METIER_QUIZZES } from '../src/courses/metier/quizzes'
+import { EVENEMENTIEL_QUIZZES } from '../src/courses/evenementiel/quizzes'
+import { FONDAMENTAUX_QUIZZES } from '../src/courses/fondamentaux/quizzes'
+import { SMARTPHONE_QUIZZES } from '../src/courses/smartphone/quizzes'
+import { MODE_QUIZZES } from '../src/courses/mode/quizzes'
+import { PRODUIT_QUIZZES } from '../src/courses/produit/quizzes'
+import { VIDEO_QUIZZES } from '../src/courses/video/quizzes'
+import { RESEAUX_QUIZZES } from '../src/courses/reseaux/quizzes'
+import { MONTAGE_QUIZZES } from '../src/courses/montage/quizzes'
+import { DRONE_QUIZZES } from '../src/courses/drone/quizzes'
 
 const bodies = import.meta.glob('../src/courses/*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
@@ -12,6 +22,16 @@ export const QUIZZES: Record<string, Record<string, QuizQuestion[]>> = {
   photo: PHOTO_QUIZZES,
   retouche: RETOUCHE_QUIZZES,
   etalonnage: ETALONNAGE_QUIZZES,
+  metier: METIER_QUIZZES,
+  evenementiel: EVENEMENTIEL_QUIZZES,
+  fondamentaux: FONDAMENTAUX_QUIZZES,
+  smartphone: SMARTPHONE_QUIZZES,
+  mode: MODE_QUIZZES,
+  produit: PRODUIT_QUIZZES,
+  video: VIDEO_QUIZZES,
+  reseaux: RESEAUX_QUIZZES,
+  montage: MONTAGE_QUIZZES,
+  drone: DRONE_QUIZZES,
 }
 
 export function findModule(courseId: string, moduleId: string) {

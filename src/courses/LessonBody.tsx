@@ -155,6 +155,12 @@ export function LessonBody({ markdown, checkPrefix }: { markdown: string; checkP
       const key = `${checkPrefix}#${checkbox++}`
       return <input type="checkbox" checked={Boolean(checks[key])} onChange={() => toggle(key)} className="mr-2 h-4 w-4 translate-y-0.5 accent-[var(--color-accent)]" />
     },
+    // Photos d'illustration (libres de droits) : le titre Markdown sert de légende et de crédit.
+    // Des <span> plutôt que <figure> : l'image est rendue à l'intérieur d'un paragraphe.
+    img: ({ node: _node, src, alt, title }: { node?: unknown; src?: string; alt?: string; title?: string }) => <span className="not-prose my-6 block">
+      <img src={src} alt={alt ?? ''} loading="lazy" decoding="async" className="block w-full rounded-2xl border border-line object-cover" />
+      {title && <span className="mt-2 block text-[12px] leading-snug text-mute">{title}</span>}
+    </span>,
     table: ({ node: _node, children }: { node?: unknown; children?: ReactNode }) => <div className="not-prose my-6 overflow-x-auto rounded-xl border border-line"><table className="w-full text-left text-[13px]">{children}</table></div>,
     th: ({ node: _node, children }: { node?: unknown; children?: ReactNode }) => <th className="border-b border-line bg-raised px-3 py-2 font-semibold text-ink">{children}</th>,
     td: ({ node: _node, children }: { node?: unknown; children?: ReactNode }) => <td className="border-b border-line/60 px-3 py-2 align-top text-soft">{children}</td>,

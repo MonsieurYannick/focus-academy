@@ -14,6 +14,7 @@ export function ProgressPage() {
   return <div className="mx-auto max-w-6xl px-5 py-12">
     <h1 className="text-[34px] font-semibold tracking-tight text-ink">Ma progression</h1>
     <p className="mt-2 text-[15px] text-mute">Enregistrée sur votre compte : vous la retrouvez sur tous vos appareils.</p>
+    <Link to="/certificats" className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl border border-accent/50 px-4 text-[14px] font-semibold text-accent hover:bg-accent/10"><Award size={16} /> Mes certificats de fin de formation</Link>
 
     <div className="mt-8 grid gap-4 md:grid-cols-3">
       <div className="rounded-2xl border border-line bg-panel p-5"><div className="text-[13px] text-mute">Leçons terminées</div><div className="mt-1 text-[30px] font-semibold text-ink">{Object.keys(lessons).length}</div></div>

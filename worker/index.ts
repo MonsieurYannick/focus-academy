@@ -8,6 +8,7 @@ import { gradeQuiz, lessonContent, findModule, VALID_LESSON_KEYS } from './conte
 import { secrets } from './secrets'
 import { getPrice, handleWebhook, paymentsReady, startPayment, verifyPayment } from './payments'
 import { declarePayment, getManualSettings, pendingDeclaration, reviewPayment, saveManualSettings } from './manual'
+import { adminCertificates, decideCertificate, myCertificates, requestCertificate, verifyCertificate } from './certificates'
 
 import { QUIZ_PASS } from '../src/courses/types'
 const MAX_PROGRESS_ROWS = 2000
@@ -365,6 +366,45 @@ route('POST', '/api/admin/settings', async (request, env) => {
   }
   await saveManualSettings(env, input)
   return json({ price: await getPrice(env), paymentsReady: paymentsReady(env), manual: await getManualSettings(env) })
+})
+
+// ---------- Certificats ----------
+
+route('GET', '/api/certificates', async (request, env) => {
+  const user = await requireFull(env, request)
+  return json({ courses: await myCertificates(env, user) })
+})
+
+route('POST', '/api/certificates/([a-z0-9-]+)', async (request, env, [courseId]) => {
+  const user = await requireFull(env, request)
+  await rateLimit(env, `certificate:${user.id}`, 10, 86_400_000)
+  await recordAttempt(env, `certificate:${user.id}`)
+  const code = await requestCertificate(env, user, courseId, await body(request))
+  return json({ code }, 201)
+})
+
+/** Vérification publique d'un certificat, sans compte. */
+route('GET', '/api/certificates/verify/(FA-[0-9A-F]{6}-[0-9A-F]{6})', async (request, env, [code]) => {
+  // Code de 48 bits aléatoires ; seuls les échecs comptent, pour freiner les essais au hasard.
+  const key = `verify:${clientIp(request)}`
+  await rateLimit(env, key, 30, 3_600_000)
+  const certificate = await verifyCertificate(env, code)
+  if (!certificate) {
+    await recordAttempt(env, key)
+    throw new HttpError(404, 'Aucun certificat ne correspond à ce code.')
+  }
+  return json({ certificate })
+})
+
+route('GET', '/api/admin/certificates', async (request, env) => {
+  await requireAdmin(env, request)
+  return json({ certificates: await adminCertificates(env) })
+})
+
+route('POST', '/api/admin/certificates/(FA-[0-9A-F]{6}-[0-9A-F]{6})', async (request, env, [code]) => {
+  await requireAdmin(env, request)
+  await decideCertificate(env, code, await body(request))
+  return json({ ok: true })
 })
 
 // ---------- Aiguillage ----------

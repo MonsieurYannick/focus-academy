@@ -41,9 +41,11 @@ describe('contenu protégé', () => {
     expect(content?.quiz).toBeNull()
   })
 
-  it('leçon ou parcours inconnus, ou parcours pas encore disponible', () => {
+  it('leçon ou parcours inconnus', () => {
     expect(lessonContent('photo', 'inexistante')).toBeNull()
-    expect(lessonContent('montage', 'grammaire')).toBeNull()
+    expect(lessonContent('parcours-inconnu', 'grammaire')).toBeNull()
+    // Le parcours montage, longtemps « bientôt », est disponible depuis le 24/11/2026.
+    expect(lessonContent('montage', 'grammaire')?.body).toBeTruthy()
   })
 
   it('correction du quiz par le serveur', () => {
