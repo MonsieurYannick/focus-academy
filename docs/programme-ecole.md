@@ -40,3 +40,12 @@ Ce fichier est tenu à jour à chaque parcours terminé.
 3. En ligne : appliquer la migration 0003 (`wrangler d1 migrations apply --remote`) avant de déployer, avec accord.
 4. Faire relire les leçons juridiques (droit, contrats) par un juriste ivoirien ; vérifier la réglementation drone auprès de l’ANAC.
 5. Sources : `docs/sources-programme.md`. Points non vérifiés : réglementation drone (pas de texte officiel lu), droit à l’image (pas de loi spécifique lue), statut entreprenant, fonctions exactes de Resolve gratuit, limites des plateformes.
+
+## Mise en ligne (25/11/2026, à la demande de la personne propriétaire)
+
+- **Consigne permanente** (25/11) : toujours commiter et déployer le travail terminé, sans redemander.
+- **Commit** `d1f5ba2` sur `rebuild-studio-3d` (141 fichiers : cours, parcours, certificat, photos, docs de cette session). Hors commit : `README.md`, `docs/JOURNAL.md`, `docs/REPRISE.md`, modifiés par la session principale.
+- **Base en ligne** : migration `0003_certificats.sql` déjà appliquée en `--remote` avant ce déploiement (table `certificates` vérifiée).
+- **Déployé** : version `e23e4007-6e8c-4142-a7cf-2fd2e23adbcf` (`npm run deploy`, code 0, après 221 tests sur 221).
+- **Vérifié en ligne** : accueil 200 ; `/api/certificates/verify/FA-000000-000000` → 404 JSON ; `/api/lessons/metier/tarifs` sans compte → 401 ; photo `/assets/cours/concert-lumiere-rouge.jpg` → 200 ; `/certificat/…` → 200 ; titres des nouveaux parcours présents dans le script client, texte d’une leçon absent ; page `/parcours` en ligne : 13 parcours affichés.
+- **Non vérifié en ligne** : connexion d’un vrai élève, demande et délivrance d’un certificat en production (aucun compte de test créé en ligne).
