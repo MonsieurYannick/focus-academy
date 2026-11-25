@@ -15,5 +15,13 @@ export const DRONE_QUIZZES: Record<string, QuizQuestion[]> = {
     q('Quand faire les mises à jour du drone ?', ['Sur le lieu de tournage', 'La veille', 'Jamais', 'Pendant le vol'], 1, 'Une mise à jour sur place peut faire perdre du temps ou empêcher de voler.'),
     q('Comment utiliser les plans aériens au montage ?', ['Le plus possible', 'Avec parcimonie : ouverture, fin, respirations, étalonnés comme les images au sol', 'Uniquement en accéléré', 'Sans étalonnage'], 1, 'Quelques plans forts valent mieux qu’un long survol.'),
     q('Pourquoi le vent peut-il surprendre au retour ?', ['Il est toujours nul en altitude', 'Il est souvent plus fort en altitude et peut être de face au retour', 'Il n’a aucun effet', 'Il recharge la batterie'], 1, 'On garde une marge de batterie confortable, surtout sur la côte.'),
+    q('Pourquoi le RAW et le bracketing sont-ils importants en photo aérienne ?', ['Pour réduire la taille des fichiers', 'Les petits capteurs ont une dynamique limitée : ciel et sol contrastés sont durs à garder', 'Pour voler plus loin', 'Pour le son'], 1, 'On protège le ciel et on assemble un HDR naturel si nécessaire.'),
+    q('Qu’apporte la vue verticale (top-down) ?', ['La profondeur', 'Des formes graphiques : motifs, contrastes, ombres portées', 'Un horizon droit', 'Un flou d’arrière-plan'], 1, 'Vue de haut, le sol devient un plan graphique.'),
+  ],
+  missions: [
+    q('En mariage, quelle règle de sécurité ne se négocie pas ?', ['Voler au coucher du soleil', 'Ne jamais survoler les invités', 'Toujours voler le plus haut possible', 'Filmer en 4K'], 1, 'Une chute au-dessus d’une foule peut blesser gravement.'),
+    q('Pourquoi garder les mêmes points de vue à chaque visite d’un chantier ?', ['Pour gagner du temps', 'Pour pouvoir comparer l’avancement d’une visite à l’autre', 'Parce que le drone l’impose', 'Ce n’est pas utile'], 1, 'Même position, altitude, orientation et heure : des images comparables.'),
+    q('Peut-on effacer un pylône gênant sur les photos d’un bien immobilier à vendre ?', ['Oui, toujours', 'Non : l’acheteur le découvrira, l’image doit rester honnête', 'Oui si le client paie plus', 'Oui en vidéo seulement'], 1, 'L’immobilier exige une représentation fidèle du bien.'),
+    q('Que doit inclure le prix d’une mission drone ?', ['Uniquement le temps de vol', 'L’usure du matériel et des batteries, l’assurance, les démarches, la préparation et le montage', 'Le prix du carburant seulement', 'Rien de plus qu’une séance photo'], 1, 'Sans ces coûts réels, le pilote travaille à perte ou hors la loi.'),
   ],
 }

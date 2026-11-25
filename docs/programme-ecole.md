@@ -49,3 +49,20 @@ Ce fichier est tenu à jour à chaque parcours terminé.
 - **Déployé** : version `e23e4007-6e8c-4142-a7cf-2fd2e23adbcf` (`npm run deploy`, code 0, après 221 tests sur 221).
 - **Vérifié en ligne** : accueil 200 ; `/api/certificates/verify/FA-000000-000000` → 404 JSON ; `/api/lessons/metier/tarifs` sans compte → 401 ; photo `/assets/cours/concert-lumiere-rouge.jpg` → 200 ; `/certificat/…` → 200 ; titres des nouveaux parcours présents dans le script client, texte d’une leçon absent ; page `/parcours` en ligne : 13 parcours affichés.
 - **Non vérifié en ligne** : connexion d’un vrai élève, demande et délivrance d’un certificat en production (aucun compte de test créé en ligne).
+
+## Approfondissement des parcours courts (25/11/2026)
+
+Demande : « Oui, approfondis-les » (parcours jugés trop courts : mode, produit, smartphone, réseaux, drone).
+
+| Parcours | Avant | Après | Leçons ajoutées |
+|---|---|---|---|
+| `mode` | 4 leçons, 3 modules | 9 leçons, 5 modules, 20 h | stylisme, lumiere-mode, beaute, defile, projet-mode |
+| `produit` | 4 leçons, 3 modules | 9 leçons, 4 modules, 20 h | matieres, retouche-produit, video-produit, restaurant, projet-produit |
+| `smartphone` | 4 leçons, 3 modules | 7 leçons, 4 modules, 10 h | situations-difficiles, video-smartphone, projet-smartphone |
+| `reseaux` | 4 leçons, 4 modules | 7 leçons, 5 modules, 12 h | face-camera, marques-ugc, projet-reseaux |
+| `drone` | 2 leçons, 2 modules | 4 leçons, 3 modules, 8 h | photo-aerienne, missions-drone |
+
+- Quiz : 6 nouveaux modules (mode/preparation, mode/lumiere, produit/video, smartphone/video, reseaux/marques, drone/missions) et questions ajoutées dans 9 modules existants (+57 questions au total).
+- Total école : 115 leçons, 702 Ko de texte. Vérifié : 233 tests sur 233, `tsc -b`, build code 0, analyse Markdown sans directive inconnue.
+- Présentés comme estimations dans le texte : 10 à 20 minutes par plat en séance restaurant, 20 à 30 min par tenue (déjà présent), écart de lumière d’un tiers d’IL en plein pied. Astuces présentées comme « pratiques répandues » sans source : mélange eau-glycérine pour la condensation, réglage des aiguilles des montres en publicité, glaçons factices.
+- Non vérifié : fonctions exactes des drones grand public (renvoi à la fiche du fabricant), règles de signalement des partenariats selon les plateformes (renvoi aux règles de chaque plateforme), exigences des plateformes de livraison de repas.

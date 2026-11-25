@@ -43,7 +43,7 @@ export const COURSES: Course[] = [
     title: 'Photo au smartphone',
     tagline: 'Tirer le meilleur de son téléphone, éclairer avec presque rien, retoucher sur mobile et gagner ses premiers revenus.',
     level: 'Débutant',
-    hours: 6,
+    hours: 10,
     status: 'available',
     accent: '#ffd36e',
     tools: ['Votre smartphone', 'Snapseed ou Lightroom mobile (versions gratuites)'],
@@ -57,12 +57,17 @@ export const COURSES: Course[] = [
       { id: 'bases', title: 'Maîtriser son téléphone et la lumière', summary: 'Réglages, modules, lumière gratuite, sujets courants.', lessons: [
         lesson('maitriser', 'Maîtriser son smartphone', 30, 'Ce qui se passe dans le téléphone, les modules, les réglages, la prise en main.'),
         lesson('lumiere-sujets', 'Lumière et sujets au téléphone', 35, 'Fenêtre, ombre ouverte, accessoires maison ; portraits, produits, plats, événements.'),
+        lesson('situations-difficiles', 'Les situations difficiles', 30, 'Contre-jour, intérieur sombre, nuit, mouvement, contraste — et savoir dire non.'),
+      ] },
+      { id: 'video', title: 'Filmer au téléphone', summary: 'Réglages, stabilité, lumière, son, tournage pour le montage.', lessons: [
+        lesson('video-smartphone', 'Filmer avec son smartphone', 35, 'Réglages, 180°, stabilité, lumière, micro-cravate, plans pour le montage.'),
       ] },
       { id: 'retouche', title: 'Retoucher sur mobile', summary: 'Snapseed, Lightroom mobile, série cohérente.', lessons: [
         lesson('retouche-mobile', 'Retouche et série sur mobile', 30, 'L’ordre de travail, les pièges du téléphone, la cohérence d’une série.'),
       ] },
       { id: 'vendre', title: 'Vendre ses images au smartphone', summary: 'Offres, prix, professionnalisme, projet.', lessons: [
         lesson('vendre-smartphone', 'Une porte d’entrée payante', 30, 'Ce que le téléphone vend bien, les offres, les prix, le projet du pack commerce.'),
+        lesson('projet-smartphone', 'Projet final : le pack de lancement d’un commerce', 240, 'Photos, vidéos et proposition mensuelle pour un vrai commerce.'),
       ] },
     ],
   },
@@ -166,7 +171,7 @@ export const COURSES: Course[] = [
     title: 'Mode, lookbook & éditorial',
     tagline: 'Diriger un modèle, maîtriser les poses, produire le lookbook d’un créateur et des séries éditoriales qui affirment votre style.',
     level: 'Intermédiaire → avancé',
-    hours: 12,
+    hours: 20,
     status: 'available',
     accent: '#e58fb3',
     tools: ['Votre boîtier', 'Flash ou lumière continue', 'Studio 3D FOCUS'],
@@ -181,11 +186,20 @@ export const COURSES: Course[] = [
         lesson('direction-modele', 'Diriger un modèle', 30, 'Créer la confiance, communiquer, surveiller les détails, respecter.'),
         lesson('poses', 'Les poses en mode', 30, 'Principes du corps en image, répertoire, adaptation au vêtement et au corps.'),
       ] },
-      { id: 'collection', title: 'Créateurs et lookbook', summary: 'Brief créateur, catalogue, lookbook, campagne, équipe.', lessons: [
+      { id: 'preparation', title: 'Stylisme et préparation', summary: 'Tenues, kit, couleurs, maquillage et coiffure.', lessons: [
+        lesson('stylisme', 'Stylisme et préparation des tenues', 30, 'Préparer, entretenir et vérifier les tenues ; travailler avec maquillage et coiffure.'),
+      ] },
+      { id: 'lumiere', title: 'Lumière de mode et beauté', summary: 'Recettes de studio et d’extérieur, photo beauté, coiffure.', lessons: [
+        lesson('lumiere-mode', 'Les lumières de la mode', 40, 'Cinq recettes de studio, cinq d’extérieur, et la gestion des matières.'),
+        lesson('beaute', 'La photo beauté', 35, 'Lumières, cadrage, préparation, coiffures et tresses.'),
+      ] },
+      { id: 'collection', title: 'Créateurs, lookbook et défilés', summary: 'Brief créateur, lookbook, équipe, défilés et coulisses.', lessons: [
         lesson('createurs-lookbook', 'Travailler avec les créateurs : le lookbook', 40, 'Cohérence, tissus, couleurs fidèles, équipe et planning.'),
+        lesson('defile', 'Défilés et coulisses', 30, 'Position, réglages, rythme d’un look, coulisses, livraison rapide.'),
       ] },
       { id: 'editorial', title: 'Éditorial et projet final', summary: 'Concept, lumière éditoriale, lieu, série.', lessons: [
         lesson('editorial', 'L’image éditoriale', 40, 'Du concept à la série : lumière, lieu, récit, style d’auteur.'),
+        lesson('projet-mode', 'Projet final : lookbook et éditorial pour un créateur', 300, 'Lookbook, série éditoriale, beauté et déclinaisons pour une vraie marque.'),
       ] },
     ],
   },
@@ -194,7 +208,7 @@ export const COURSES: Course[] = [
     title: 'Produit, e-commerce, publicité & branding',
     tagline: 'Des catalogues e-commerce avec peu de matériel, des mises en scène qui font rêver, l’identité visuelle d’une marque et la campagne publicitaire.',
     level: 'Intermédiaire → avancé',
-    hours: 12,
+    hours: 20,
     status: 'available',
     accent: '#9ad0ec',
     tools: ['Fenêtre, fond papier, cartons blancs, trépied', 'Photopea', 'Studio 3D FOCUS'],
@@ -205,15 +219,22 @@ export const COURSES: Course[] = [
       'Lire un brief d’agence et produire une campagne pour la mise en page',
     ],
     modules: [
-      { id: 'ecommerce', title: 'E-commerce avec peu de matériel', summary: 'Studio économique, fond blanc, vues, série, couleurs.', lessons: [
+      { id: 'ecommerce', title: 'E-commerce, matières et retouche', summary: 'Studio économique, matières difficiles, retouche de catalogue.', lessons: [
         lesson('ecommerce', 'Photo de produits pour l’e-commerce', 35, 'Ce que veulent les vendeurs en ligne, et comment le produire en série.'),
+        lesson('matieres', 'Les matières difficiles', 40, 'Bijoux, montres, verre, liquides, surfaces brillantes, polarisant.'),
+        lesson('retouche-produit', 'Retouche de produit', 40, 'Nettoyer, détourer, fond blanc pur, ombres, assemblages, fidélité.'),
       ] },
-      { id: 'mise-en-scene', title: 'Mise en scène et culinaire', summary: 'Stylisme d’objets, flat lay, food.', lessons: [
+      { id: 'mise-en-scene', title: 'Mise en scène, culinaire et restaurants', summary: 'Stylisme d’objets, flat lay, food, commande de restaurant.', lessons: [
         lesson('mise-en-scene', 'Mise en scène, flat lay et food', 35, 'Raconter un usage, choisir les accessoires, photographier la cuisine.'),
+        lesson('restaurant', 'La commande d’un restaurant', 35, 'Plats, ambiance, équipe, rythme avec la cuisine, plateformes, offre récurrente.'),
       ] },
-      { id: 'marque', title: 'Branding et publicité', summary: 'Charte photo, campagne, brief, mise en page.', lessons: [
+      { id: 'video', title: 'Vidéo de produit', summary: 'Plans qui vendent, lumière, stop motion, forfaits.', lessons: [
+        lesson('video-produit', 'La vidéo de produit', 35, 'Rotation, travelling, macro, ralenti, stop motion, montage et forfaits.'),
+      ] },
+      { id: 'marque', title: 'Branding, publicité et projet final', summary: 'Charte photo, campagne, brief, mise en page, projet.', lessons: [
         lesson('branding', 'Le branding photographique', 35, 'Construire et livrer l’identité visuelle d’une marque.'),
         lesson('publicite', 'La campagne publicitaire', 40, 'Brief, maquette, produit héros, prise de vue connectée, responsabilité.'),
+        lesson('projet-produit', 'Projet final : l’ensemble d’une marque', 300, 'Catalogue, mises en scène, campagne, vidéo et charte pour une marque locale.'),
       ] },
     ],
   },
@@ -332,7 +353,7 @@ export const COURSES: Course[] = [
     title: 'Vidéo pour les réseaux sociaux',
     tagline: 'Reels, TikTok, Shorts et statuts : format vertical, accroche, son, sous-titres, montage rapide et stratégie.',
     level: 'Débutant → intermédiaire',
-    hours: 8,
+    hours: 12,
     status: 'available',
     accent: '#ff9f6e',
     tools: ['Smartphone ou caméra', 'Application de montage mobile (ex. CapCut)', 'DaVinci Resolve (gratuit)'],
@@ -346,6 +367,7 @@ export const COURSES: Course[] = [
     modules: [
       { id: 'format', title: 'Le format vertical', summary: '9:16, zones de sécurité, cadrage, réglages.', lessons: [
         lesson('vertical', 'Tourner en vertical', 25, 'Format, zones de sécurité, cadrer en vertical, réglages au téléphone.'),
+        lesson('face-camera', 'Parler face caméra', 30, 'Technique, aisance, énergie, confiance, et filmer les témoignages.'),
       ] },
       { id: 'accroche', title: 'Accroche et structure', summary: 'Les premières secondes, la rétention, les formats.', lessons: [
         lesson('accroche', 'Accrocher et retenir', 30, 'Structure d’une vidéo courte, types d’accroche, mini-script.'),
@@ -355,6 +377,10 @@ export const COURSES: Course[] = [
       ] },
       { id: 'strategie', title: 'Montage rapide et stratégie', summary: 'Méthode de montage, rythme, calendrier, statistiques, offre.', lessons: [
         lesson('montage-strategie', 'Monter vite et publier avec un but', 35, 'Méthode en sept étapes, rythme, calendrier, statistiques, packs.'),
+      ] },
+      { id: 'marques', title: 'Travailler pour les marques et projet final', summary: 'Production, UGC, partenariats, droits ; mini-série publiée.', lessons: [
+        lesson('marques-ugc', 'Vidéos pour les marques et UGC', 35, 'Modèles de travail, brief, accroches multiples, droits, transparence, prix.'),
+        lesson('projet-reseaux', 'Projet final : une mini-série publiée', 300, 'Six vidéos sur un mois, publiées, mesurées et analysées.'),
       ] },
     ],
   },
@@ -397,7 +423,7 @@ export const COURSES: Course[] = [
     title: 'Drone : réglementation et image aérienne',
     tagline: 'Voler dans les règles et en sécurité, puis composer des plans aériens utiles aux mariages, à l’hôtellerie, à l’immobilier et aux clips.',
     level: 'Intermédiaire',
-    hours: 5,
+    hours: 8,
     status: 'available',
     accent: '#a3b8ff',
     tools: ['Drone (selon la réglementation en vigueur)', 'Filtres ND', 'DaVinci Resolve (gratuit)'],
@@ -411,8 +437,12 @@ export const COURSES: Course[] = [
       { id: 'reglementation', title: 'Réglementation et sécurité', summary: 'Autorisations, principes de sécurité, contrat.', lessons: [
         lesson('reglementation', 'Voler dans les règles', 30, 'Ce que disent les sources, la démarche auprès de l’ANAC, les principes de sécurité.'),
       ] },
-      { id: 'pilotage', title: 'Pilotage et image aérienne', summary: 'Procédure, climat, réglages, mouvements, usages.', lessons: [
+      { id: 'pilotage', title: 'Pilotage, vidéo et photo aérienne', summary: 'Procédure, climat, réglages, mouvements, photo aérienne.', lessons: [
         lesson('pilotage-image', 'Piloter et filmer', 35, 'Liste de vérification, batteries et chaleur, réglages, grammaire du plan aérien.'),
+        lesson('photo-aerienne', 'La photo aérienne', 30, 'Composer d’en haut, RAW et bracketing, panoramas, retouche honnête.'),
+      ] },
+      { id: 'missions', title: 'Missions professionnelles', summary: 'Mariage, hôtel, immobilier, chantier, clip ; prix.', lessons: [
+        lesson('missions-drone', 'Les missions de drone', 35, 'Plans, organisation et livraison par type de client ; prix réel.'),
       ] },
     ],
   },
