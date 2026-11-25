@@ -15,7 +15,8 @@ En ligne : https://focus-academy.homilia.workers.dev · Reprise du projet : [CLA
 
 ## Cours et labos
 
-- **Parcours disponibles** : Photo studio & lumière (17 leçons, 10 quiz), Retouche beauté (11 leçons, 8 quiz), Étalonnage (9 leçons, 6 quiz). Montage vidéo : programme seulement.
+- **Parcours** (13, en ligne depuis le 25/11) : Photo studio & lumière, Retouche beauté, Étalonnage, Fondamentaux de l’image, Vivre de l’image (métier, contrats, tarifs), Mariage & événements, Photo au smartphone, Mode & lookbook, Produit/e-commerce/branding, Vidéo, Vidéo pour les réseaux, Montage & effets, Drone. Plan et état : `docs/programme-ecole.md`.
+- **Certificat de fin de parcours** : toutes les leçons lues, tous les quiz réussis (80 %) et projet final validé par l’administration ; page publique de vérification `/certificat/<code>` (nom, parcours, heures, date).
 - **Labo retouche** (`/labo/retouche`) : séparation de fréquences, correcteur, dodge & burn.
 - **Labo couleur** (`/labo/couleur`) : scopes, correction primaire et secondaire, Log et LUT, looks, 4 défis.
 - **Progression** : enregistrée sur le compte de l’élève.

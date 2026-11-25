@@ -6,8 +6,9 @@
 
 - **Produit :** FOCUS Academy, école photo/vidéo. Phases 1 à 3 terminées ; phase 4 (montage vidéo) non commencée.
 - **Comptes et paiement (en ligne depuis le 24/11) :** compte obligatoire, cours réservés (code d'invitation, paiement déclaré par Wave ou virement et validé par l'admin, ou Paystack automatique quand la clé sera posée), progression sur le serveur, espace admin caché `/admin`, studio gratuit limité.
-- **En ligne :** https://focus-academy.homilia.workers.dev (Worker `focus-academy`). Version `6c3907e5-edd6-4b57-97a1-528fa68c3eba`, 24/11/2026 — **avec les leçons d'origine** (l'enrichissement des cours, en cours dans une autre session, n'est pas encore en ligne).
-- **Base D1 en ligne :** `focus-academy`, id `88f168cc-ae5d-4226-8496-766b1b99cc17` (région WEUR), migrations 0001 et 0002 appliquées. Secret `ADMIN_SETUP_CODE` posé ; **aucun compte admin créé** au moment du déploiement (la personne propriétaire doit s'inscrire avec ce code). `PAYSTACK_SECRET_KEY` non posé.
+- **En ligne :** https://focus-academy.homilia.workers.dev (Worker `focus-academy`). Version `9109043b-fa9f-4e83-8021-43fc6d026283`, 25/11/2026 : 13 parcours (leçons enrichies, nouveaux parcours), certificats. Consigne du 25/11 : **toujours déployer** chaque changement terminé (voir `CLAUDE.md`).
+- **Contenu au 25/11 (en ligne, commits `d1f5ba2` et suivant) :** 37 leçons enrichies, 10 parcours nouveaux ou complétés (60 leçons), certificat de fin de parcours (migration 0003 appliquée en ligne). 221 tests sur 221, build OK. Contenu non relu par la personne propriétaire ; droit et contrats à faire relire par un juriste. Détails : `docs/enrichissement-cours.md`, `docs/programme-ecole.md`, `docs/sources-programme.md`.
+- **Base D1 en ligne :** `focus-academy`, id `88f168cc-ae5d-4226-8496-766b1b99cc17` (région WEUR), migrations 0001, 0002 et 0003 appliquées. Secret `ADMIN_SETUP_CODE` posé ; **aucun compte admin créé** au moment du déploiement (la personne propriétaire doit s'inscrire avec ce code). `PAYSTACK_SECRET_KEY` non posé.
 - **Git :** branche `rebuild-studio-3d`. Premier commit de la refonte le 24/11 : il contient exactement l'état déployé (version `6c3907e5…`), **leçons d'origine comprises**. Les leçons enrichies par l'autre session restent des modifications non commitées du dossier de travail. Rien n'est poussé ; l'ancien code reste dans l'historique de `main`.
 - **Contrôles du 24/11 :** `npm run build` réussi (types Cloudflare, `tsc -b`, build client et Worker), 135 tests sur 135 (9 fichiers).
 
@@ -140,7 +141,7 @@ Le code, les cours et les comptes rendus ont parfois été plus affirmatifs que 
 ## 8. Suite possible (à décider par la personne propriétaire)
 
 0. **Fait le 24/11 :** base D1 créée, migrations, secret admin, déploiement. **Reste à la personne propriétaire :** s'inscrire sur `/inscription` avec le code admin (donné dans la conversation du 24/11), puis dans `/admin` : fixer le prix, saisir le lien Wave, le RIB et un contact, créer les codes des élèves actuels et les leur envoyer (ils n'ont plus accès aux cours depuis le déploiement).
-0 quater. Mettre en ligne les leçons enrichies quand la session d'enrichissement aura fini et que `docs/enrichissement-cours.md` aura été relu ; reporter son compte rendu dans le journal.
+0 quater. ~~Mettre en ligne l'enrichissement, les nouveaux parcours et le certificat~~ fait le 25/11 (version `9109043b…`). 13 photos Unsplash ajoutées dans 12 leçons par la session d'enrichissement (commit `d1f5ba2`, en ligne). Reste : relecture du contenu par la personne propriétaire.
 0 bis. Paystack : la personne propriétaire ouvre son compte Starter, pose elle-même `wrangler secret put PAYSTACK_SECRET_KEY` (clé `sk_test_…` d'abord), renseigne le webhook `https://<site>/api/pay/webhook`, puis on fait un paiement test.
 0 ter. Ajouter un moyen de contact (e-mail, WhatsApp) sur `/acces` et `/confidentialite` ; faire relire la page confidentialité.
 1. ~~Commiter le travail~~ fait le 24/11 (non poussé : aucun dépôt distant n'a été utilisé).

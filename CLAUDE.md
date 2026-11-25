@@ -19,7 +19,8 @@ Demande explicite du 23/11/2026 : *absolument tout* ce qui est fait doit être d
 - **Backend minimal** (demande du 24/11/2026) : Worker Cloudflare (`worker/`) + base D1 (`migrations/`) pour les comptes, la progression, les codes d'invitation et le paiement. Le texte des leçons et les quiz ne doivent jamais revenir dans le code client.
 - **Pas de Netlify.** Hébergement : Cloudflare Workers (assets statiques).
 - **Ne pas reproduire** un logiciel existant (nom, interface, visuels), même si set.a.light 3D a servi d'inspiration.
-- **Demander avant :** commit, push, déploiement, téléchargement d'une ressource, suppression.
+- **Déployer toujours** (demande du 25/11/2026 : « il faut toujours déployer ») : tout changement terminé, testé et construit sans erreur est mis en ligne sans redemander (migrations D1 `--remote` comprises), puis vérifié en ligne et noté au journal.
+- **Demander avant :** commit, push, téléchargement d'une ressource, suppression, et tout ce qui couperait l'accès des élèves actuels.
 - **Secrets :** `opencode.jsonc`, `.env.local` et `.dev.vars` contiennent de vrais identifiants ou des secrets locaux. Ils sont ignorés par git ; ne jamais les afficher, copier ou commiter.
 - **Contenu pédagogique :** ne pas inventer de chiffres, de mesures ou de caractéristiques. Citer une source ou présenter la valeur comme une estimation.
 
@@ -30,7 +31,7 @@ npm run db:local # base D1 locale (une fois, puis après chaque migration)
 npm run dev      # serveur local ; dans l'app Claude : preview_start « focus-dev », port 5173
 npm test         # vitest
 npm run build    # tsc -b + vite build
-npm run deploy   # build + wrangler deploy (avec accord)
+npm run deploy   # build + wrangler deploy (après chaque changement terminé)
 ```
 
 Ne jamais écrire `npm run build | grep … && wrangler deploy` : le code de sortie est celui de `grep`, donc un build raté serait quand même déployé (c'est arrivé une fois).

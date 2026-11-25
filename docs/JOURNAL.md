@@ -2,6 +2,25 @@
 
 Entrées les plus récentes en haut. Modèle : **Demande · Changements · Décisions · Vérifié · Non vérifié · Commit/déploiement · Reste**. Ne pas réécrire une ancienne entrée ; ajouter une correction. Heures UTC.
 
+## 25/11/2026 — Mise en ligne des cours enrichis, des nouveaux parcours et des certificats
+
+- **Demande :** « oui mets toujours en ligne, il faut toujours déployer ». Réponse à ma question (certificats dans la base en ligne, déploiement, commit), et consigne durable : déployer chaque changement terminé sans redemander.
+- **Fait :** `wrangler d1 migrations apply focus-academy --remote` → `0003_certificats.sql` appliquée ; `npm test` → 221/221 ; `npm run build` → code 0 ; `wrangler deploy` → version `9109043b-fa9f-4e83-8021-43fc6d026283`. Consigne reportée dans `CLAUDE.md` (« Déployer toujours ») et dans la mémoire de l'agent ; `README.md` et `REPRISE.md` mis à jour.
+- **Vérifié en ligne :** `/api/me` 200 ; leçon du parcours montage sans compte → 401 ; `/api/admin/students` → 404 ; vérification d'un code de certificat inconnu → 404 avec message ; le script client en ligne contient le catalogue (« Drone ») mais aucune des 13 phrases témoins (une par parcours).
+- **Non vérifié :** inscription, quiz et certificat de bout en bout sur le site en ligne (aucun compte créé) ; contenu des cours non relu.
+- **Commit :** la session d'enrichissement avait déjà commité son travail (`d1f5ba2`, 25/11 04:25 UTC), y compris 13 photos Unsplash (licence vérifiée par elle, crédits) dans 12 leçons ; le build déployé (04:26) les contient : `/assets/cours/concert-lumiere-rouge.jpg` répond 200 en ligne. Mon commit ne contient que cette documentation (`CLAUDE.md`, `README.md`, `JOURNAL.md`, `REPRISE.md`). Pas de push.
+
+## 25/11/2026 — Report du travail de la session d'enrichissement (cours, nouveaux parcours, certificat)
+
+- **Origine :** session « Enrichir en profondeur les 37 leçons des cours », lancée le 24/11 à la demande de la personne propriétaire ; celle-ci lui a ensuite demandé directement de nouveaux parcours et un certificat de fin de formation. Cette session n'écrivait pas dans le journal ; ses comptes rendus détaillés sont dans `docs/enrichissement-cours.md` (37 leçons enrichies, sources, affirmations corrigées, non vérifié), `docs/programme-ecole.md` (plan, état, reste) et `docs/sources-programme.md`.
+- **Changements (selon ces comptes rendus, et constatés dans `git status`) :** 37 leçons et 3 fichiers de quiz réécrits ; 10 nouveaux parcours ou parcours complétés (`fondamentaux`, `metier`, `evenementiel`, `smartphone`, `mode`, `produit`, `video`, `reseaux`, `montage` passé de « soon » à « available », `drone`) : 60 leçons, quiz déclarés dans `worker/content.ts` ; `catalog.ts` complété et réordonné ; certificat : `migrations/0003_certificats.sql`, `worker/certificates.ts` (+ tests), routes dans `worker/index.ts`, `src/account/certificates.tsx` (`/certificats`, `/certificat/:code` public et imprimable), `src/admin/Certificates.tsx` (onglet), lien dans `ProgressPage`, routes dans `App.tsx` ; test `worker.test.ts` adapté (montage désormais disponible).
+- **Vérifié par moi le 25/11 :** `npm test` → 221 sur 221 (10 fichiers) ; `npm run build` → code 0 ; aucun import de `.md`, de `import.meta.glob` ou de `quizzes` dans le code client (hors tests) ; pour chacun des 13 parcours, une phrase témoin d'une leçon est absente de `dist/client` et présente dans le Worker.
+- **Non vérifié par moi :** le contenu pédagogique lui-même (non relu) ; le parcours certificat en local (testé par l'autre session : 11 cas d'API, rendu navigateur, d'après sa note). Points signalés non vérifiés par l'autre session : réglementation drone, droit à l'image (aucune loi spécifique lue), statut d'entreprenant, fonctions exactes de DaVinci Resolve gratuit, limites des plateformes. Une relecture juridique est conseillée pour les leçons sur les contrats et le droit.
+- **Correction :** l'autre session avait d'abord écrit que le commit `a5270af` contenait un état intermédiaire de ses leçons ; c'est faux (il contient les leçons d'origine) et elle l'a corrigé dans `docs/enrichissement-cours.md`.
+- **Comptes de test locaux** (D1 locale) : `cert-eleve-2205@test.local`, `cert-admin-2205@test.local`.
+- **Commit/déploiement :** aucun. Migration 0003 appliquée en local seulement. En ligne : toujours la version `6c3907e5…` (leçons d'origine, 4 parcours, pas de certificat).
+- **Reste :** relecture par la personne propriétaire ; accord pour appliquer 0003 en ligne puis déployer ; commit ; images libres de droits (choix en attente).
+
 ## 24/11/2026 — Premier commit de la refonte
 
 - **Demande :** « Validez les modifications de l'arbre de travail avec un message pertinent. »
