@@ -8,7 +8,8 @@ Entrées les plus récentes en haut. Modèle : **Demande · Changements · Déci
 - **Changements :** `CLAUDE.md` (dossier de travail et copie de production) : règle « Commiter toujours » ; le commit sort de la liste « Demander avant » (le push y reste). Mémoire de l’agent mise à jour.
 - **Commits :** copie de production, branche `production` : tout le travail en ligne depuis le 06/12 (Cours du formateur, lecteur vidéo, Montage, Montage par genre), sans le lien `node_modules`. Dossier de travail, branche `rebuild-studio-3d` : refonte Montage/VFX en cours, docs. Aucun push.
 - **Vérifié :** fichiers secrets (`.env.local`, `.dev.vars`, `opencode.jsonc`) ignorés par git (`git check-ignore`) et absents des commits.
-- **Reste :** décider comment réunir les branches `production` et `rebuild-studio-3d` (le dossier de travail est en retard sur la production) ; push (à demander).
+- **Push (accordé par la personne propriétaire) :** refusé par le garde-fou de sécurité de l’agent (« Sensitive Information Leakage »). Non fait ; à lancer à la main : `git push -u origin rebuild-studio-3d production` depuis le dossier de travail.
+- **Reste :** décider comment réunir les branches `production` et `rebuild-studio-3d` (le dossier de travail est en retard sur la production) ; push.
 
 ## 06/12/2026 — Cours « Montage par genre : les projets » complet, en ligne `fbe775dc`
 
