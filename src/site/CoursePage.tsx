@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowRight, Check, CheckCircle2, Circle, Clock, Lock, Wrench } from 'lucide-react'
 import { useAccount } from '../account/store'
-import { allLessons, course as findCourse, hasQuiz } from '../courses/catalog'
+import { allLessons, course as findCourse, coursePath, hasQuiz } from '../courses/catalog'
 import { QUIZ_PASS, useProgress } from '../courses/progress'
 import { courseProgress } from './CatalogPage'
 import { NotFoundPage } from './NotFoundPage'
@@ -19,7 +19,9 @@ export function CoursePage() {
   const available = current.status === 'available'
 
   return <div className="mx-auto max-w-6xl px-5 py-12">
-    <Link to="/parcours" className="text-[13px] text-mute hover:text-ink">← Tous les parcours</Link>
+    {current.section === 'formateur'
+      ? <Link to="/cours" className="text-[13px] text-mute hover:text-ink">← Cours du formateur</Link>
+      : <Link to="/parcours" className="text-[13px] text-mute hover:text-ink">← Ateliers pratiques</Link>}
     <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
       <div className="min-w-0">
         <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: current.accent }} /><span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-mute">{current.level} · {current.hours} h</span></div>
@@ -44,7 +46,7 @@ export function CoursePage() {
                 {module.lessons.map((item) => {
                   const done = Boolean(lessons[`${current.id}/${item.id}`])
                   return <li key={item.id}>
-                    <Link to={`/parcours/${current.id}/${item.id}`} className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-raised">
+                    <Link to={coursePath(current, item.id)} className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-raised">
                       {!member ? <Lock size={16} className="shrink-0 text-mute" /> : done ? <CheckCircle2 size={18} className="shrink-0 text-emerald-300" /> : <Circle size={18} className="shrink-0 text-line" />}
                       <span className="min-w-0 flex-1"><span className="block text-[14px] font-medium text-ink">{item.title}</span><span className="block truncate text-[12px] text-mute">{item.summary}</span></span>
                       <span className="flex shrink-0 items-center gap-1 text-[12px] text-mute"><Clock size={12} /> {item.minutes} min</span>
@@ -70,7 +72,7 @@ export function CoursePage() {
             <div className="mt-1 text-[28px] font-semibold text-ink">{Math.round(progress.ratio * 100)} %</div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-well"><div className="h-full rounded-full" style={{ width: `${progress.ratio * 100}%`, background: current.accent }} /></div>
             <div className="mt-1.5 text-[12px] text-mute">{progress.done} leçons sur {progress.total}</div>
-            {first && <Link to={`/parcours/${current.id}/${first.lesson.id}`} className="mt-5 flex h-11 items-center justify-center gap-2 rounded-xl bg-accent text-[14px] font-semibold text-black">{progress.done ? 'Continuer' : 'Commencer'} <ArrowRight size={16} /></Link>}
+            {first && <Link to={coursePath(current, first.lesson.id)} className="mt-5 flex h-11 items-center justify-center gap-2 rounded-xl bg-accent text-[14px] font-semibold text-black">{progress.done ? 'Continuer' : 'Commencer'} <ArrowRight size={16} /></Link>}
           </>}
           <h3 className="mt-6 text-[12px] font-semibold uppercase tracking-[0.14em] text-mute">Vous saurez</h3>
           <ul className="mt-3 grid gap-2">{current.outcomes.map((outcome) => <li key={outcome} className="flex gap-2 text-[13px] leading-snug text-soft"><Check size={15} className="mt-0.5 shrink-0" style={{ color: current.accent }} />{outcome}</li>)}</ul>

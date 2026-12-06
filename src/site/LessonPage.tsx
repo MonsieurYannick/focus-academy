@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Circle, Clock, Loader2, RotateCcw, X } from 'lucide-react'
-import { findLesson } from '../courses/catalog'
+import { coursePath, findLesson } from '../courses/catalog'
 import { api, ApiError } from '../account/api'
 import { LessonBody } from '../courses/LessonBody'
+import { LessonVideoPanel, LessonVideoProvider, lessonVideos, type MediaEntry } from '../courses/LessonVideo'
 import { QUIZ_PASS, useProgress } from '../courses/progress'
 import type { Module, QuizGrade, QuizQuestionPublic } from '../courses/types'
 import { NotFoundPage } from './NotFoundPage'
@@ -64,7 +65,7 @@ function Quiz({ courseId, module, questions }: { courseId: string; module: Modul
   </section>
 }
 
-interface LessonContent { body: string | null; moduleId: string; quiz: QuizQuestionPublic[] | null }
+interface LessonContent { body: string | null; moduleId: string; quiz: QuizQuestionPublic[] | null; media?: Record<string, MediaEntry> }
 
 /** Le texte de la leçon est demandé au serveur, qui vérifie l'accès du compte. */
 function useLessonContent(courseId: string, lessonId: string) {
@@ -88,32 +89,21 @@ export function LessonPage() {
   const visit = useProgress((state) => state.visit)
   useEffect(() => { if (found) visit(courseId, lessonId) }, [found, courseId, lessonId, visit])
   const { content, error } = useLessonContent(courseId, lessonId)
+  // Vidéos YouTube de la leçon (œuvres analysées et emplacements remplis) : affichées à côté du texte.
+  const videos = useMemo(() => content?.body ? lessonVideos(content.body, content.media ?? {}) : [], [content])
   if (!found) return <NotFoundPage />
   const body = content?.body
   const { course, module, lesson, previous, next } = found
   const lastOfModule = module.lessons[module.lessons.length - 1]?.id === lesson.id
 
-  return <div className="mx-auto grid max-w-6xl gap-10 px-5 py-10 lg:grid-cols-[240px_1fr]">
-    <aside className="hidden lg:block">
-      <nav className="sticky top-24 grid gap-5 text-[13px]" aria-label="Leçons du parcours">
-        <Link to={`/parcours/${course.id}`} className="font-semibold text-ink hover:text-accent">← {course.title}</Link>
-        {course.modules.filter((item) => item.lessons.length).map((item) => <div key={item.id}>
-          <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">{item.title}</div>
-          <ul className="grid gap-0.5">{item.lessons.map((entry) => <li key={entry.id}>
-            <Link to={`/parcours/${course.id}/${entry.id}`} className={`block rounded-md px-2 py-1 leading-snug ${entry.id === lesson.id ? 'bg-raised text-ink' : 'text-mute hover:text-soft'}`}>{entry.title}</Link>
-          </li>)}</ul>
-        </div>)}
-      </nav>
-    </aside>
-
-    <article className="min-w-0 max-w-3xl">
+  const articleBody = <>
       <div className="text-[12px] font-semibold uppercase tracking-[0.14em]" style={{ color: course.accent }}>{module.title}</div>
       <h1 className="mt-2 text-[34px] font-semibold leading-tight tracking-tight text-ink">{lesson.title}</h1>
       <div className="mt-3 flex items-center gap-3 text-[13px] text-mute"><span className="flex items-center gap-1"><Clock size={13} /> {lesson.minutes} min</span><span>·</span><span>{lesson.summary}</span></div>
       <div className="mt-8">
         {error ? <p role="alert" className="rounded-xl border border-rose-400/40 bg-rose-400/10 px-4 py-3 text-[14px] text-rose-100">{error}</p>
           : !content ? <p className="flex items-center gap-2 text-mute"><Loader2 size={16} className="animate-spin" /> Chargement de la leçon…</p>
-          : body ? <LessonBody markdown={body} checkPrefix={`${course.id}/${lesson.id}`} /> : <p className="text-soft">Cette leçon est en cours de rédaction.</p>}
+          : body ? <LessonBody markdown={body} checkPrefix={`${course.id}/${lesson.id}`} media={content.media} /> : <p className="text-soft">Cette leçon est en cours de rédaction.</p>}
       </div>
 
       <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-panel px-5 py-4">
@@ -122,12 +112,39 @@ export function LessonPage() {
           {done ? <><CheckCircle2 size={16} /> Leçon terminée</> : <><Check size={16} /> Marquer comme terminée</>}
         </button>
         <div className="flex gap-2">
-          {previous && <Link to={`/parcours/${course.id}/${previous.lesson.id}`} className="flex h-10 items-center gap-1.5 rounded-xl border border-line px-3 text-[13px] text-soft hover:text-ink"><ArrowLeft size={14} /> Précédente</Link>}
-          {next && <Link to={`/parcours/${course.id}/${next.lesson.id}`} onClick={() => { if (!done) completeLesson(course.id, lesson.id, true) }} className="flex h-10 items-center gap-1.5 rounded-xl border border-line px-3 text-[13px] text-ink hover:bg-raised">Suivante <ArrowRight size={14} /></Link>}
+          {previous && <Link to={coursePath(course, previous.lesson.id)} className="flex h-10 items-center gap-1.5 rounded-xl border border-line px-3 text-[13px] text-soft hover:text-ink"><ArrowLeft size={14} /> Précédente</Link>}
+          {next && <Link to={coursePath(course, next.lesson.id)} onClick={() => { if (!done) completeLesson(course.id, lesson.id, true) }} className="flex h-10 items-center gap-1.5 rounded-xl border border-line px-3 text-[13px] text-ink hover:bg-raised">Suivante <ArrowRight size={14} /></Link>}
         </div>
       </div>
 
       {lastOfModule && content?.quiz && content.quiz.length > 0 && <Quiz key={module.id} courseId={course.id} module={module} questions={content.quiz} />}
-    </article>
+  </>
+
+  if (videos.length) return <LessonVideoProvider videos={videos}>
+    <div className="mx-auto grid max-w-[1400px] gap-8 px-5 py-8 lg:grid-cols-[minmax(0,11fr)_minmax(0,10fr)] lg:py-10 xl:gap-12">
+      <div className="min-w-0">
+        <div className="grid gap-3 lg:sticky lg:top-20">
+          <Link to={coursePath(course)} className="text-[13px] font-semibold text-soft hover:text-accent">← {course.title}</Link>
+          <LessonVideoPanel />
+        </div>
+      </div>
+      <article className="min-w-0">{articleBody}</article>
+    </div>
+  </LessonVideoProvider>
+
+  return <div className="mx-auto grid max-w-6xl gap-10 px-5 py-10 lg:grid-cols-[240px_1fr]">
+    <aside className="hidden lg:block">
+      <nav className="sticky top-24 grid gap-5 text-[13px]" aria-label="Leçons du parcours">
+        <Link to={coursePath(course)} className="font-semibold text-ink hover:text-accent">← {course.title}</Link>
+        {course.modules.filter((item) => item.lessons.length).map((item) => <div key={item.id}>
+          <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">{item.title}</div>
+          <ul className="grid gap-0.5">{item.lessons.map((entry) => <li key={entry.id}>
+            <Link to={coursePath(course, entry.id)} className={`block rounded-md px-2 py-1 leading-snug ${entry.id === lesson.id ? 'bg-raised text-ink' : 'text-mute hover:text-soft'}`}>{entry.title}</Link>
+          </li>)}</ul>
+        </div>)}
+      </nav>
+    </aside>
+
+    <article className="min-w-0 max-w-3xl">{articleBody}</article>
   </div>
 }

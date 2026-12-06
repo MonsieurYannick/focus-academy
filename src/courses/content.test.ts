@@ -7,6 +7,9 @@ import { SETS } from '../studio/sets'
 import { PORTRAITS } from '../labs/portraits'
 import { CHALLENGES } from '../labs/challenges'
 import { QUIZZES } from '../../worker/content'
+import { SOFTWARE } from './software'
+
+const mediaSlots = new Map<string, string>()
 
 const WIDGETS = ['equivalences', 'carre-inverse', 'ratio', 'balance-blancs', 'taille-apparente', 'profondeur']
 const read = (courseId: string, lessonId: string) => readFileSync(join(__dirname, courseId, `${lessonId}.md`), 'utf8')
@@ -41,6 +44,18 @@ describe('contenu des parcours', () => {
             expect(existsSync(join(__dirname, '../../public', src))).toBe(true)
             expect(caption ?? '').toMatch(/Photo : .+, Unsplash\./)
           }
+          for (const [, nom] of body.matchAll(/^:::logiciel\{nom="([^"]+)"\}/gm)) expect(Object.keys(SOFTWARE)).toContain(nom)
+          for (const [, attributes] of body.matchAll(/::oeuvre\{([^}]*)\}/g)) {
+            expect(attributes).toMatch(/youtube="[\w-]{11}"/)
+            expect(attributes).toMatch(/titre="[^"]+"/)
+          }
+          for (const [, attributes] of body.matchAll(/::media\{([^}]*)\}/g)) {
+            const slot = attributes.match(/id="([a-z0-9-]{3,80})"/)?.[1]
+            expect(slot, `emplacement média mal nommé dans ${course.id}/${lesson.id}`).toBeTruthy()
+            // Un identifiant d'emplacement ne sert qu'une fois dans toute l'école.
+            expect(mediaSlots.get(slot!) ?? `${course.id}/${lesson.id}`).toBe(`${course.id}/${lesson.id}`)
+            mediaSlots.set(slot!, `${course.id}/${lesson.id}`)
+          }
           // Chaque bloc ::: ouvert est refermé.
           const opens = (body.match(/^:::[a-z]/gm) ?? []).length
           const closes = (body.match(/^:::\s*$/gm) ?? []).length
@@ -48,7 +63,7 @@ describe('contenu des parcours', () => {
         }
       })
 
-      it(`${course.id}/${module.id} : quiz bien formé`, () => {
+      if (!course.reference) it(`${course.id}/${module.id} : quiz bien formé`, () => {
         const quiz = QUIZZES[course.id]?.[module.id]
         expect(quiz?.length ?? 0).toBeGreaterThanOrEqual(4)
         for (const question of quiz ?? []) {

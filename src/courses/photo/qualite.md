@@ -60,6 +60,8 @@ Une même source douce peut donner une image contrastée ou douce selon **ce qui
 Dans le studio 3D, sélectionnez une source et faites varier seulement la **taille** du modificateur, puis seulement sa **distance**. Regardez le bord de l’ombre du nez dans la vue Photo : c’est là que la différence se voit le mieux.
 :::
 
+La mission ci-dessous construit un schéma « Rembrandt », expliqué au module 4. Ici, ne retenez qu’une chose : comment la taille et la distance de la source changent le bord de l’ombre du nez.
+
 ::mission{id="rembrandt"}
 
 :::erreurs

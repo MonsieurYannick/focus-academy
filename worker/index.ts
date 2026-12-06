@@ -4,7 +4,7 @@ import {
   clientIp, createSession, currentUser, destroySession, hasFullAccess, normalizeEmail, publicUser, rateLimit, recordAttempt,
   requireAdmin, requireFull, requireUser, validEmail, type UserRow,
 } from './auth'
-import { gradeQuiz, lessonContent, findModule, VALID_LESSON_KEYS } from './content'
+import { allMediaSlots, gradeQuiz, lessonContent, findModule, mediaSlotsIn, VALID_LESSON_KEYS } from './content'
 import { secrets } from './secrets'
 import { getPrice, handleWebhook, paymentsReady, startPayment, verifyPayment } from './payments'
 import { declarePayment, getManualSettings, pendingDeclaration, reviewPayment, saveManualSettings } from './manual'
@@ -165,7 +165,14 @@ route('GET', '/api/lessons/([a-z0-9-]+)/([a-z0-9-]+)', async (request, env, [cou
   await requireFull(env, request)
   const content = lessonContent(courseId, lessonId)
   if (!content) throw new HttpError(404, 'Leçon introuvable.')
-  return json(content)
+  // Liens collés par l'école pour les emplacements ::media de cette leçon (absents = rien à afficher).
+  const slots = mediaSlotsIn(content.body).map((item) => item.slot)
+  const media: Record<string, { url: string; credit: string }> = {}
+  if (slots.length) {
+    const rows = await env.DB.prepare(`SELECT slot, url, credit FROM media WHERE slot IN (${slots.map(() => '?').join(', ')})`).bind(...slots).all<{ slot: string; url: string; credit: string }>()
+    for (const row of rows.results) media[row.slot] = { url: row.url, credit: row.credit }
+  }
+  return json({ ...content, media })
 })
 
 route('POST', '/api/quiz/([a-z0-9-]+)/([a-z0-9-]+)', async (request, env, [courseId, moduleId]) => {
@@ -348,6 +355,32 @@ route('POST', '/api/admin/payments/([a-z0-9-]{10,40})', async (request, env, [re
   const decision = text((await body(request)).decision, 10)
   if (decision !== 'accept' && decision !== 'reject') throw new HttpError(400, 'Décision invalide.')
   await reviewPayment(env, reference, decision === 'accept')
+  return json({ ok: true })
+})
+
+route('GET', '/api/admin/media', async (request, env) => {
+  await requireAdmin(env, request)
+  const rows = await env.DB.prepare('SELECT slot, url, credit, updated_at FROM media').all<{ slot: string; url: string; credit: string; updated_at: number }>()
+  const urls = new Map(rows.results.map((row) => [row.slot, row]))
+  return json({ slots: allMediaSlots().map((item) => ({ ...item, url: urls.get(item.slot)?.url ?? '', credit: urls.get(item.slot)?.credit ?? '', updatedAt: urls.get(item.slot)?.updated_at ?? null })) })
+})
+
+/** { slot, url, credit } : url vide = retirer le lien (l'emplacement n'affiche plus rien) ; credit = créateur de la vidéo. */
+route('POST', '/api/admin/media', async (request, env) => {
+  await requireAdmin(env, request)
+  const input = await body(request)
+  const slot = text(input.slot, 80)
+  if (!allMediaSlots().some((item) => item.slot === slot)) throw new HttpError(404, 'Emplacement inconnu.')
+  const url = text(input.url, 500)
+  if (!url) {
+    await env.DB.prepare('DELETE FROM media WHERE slot = ?').bind(slot).run()
+    return json({ ok: true })
+  }
+  let parsed: URL
+  try { parsed = new URL(url) } catch { throw new HttpError(400, 'Collez une adresse complète (https://…).') }
+  if (parsed.protocol !== 'https:') throw new HttpError(400, 'Le lien doit commencer par https://')
+  const credit = text(input.credit, 120)
+  await env.DB.prepare('INSERT INTO media (slot, url, credit, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT (slot) DO UPDATE SET url = excluded.url, credit = excluded.credit, updated_at = excluded.updated_at').bind(slot, url, credit, now()).run()
   return json({ ok: true })
 })
 

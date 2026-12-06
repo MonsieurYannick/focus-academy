@@ -58,7 +58,7 @@ Dans Resolve, c’est la raison de la séparation en nœuds : les nœuds de **co
 - Un preset est un point de départ ; l’exposition et la peau se règlent toujours à la main.
 :::
 
-::labocouleur{panneau="looks" image="homme-peau-mate-sourire"}
+::labocouleur{panneau="looks" image="homme-peau-mate-sourire" consigne="Essayez chaque préréglage, puis ajustez-le dans Primaire et TSL : la peau doit rester crédible."}
 
 :::terrain
 **Selon l’événement** :

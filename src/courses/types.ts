@@ -32,6 +32,11 @@ export interface Course {
   tools: string[]
   outcomes: string[]
   modules: Module[]
+  /** 'formateur' : cours rédigé d'après les supports du formateur (rubrique « Cours du formateur »).
+   *  Absent : atelier pratique (tutos, labos, exercices) de la rubrique « Ateliers pratiques ». */
+  section?: 'formateur'
+  /** Ressource de consultation (glossaire, tables, fiches) : pas de quiz ni de certificat. */
+  reference?: boolean
 }
 
 /** Part de bonnes réponses pour valider un quiz (le serveur utilise la même valeur). */

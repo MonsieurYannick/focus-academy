@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Layout } from './site/Layout'
 import { HomePage } from './site/HomePage'
-import { CatalogPage } from './site/CatalogPage'
+import { CatalogPage, TeacherCoursesPage } from './site/CatalogPage'
 import { CoursePage } from './site/CoursePage'
 import { LessonPage } from './site/LessonPage'
 import { ProgressPage } from './site/ProgressPage'
@@ -32,6 +32,9 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: 'cours', element: <TeacherCoursesPage /> },
+      { path: 'cours/:courseId', element: <CoursePage /> },
+      { path: 'cours/:courseId/:lessonId', element: <RequireAccess><LessonPage /></RequireAccess> },
       { path: 'parcours', element: <CatalogPage /> },
       { path: 'parcours/:courseId', element: <CoursePage /> },
       { path: 'parcours/:courseId/:lessonId', element: <RequireAccess><LessonPage /></RequireAccess> },

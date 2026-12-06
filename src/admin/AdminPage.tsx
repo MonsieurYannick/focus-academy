@@ -9,6 +9,7 @@ import { QUIZ_PASS } from '../courses/types'
 import type { ProgressData } from '../courses/progress'
 import { NotFoundPage } from '../site/NotFoundPage'
 import { Certificates } from './Certificates'
+import { MediaAdmin } from './Media'
 
 interface Student {
   id: string; email: string; name: string; role: 'student' | 'admin'; access: Access
@@ -340,6 +341,7 @@ const TABS = [
   { id: 'codes', label: 'Codes d’invitation' },
   { id: 'paiements', label: 'Paiements' },
   { id: 'certificats', label: 'Certificats' },
+  { id: 'medias', label: 'Médias des cours' },
   { id: 'reglages', label: 'Réglages' },
 ] as const
 
@@ -361,6 +363,7 @@ export function AdminPage() {
       {tab === 'codes' && <Invites />}
       {tab === 'paiements' && <Payments />}
       {tab === 'certificats' && <Certificates />}
+      {tab === 'medias' && <MediaAdmin />}
       {tab === 'reglages' && <Settings />}
     </div>
   </div>

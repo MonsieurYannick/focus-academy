@@ -5,6 +5,6 @@ export function NotFoundPage() {
     <div className="font-mono text-[13px] text-accent">404</div>
     <h1 className="mt-2 text-[28px] font-semibold text-ink">Cette page n’existe pas</h1>
     <p className="mt-2 text-[15px] text-mute">Le lien est peut-être ancien, ou la leçon a changé d’adresse.</p>
-    <Link to="/parcours" className="mt-6 inline-flex h-11 items-center rounded-xl bg-accent px-5 text-[14px] font-semibold text-black">Voir les parcours</Link>
+    <Link to="/cours" className="mt-6 inline-flex h-11 items-center rounded-xl bg-accent px-5 text-[14px] font-semibold text-black">Voir les cours</Link>
   </div>
 }

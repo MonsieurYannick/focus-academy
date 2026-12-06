@@ -76,7 +76,7 @@ La couleur porte une émotion, mais **sa signification dépend de la culture et 
 - Les angles de la roue TSL et du vectorscope **ne sont pas les mêmes**.
 :::
 
-::labocouleur{panneau="primaire" image="lifestyle"}
+::labocouleur{panneau="primaire" image="lifestyle" consigne="Pour les exercices de cette leçon : onglet Primaire (Température, Teinte, Saturation), puis onglet TSL. Les scopes viendront au module 2."}
 
 :::erreurs
 - **Parler de « plus chaud » pour dire « plus saturé »** : ce sont deux réglages différents.

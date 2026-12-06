@@ -1,0 +1,231 @@
+// Rubrique « Cours du formateur » : le cours de référence de Yannick Eliysha (XTUDIOO),
+// réécrit et mis en forme d'après ses supports PDF de formation (voir docs/cours-formateur.md).
+// Comme pour les ateliers, ce fichier ne contient que le programme : le texte des leçons
+// (src/courses/formateur-*/*.md) et les quiz sont servis par le Worker aux seuls comptes autorisés.
+import type { Course, Lesson } from './types'
+
+const lesson = (id: string, title: string, minutes: number, summary: string): Lesson => ({ id, title, minutes, summary })
+const AUTHOR_TOOLS = ['Votre appareil (reflex, hybride ou smartphone)', 'Un carnet de terrain']
+
+export const TEACHER_COURSES: Course[] = [
+  {
+    id: 'formateur-fondations',
+    section: 'formateur',
+    title: 'Partie 1 — Les fondations de l’image',
+    tagline: 'Lumière, matériel, exposition, netteté, composition, couleur et genres photographiques : tout ce qu’il faut pour devenir un débutant éclairé.',
+    level: 'Débutant',
+    hours: 40,
+    status: 'available',
+    accent: '#f5b544',
+    tools: AUTHOR_TOOLS,
+    outcomes: [
+      'Nommer une lumière (quantité, direction, dureté, couleur) avant de déclencher',
+      'Choisir, tester et entretenir son matériel en climat chaud et humide',
+      'Exposer en manuel avec l’histogramme et la correction d’exposition',
+      'Maîtriser la mise au point, la profondeur de champ et l’hyperfocale',
+      'Composer et cadrer avec intention, en photo comme en vidéo',
+      'Mesurer et mélanger les lumières sans dominantes',
+      'Aborder portrait, rue, paysage, produit, événement et sport',
+    ],
+    modules: [
+      { id: 'lumiere', title: 'Module 1 — La lumière, l’œil et l’image', summary: 'Ce qu’est la lumière, ce que voit l’œil, ce qu’enregistre le capteur.', lessons: [
+        lesson('bienvenue', 'Avant de commencer : la méthode de la formation', 25, 'Les quatre piliers, les trois vitesses, le contrat de progression et l’exercice 0.'),
+        lesson('lumiere-oeil', 'La lumière et l’œil', 35, 'Quantité, direction, dureté, couleur ; carré inverse ; pourquoi l’œil et l’appareil ne voient pas pareil.'),
+        lesson('capteur-resolution', 'Du capteur au fichier', 30, 'Le chemin de la lumière, les types de capteurs et la résolution réellement utile.'),
+        lesson('pratique-lumiere', 'Atelier, exercices et auto-évaluation', 60, 'Voir la lumière avant de la photographier.'),
+      ] },
+      { id: 'materiel', title: 'Module 2 — Le matériel de A à Z', summary: 'Appareils, capteurs, objectifs, accessoires, achat et entretien.', lessons: [
+        lesson('familles-boitiers', 'Les familles d’appareils et l’anatomie d’un boîtier', 40, 'Le marché, les familles, les organes, le viseur et l’obturateur.'),
+        lesson('autofocus-capteurs', 'Autofocus, capteurs, processeur, stabilisation', 40, 'Comment l’appareil trouve la netteté, enregistre la couleur et lutte contre le flou.'),
+        lesson('objectifs', 'Les objectifs', 40, 'Anatomie, familles et usages, montures et adaptateurs.'),
+        lesson('accessoires-stockage', 'Accessoires, cartes et fiches techniques', 35, 'Les accessoires par fonction, le calcul du stockage et la lecture d’une fiche technique.'),
+        lesson('acheter-entretenir', 'Acheter, s’équiper, entretenir', 40, 'Neuf ou occasion, sept kits par métier, entretien en climat humide, réglages à faire une fois.'),
+        lesson('pratique-materiel', 'Atelier, exercices et auto-évaluation', 120, 'Reconnaître, tester et prendre en main un appareil.'),
+      ] },
+      { id: 'exposition', title: 'Module 3 — L’exposition', summary: 'Ouverture, vitesse, ISO, mesure, histogramme et filtres.', lessons: [
+        lesson('triangle', 'Une seule quantité de lumière : ouverture, vitesse, ISO', 45, 'Les trois réglages, leurs séries et leurs effets secondaires.'),
+        lesson('mesure-histogramme', 'Mesurer, lire l’histogramme, filtrer', 40, 'Posemètre, modes de mesure, histogramme, correction d’exposition et filtres.'),
+        lesson('reglages-depart', 'Vos réglages de départ, situation par situation', 25, 'Des points de départ concrets pour les situations courantes.'),
+        lesson('pratique-exposition', 'Atelier, exercices et auto-évaluation', 90, 'Le protocole des 5 diaphs.'),
+      ] },
+      { id: 'nettete', title: 'Module 4 — Mise au point et profondeur de champ', summary: 'Diagnostiquer le flou, régler l’autofocus, maîtriser la zone nette.', lessons: [
+        lesson('mise-au-point', 'Net ou flou : causes, autofocus et gestes', 35, 'Nommer la cause d’un flou, régler l’autofocus, tenir l’appareil.'),
+        lesson('profondeur-champ', 'Profondeur de champ, hyperfocale et point en vidéo', 40, 'Les quatre facteurs, le cercle de confusion, l’hyperfocale et le changement de point.'),
+        lesson('pratique-nettete', 'Atelier, exercices et auto-évaluation', 75, 'La carte de la profondeur de champ.'),
+      ] },
+      { id: 'composition', title: 'Module 5 — Composition et cadrage', summary: 'Décider, organiser le cadre, faire exister l’espace.', lessons: [
+        lesson('composer', 'Décider, puis composer', 35, 'La décision, les six éléments de la composition, les tiers et les points forts.'),
+        lesson('cadrer', 'Cadrer, donner de la profondeur, composer en vidéo', 35, 'Ce qui entre et ce qui sort du cadre, la profondeur, ce qui change en vidéo.'),
+        lesson('pratique-composition', 'Atelier, exercices et auto-évaluation', 75, 'Une même scène, dix compositions.'),
+      ] },
+      { id: 'couleur', title: 'Module 6 — Lumière et couleur', summary: 'Kelvins, IRC, espaces couleur, lumières naturelles et artificielles.', lessons: [
+        lesson('temperature-qualite', 'Température, IRC et chaîne de la couleur', 40, 'Les kelvins, la qualité des sources, les espaces colorimétriques et la profondeur de bits.'),
+        lesson('sources', 'Lumière naturelle, lumière artificielle, mélanges', 40, 'Lire l’heure et le ciel, les familles de sources, les mélanges de lumière.'),
+        lesson('grammaire-couleurs', 'Psychologie et grammaire des couleurs', 25, 'Ce que les couleurs racontent et comment les associer.'),
+        lesson('pratique-couleur', 'Atelier, exercices et auto-évaluation', 90, 'Fabriquer une lumière.'),
+      ] },
+      { id: 'genres', title: 'Module 7 — Photographie appliquée : les genres', summary: 'Portrait, rue, paysage, produit, événement, sport.', lessons: [
+        lesson('portrait-rue', 'Le portrait, la rue et le reportage', 40, 'Diriger, éclairer, raconter ; photographier les gens avec respect.'),
+        lesson('paysage-produit', 'Le paysage, le produit et le packaging', 40, 'Lumière, netteté et méthode en extérieur et sur table.'),
+        lesson('evenement-sport', 'L’événement et le sport', 40, 'Mariage, cérémonie, entreprise ; action et vitesse.'),
+        lesson('pratique-genres', 'Atelier, exercices et auto-évaluation', 180, 'Une journée, trois genres.'),
+      ] },
+    ],
+  },
+  {
+    id: 'formateur-postproduction',
+    section: 'formateur',
+    title: 'Partie 2 — Fichiers, développement et couleur',
+    tagline: 'Le flux RAW, la sauvegarde, le développement, la retouche et la méthode couleur Lightroom et Capture One.',
+    level: 'Intermédiaire',
+    hours: 24,
+    status: 'available',
+    accent: '#7cc4ff',
+    tools: ['Lightroom Classic ou Lightroom', 'Capture One', 'Photopea (gratuit)', 'Un disque externe'],
+    outcomes: [
+      'Organiser, nommer et sauvegarder ses fichiers sans jamais perdre une séance',
+      'Développer un RAW dans le bon ordre',
+      'Faire des retouches locales crédibles',
+      'Traiter une série cohérente rapidement',
+      'Corriger puis styliser la couleur : TSL, color grading, calibration',
+      'Retoucher la peau sans effet plastique',
+    ],
+    modules: [
+      { id: 'flux-raw', title: 'Module 8 — Le flux RAW et la gestion de fichiers', summary: 'Formats, arborescence, catalogue, sauvegarde, import.', lessons: [
+        lesson('formats-organisation', 'RAW, JPEG, HEIF, arborescence et logiciels', 40, 'Ce qui se joue dans chaque format, nommer et ranger, catalogue ou dossiers.'),
+        lesson('sauvegarde-import', 'Sauvegarder et importer', 35, 'La règle 3-2-1 et le protocole d’import étape par étape.'),
+        lesson('pratique-flux', 'Atelier, exercices et auto-évaluation', 90, 'Construire un flux de travail en 90 minutes.'),
+      ] },
+      { id: 'developpement', title: 'Module 9 — Développement et retouche', summary: 'Du dématriçage à la série cohérente.', lessons: [
+        lesson('corrections-base', 'Le dématriçage et les corrections de base', 40, 'Ce qui se passe à l’ouverture d’un RAW et l’ordre logique des corrections.'),
+        lesson('retouches-locales', 'Retouches locales et techniques avancées', 40, 'Le vrai métier : masques, pinceaux, dégradés et techniques utiles.'),
+        lesson('serie', 'Traiter une série', 25, 'La cohérence avant la perfection.'),
+        lesson('pratique-developpement', 'Atelier, exercices et auto-évaluation', 120, 'Restitution, puis interprétation.'),
+      ] },
+      { id: 'couleur-pro', title: 'Module 9 bis — Couleur et color grading', summary: 'La méthode couleur du formateur, dans Lightroom et Capture One.', lessons: [
+        lesson('methode-couleur', 'Corriger avant de styliser', 35, 'La méthode en cinq temps et les réglages de couleur expliqués.'),
+        lesson('tsl-grading', 'TSL, color grading, courbes et calibration', 50, 'Corriger une couleur, installer une ambiance, signer le rendu.'),
+        lesson('peau-serie-couleur', 'La peau, la série et la livraison', 35, 'Retoucher la peau sans plastique, traiter une série, exporter.'),
+        lesson('capture-one', 'Le même travail dans Capture One', 35, 'Équivalences et méthode dans Capture One.'),
+        lesson('pratique-couleur-pro', 'Rendus, recettes, exercices et fiche mémo', 90, 'Trois rendus, sept recettes, le diagnostic, les exercices et la fiche à garder près du logiciel.'),
+      ] },
+    ],
+  },
+  {
+    id: 'formateur-video',
+    section: 'formateur',
+    title: 'Partie 3 — Passer à la vidéo',
+    tagline: 'Langage du cinéma, réglages de tournage, son et éclairage : de la photo au film.',
+    level: 'Intermédiaire',
+    hours: 30,
+    status: 'available',
+    accent: '#ff7a8a',
+    tools: ['Votre appareil ou smartphone en vidéo', 'Un micro (cravate ou canon)', 'Une ou deux lumières'],
+    outcomes: [
+      'Penser en plans, en échelles et en mouvements',
+      'Respecter la continuité et préparer un découpage',
+      'Régler cadence, obturateur et exposition vidéo',
+      'Enregistrer un son propre et le mixer',
+      'Éclairer une interview et une scène',
+    ],
+    modules: [
+      { id: 'langage', title: 'Module 10 — Du photo au cinéma : langage et grammaire', summary: 'Plans, mouvements, continuité, découpage, interview.', lessons: [
+        lesson('plans-mouvements', 'Le plan, l’échelle des plans, les mouvements', 40, 'L’unité de base du film et ce que chaque choix raconte.'),
+        lesson('continuite-decoupage', 'Continuité, découpage et storyboard', 35, 'Les règles de grammaire et la préparation.'),
+        lesson('interview-genres', 'Diriger une interview ; documentaire, fiction, publicité, réseaux', 40, 'La méthode professionnelle d’entretien et les différences entre genres.'),
+        lesson('pratique-langage', 'Atelier, exercices et auto-évaluation', 180, 'La séquence de 60 secondes.'),
+      ] },
+      { id: 'tournage', title: 'Module 11 — Tournage : réglages, mouvement, cadence', summary: 'Réglages fixes, cadences, exposition vidéo, supports.', lessons: [
+        lesson('reglages-cadences', 'Les réglages qui décident tout, les cadences', 35, 'Ce qu’on règle une fois et ce que chaque cadence permet.'),
+        lesson('expo-video', 'Son à l’image, exposition vidéo et règle des 180°', 40, 'Synchroniser, waveform, zebras, IRE et obturateur.'),
+        lesson('supports-methode', 'Supports, ralentis et journée de tournage', 35, 'Choisir l’outil de mouvement, tourner un ralenti, organiser la journée.'),
+        lesson('pratique-tournage', 'Atelier, exercices et auto-évaluation', 150, 'Séquence interview propre.'),
+      ] },
+      { id: 'son', title: 'Module 12 — Le son', summary: 'Unités, micros, placement, enregistrement, mixage, musique.', lessons: [
+        lesson('unites-micros', 'Pourquoi le son décide, unités et micros', 40, 'dB, dBFS, LUFS et les familles de micros.'),
+        lesson('placer-enregistrer', 'Placer un micro et régler l’enregistrement', 35, 'La distance, le gain, le limiteur et l’écoute.'),
+        lesson('mixage-musique', 'Réparer, mixer, choisir la musique', 35, 'Le son au montage et la musique légale.'),
+        lesson('pratique-son', 'Atelier, exercices et auto-évaluation', 90, 'Le son impeccable.'),
+      ] },
+      { id: 'eclairage-video', title: 'Module 13 — Éclairage vidéo et contrôle d’image', summary: 'Taille de source, trois points, interview, scène, sécurité.', lessons: [
+        lesson('sources-trois-points', 'Taille de source, instruments et éclairage 3 points', 40, 'La loi fondamentale, les outils et le schéma de base.'),
+        lesson('interview-scene', 'Éclairer une interview, une scène, en lumière naturelle', 40, 'La recette de référence, la lumière motivée et le budget zéro.'),
+        lesson('multicam-securite', 'Multicaméra et sécurité sur le plateau', 25, 'Cohérence des couleurs entre caméras et règles non négociables.'),
+        lesson('pratique-eclairage', 'Atelier, exercices et auto-évaluation', 150, 'L’interview signature.'),
+      ] },
+    ],
+  },
+  {
+    id: 'formateur-expert',
+    section: 'formateur',
+    title: 'Partie 4 — Finition et métier',
+    tagline: 'Montage, étalonnage, export, motion design, effets visuels, puis le métier : clients, prix, droits et projets.',
+    level: 'Avancé',
+    hours: 30,
+    status: 'available',
+    accent: '#b892ff',
+    tools: ['DaVinci Resolve (gratuit) ou un autre logiciel de montage', 'Un tableur'],
+    outcomes: [
+      'Organiser un projet de montage et monter avec rythme et sens',
+      'Étalonner, finaliser le son, titrer et exporter pour chaque cible',
+      'Produire un habillage et une incrustation propres',
+      'Chiffrer une prestation, protéger ses droits et gérer un projet',
+    ],
+    modules: [
+      { id: 'montage', title: 'Module 14 — Montage, étalonnage et finition', summary: 'Logiciels, organisation, rythme, couleur, son, titres, export.', lessons: [
+        lesson('logiciels-organisation', 'Choisir son logiciel, organiser son projet', 35, 'Les logiciels de montage et la structure qui fait gagner des jours.'),
+        lesson('art-montage', 'L’art du montage : rythme, structure, sens', 40, 'Comment un montage raconte.'),
+        lesson('etalonnage-son', 'Étalonner et finaliser le son', 35, 'Corriger puis créer ; le son en fin de chaîne.'),
+        lesson('titres-export', 'Titres, export et contrôle qualité', 35, 'Habillage minimal, réglages d’export par cible, checklist de livraison.'),
+        lesson('pratique-montage', 'Atelier, exercices et auto-évaluation', 420, 'Un film de 90 secondes, de A à Z.'),
+      ] },
+      { id: 'motion', title: 'Module 15 — Motion design, VFX et habillage', summary: 'Typographie, animation, compositing, incrustation, suivi.', lessons: [
+        lesson('typo-animation', 'Typographie, animation et éléments d’habillage', 40, 'Les règles de la profession et les principes d’animation.'),
+        lesson('compositing-keying', 'Compositing et incrustation sur fond vert', 40, 'Les fondations du compositing et la méthode complète du keying.'),
+        lesson('tracking-effets', 'Suivi, stabilisation, nettoyage et outils modernes', 35, 'Tracking, nettoyage d’image, effets et simulations.'),
+        lesson('pratique-motion', 'Atelier, exercices et auto-évaluation', 180, 'Habillage complet d’une vidéo.'),
+      ] },
+      { id: 'metier', title: 'Module 16 — Métier : client, prix, droits, projets', summary: 'Vivre de l’image, proprement et durablement.', lessons: [
+        lesson('client-prix', 'Le client et le chiffrage', 40, 'Du premier contact à la livraison ; chiffrer avec une méthode.'),
+        lesson('droits-gestion', 'Droits, administration et gestion', 40, 'Le socle juridique et la gestion de l’activité.'),
+        lesson('production-croissance', 'Production, prospection, éthique', 40, 'Gérer un projet, se développer, rester responsable.'),
+        lesson('pratique-metier', 'Atelier, exercices et auto-évaluation', 180, 'Construire son offre professionnelle.'),
+      ] },
+    ],
+  },
+  {
+    id: 'formateur-outils',
+    section: 'formateur',
+    reference: true,
+    title: 'Boîte à outils du formateur',
+    tagline: 'Glossaire, tables de référence, checklists, modèles de documents, plan sur 12 semaines, dépannage et fiches mémo : à garder sous la main.',
+    level: 'Tous niveaux',
+    hours: 6,
+    status: 'available',
+    accent: '#6fd3a8',
+    tools: ['À consulter pendant les cours et sur le terrain'],
+    outcomes: [
+      'Retrouver un mot, une valeur ou un réglage en quelques secondes',
+      'Partir en séance avec la bonne checklist',
+      'Suivre sa progression sur 12 semaines',
+      'Dépanner les problèmes les plus courants',
+    ],
+    modules: [
+      { id: 'reference', title: 'Consulter', summary: 'Le vocabulaire et les valeurs de référence.', lessons: [
+        lesson('glossaire', 'Glossaire du photographe et du vidéaste', 30, 'Les mots du métier, définis simplement.'),
+        lesson('tables', 'Tables et abaques de référence', 20, 'Les valeurs à connaître ou à retrouver vite.'),
+        lesson('fiches-memo', 'Fiches mémo', 20, 'Les recettes et repères essentiels sur une page.'),
+      ] },
+      { id: 'terrain', title: 'Préparer et dépanner', summary: 'Les outils pour partir en séance et régler un problème.', lessons: [
+        lesson('checklists', 'Checklists imprimables', 15, 'Avant, pendant et après une séance ou un tournage.'),
+        lesson('fiches-choix', 'Fiches de choix et cahiers des charges', 20, 'Choisir un matériel, cadrer une commande.'),
+        lesson('depannage', 'Dépannage express', 20, 'Symptôme, cause probable, solution.'),
+      ] },
+      { id: 'organiser', title: 'Organiser sa progression et son activité', summary: 'Plan de travail, suivi, modèles et ressources.', lessons: [
+        lesson('plan-12-semaines', 'Plan de progression sur 12 semaines et suivi', 20, 'Un programme semaine par semaine et la feuille de suivi.'),
+        lesson('modeles', 'Modèles de documents', 20, 'Autorisation de droit à l’image, devis, feuille de service, suivi de commande, facture et clauses de contrat.'),
+        lesson('ressources', 'Ressources et outils', 15, 'Logiciels, sites et références utiles.'),
+      ] },
+    ],
+  },
+]

@@ -11,7 +11,7 @@ Un creux d’acné, par exemple, est un petit relief : sa partie basse reçoit m
 - **Micro D&B** : à 100–200 % de zoom, pinceau de la taille du défaut. On égalise les petites irrégularités, pore par pore, tache par tache. C’est le travail du high-end, parfois plusieurs heures.
 - **Macro D&B** : à 25–50 % de zoom, grand pinceau. On **sculpte** le visage : renforcer les pommettes, creuser légèrement sous la mâchoire, éclaircir l’arête du nez et le centre du front. C’est le maquillage de la lumière.
 
-::labo{outil="dodge-burn" portrait="peau-foncee-lumiere-chaude"}
+::labo{outil="dodge-burn" portrait="peau-foncee-lumiere-chaude" consigne="Activez la vue d’aide, puis peignez à très faible flux : éclaircir les creux, assombrir les bosses."}
 
 ## Mise en place (Photopea / Photoshop)
 

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Aperture, Clapperboard, Palette, Sparkles } from 'lucide-react'
-import { COURSES } from '../courses/catalog'
+import { ATELIERS, COURSES, coursePath, TEACHER_COURSES } from '../courses/catalog'
 import { useProgress } from '../courses/progress'
 import { useAccount } from '../account/store'
 import { CourseCard } from './CatalogPage'
@@ -29,7 +29,7 @@ export function HomePage() {
               : !user.full
               ? <Link to="/acces" className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-[14px] font-semibold text-black">Débloquer les cours <ArrowRight size={16} /></Link>
               : lastLesson && last
-              ? <Link to={`/parcours/${last.course}/${last.lesson}`} className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-[14px] font-semibold text-black">Reprendre : {lastLesson.title} <ArrowRight size={16} /></Link>
+              ? <Link to={coursePath(last.course, last.lesson)} className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-[14px] font-semibold text-black">Reprendre : {lastLesson.title} <ArrowRight size={16} /></Link>
               : <Link to="/parcours/photo" className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-[14px] font-semibold text-black">Commencer le parcours photo <ArrowRight size={16} /></Link>}
             <Link to="/studio" className="inline-flex h-11 items-center gap-2 rounded-xl border border-line px-5 text-[14px] font-semibold text-ink hover:bg-raised"><Aperture size={16} /> {user?.full ? 'Ouvrir le studio 3D' : 'Essayer le studio 3D gratuitement'}</Link>
           </div>
@@ -57,10 +57,20 @@ export function HomePage() {
 
     <section className="mx-auto max-w-6xl px-5 py-4">
       <div className="flex items-end justify-between gap-4">
-        <h2 className="text-[28px] font-semibold tracking-tight text-ink">Les parcours</h2>
+        <h2 className="text-[28px] font-semibold tracking-tight text-ink">Cours du formateur</h2>
+        <Link to="/cours" className="text-[14px] font-semibold text-accent">Tout voir →</Link>
+      </div>
+      <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-mute">Le cours de référence, de débutant à expert, rédigé d’après les supports de formation de Yannick Eliysha (XTUDIOO).</p>
+      <div className="mt-6 grid gap-4 md:grid-cols-2">{TEACHER_COURSES.map((item) => <CourseCard key={item.id} course={item} />)}</div>
+    </section>
+
+    <section className="mx-auto mt-12 max-w-6xl px-5 py-4">
+      <div className="flex items-end justify-between gap-4">
+        <h2 className="text-[28px] font-semibold tracking-tight text-ink">Ateliers pratiques</h2>
         <Link to="/parcours" className="text-[14px] font-semibold text-accent">Tout voir →</Link>
       </div>
-      <div className="mt-6 grid gap-4 md:grid-cols-2">{COURSES.map((item) => <CourseCard key={item.id} course={item} />)}</div>
+      <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-mute">Tutos, astuces, labos et exercices pour mettre le cours en pratique.</p>
+      <div className="mt-6 grid gap-4 md:grid-cols-2">{ATELIERS.map((item) => <CourseCard key={item.id} course={item} />)}</div>
     </section>
 
     <section className="mx-auto mt-16 max-w-6xl px-5">

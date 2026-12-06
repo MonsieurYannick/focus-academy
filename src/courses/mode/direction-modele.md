@@ -68,7 +68,6 @@ Créateurs, entrepreneurs, artistes, amis : la plupart de vos modèles ne sont p
 - **Jamais de contact** sans permission ; respect absolu du modèle.
 :::
 
-::mission{id="rembrandt"}
 
 :::erreurs
 - **Silence total** derrière l’appareil : le modèle se fige.

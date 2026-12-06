@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Award, CheckCircle2 } from 'lucide-react'
-import { COURSES, hasQuiz } from '../courses/catalog'
+import { COURSES, coursePath, hasQuiz } from '../courses/catalog'
 import { QUIZ_PASS, useProgress } from '../courses/progress'
 import { MISSIONS } from '../studio/missions'
 import { courseProgress } from './CatalogPage'
@@ -32,7 +32,7 @@ export function ProgressPage() {
             const passed = quiz && quiz.score / quiz.total >= QUIZ_PASS
             const done = module.lessons.filter((item) => lessons[`${course.id}/${item.id}`]).length
             const complete = done === module.lessons.length && (!hasQuiz(course, module) || passed)
-            return <Link key={module.id} to={`/parcours/${course.id}/${module.lessons[0]?.id ?? ''}`} className={`rounded-2xl border p-4 transition-colors hover:border-white/25 ${complete ? 'border-emerald-400/40 bg-emerald-400/[0.05]' : 'border-line bg-panel'}`}>
+            return <Link key={module.id} to={coursePath(course, module.lessons[0]?.id ?? '')} className={`rounded-2xl border p-4 transition-colors hover:border-white/25 ${complete ? 'border-emerald-400/40 bg-emerald-400/[0.05]' : 'border-line bg-panel'}`}>
               <div className="flex items-center justify-between gap-2"><span className="text-[14px] font-semibold text-ink">{module.title}</span>{complete ? <Award size={18} className="text-emerald-300" /> : null}</div>
               <div className="mt-2 flex items-center gap-3 text-[12px] text-mute"><span className="flex items-center gap-1"><CheckCircle2 size={12} /> {done}/{module.lessons.length} leçons</span>{hasQuiz(course, module) && <span>Quiz : {quiz ? `${quiz.score}/${quiz.total}` : '—'}</span>}</div>
             </Link>

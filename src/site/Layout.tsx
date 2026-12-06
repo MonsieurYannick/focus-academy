@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Aperture, BarChart3, BookOpen, Palette, Shield, UserRound, Wand2 } from 'lucide-react'
+import { Aperture, BarChart3, BookOpen, GraduationCap, Palette, Shield, UserRound, Wand2 } from 'lucide-react'
 import { useAccount } from '../account/store'
 
 export function Logo() {
@@ -11,7 +11,8 @@ export function Logo() {
 }
 
 const nav = [
-  { to: '/parcours', label: 'Parcours', icon: BookOpen, members: false },
+  { to: '/cours', label: 'Cours', title: 'Cours du formateur', icon: GraduationCap, members: false },
+  { to: '/parcours', label: 'Ateliers', icon: BookOpen, members: false },
   { to: '/studio', label: 'Studio 3D', icon: Aperture, members: false },
   { to: '/labo/retouche', label: 'Labo retouche', icon: Wand2, members: true },
   { to: '/labo/couleur', label: 'Labo couleur', icon: Palette, members: true },
@@ -27,16 +28,16 @@ export function Layout() {
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   return <div className="min-h-full bg-app">
     <header className="sticky top-0 z-30 border-b border-line bg-app/85 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:gap-6 sm:px-5">
         <Logo />
-        <nav className="ml-auto flex items-center gap-1" aria-label="Navigation principale">
-          {links.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={({ isActive }) => `flex h-9 items-center gap-2 rounded-lg px-3 text-[13px] font-medium transition-colors ${isActive ? 'bg-raised text-ink' : 'text-mute hover:text-ink'}`}>
-            <Icon size={15} /><span className="hidden sm:inline">{label}</span>
+        <nav className="ml-auto flex min-w-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] sm:gap-1" aria-label="Navigation principale">
+          {links.map(({ to, label, title, icon: Icon }) => <NavLink key={to} to={to} title={title ?? label} className={({ isActive }) => `flex h-9 shrink-0 items-center gap-2 rounded-lg px-2 text-[13px] font-medium sm:px-3 transition-colors ${isActive ? 'bg-raised text-ink' : 'text-mute hover:text-ink'}`}>
+            <Icon size={15} /><span className="hidden lg:inline">{label}</span>
           </NavLink>)}
-          {user?.role === 'admin' && <NavLink to="/admin" className={({ isActive }) => `flex h-9 items-center gap-2 rounded-lg px-3 text-[13px] font-medium ${isActive ? 'bg-raised text-ink' : 'text-mute hover:text-ink'}`}><Shield size={15} /><span className="hidden sm:inline">Admin</span></NavLink>}
+          {user?.role === 'admin' && <NavLink to="/admin" className={({ isActive }) => `flex h-9 shrink-0 items-center gap-2 rounded-lg px-2 text-[13px] font-medium sm:px-3 ${isActive ? 'bg-raised text-ink' : 'text-mute hover:text-ink'}`}><Shield size={15} /><span className="hidden sm:inline">Admin</span></NavLink>}
           <span className="mx-1 h-6 w-px bg-line" />
           {user
-            ? <NavLink to="/compte" className={({ isActive }) => `flex h-9 items-center gap-2 rounded-lg px-3 text-[13px] font-medium ${isActive ? 'bg-raised text-ink' : 'text-mute hover:text-ink'}`} title={user.email}><UserRound size={15} /><span className="hidden max-w-[120px] truncate sm:inline">{user.name.split(' ')[0]}</span></NavLink>
+            ? <NavLink to="/compte" className={({ isActive }) => `flex h-9 shrink-0 items-center gap-2 rounded-lg px-2 text-[13px] font-medium sm:px-3 ${isActive ? 'bg-raised text-ink' : 'text-mute hover:text-ink'}`} title={user.email}><UserRound size={15} /><span className="hidden max-w-[120px] truncate sm:inline">{user.name.split(' ')[0]}</span></NavLink>
             : status !== 'loading' && <>
               <NavLink to="/connexion" className="flex h-9 items-center rounded-lg px-3 text-[13px] font-medium text-mute hover:text-ink">Connexion</NavLink>
               <NavLink to="/inscription" className="hidden h-9 items-center rounded-lg bg-accent px-3 text-[13px] font-semibold text-black sm:flex">S’inscrire</NavLink>

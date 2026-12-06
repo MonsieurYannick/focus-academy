@@ -1,6 +1,12 @@
 La moitié d’une bonne retouche se joue **avant** le premier coup de pinceau. Un RAW bien développé donne une peau saine, des couleurs justes et des hautes lumières préservées ; un RAW mal développé oblige à « réparer » ensuite, et ça se voit toujours.
 
-Outils : **Lightroom / Camera Raw**, ou dans Photopea **Filtre › Camera Raw**. Les noms des curseurs sont proches d’un logiciel à l’autre ; leurs effets exacts diffèrent un peu.
+Outils : **Lightroom / Camera Raw** (Adobe, payants), ou **Photopea** (gratuit, dans le navigateur). Les noms des curseurs sont proches d’un logiciel à l’autre ; leurs effets exacts diffèrent un peu.
+
+:::astuce{titre="Si vous travaillez dans Photopea"}
+Le **Filtre › Camera Raw** de Photopea est une version simplifiée. Il contient : *Lumière* (Exposition, Contraste, Highlights, Shadows, Whites, Blacks), *Couleur* (Temperature, Tint, Vibrance, Saturation), *Effets* (Texture, Clarity, Dehaze), *Courbes* et *Détail* (réduction du bruit). Certains noms y restent en anglais.
+
+Il **n’a pas de choix de profil** et **pas de panneau TSL**. Dans cette leçon, chaque fois qu’une étape n’existe pas dans Photopea, la marche à suivre est indiquée juste après.
+:::
 
 ## Pourquoi le RAW
 
@@ -14,14 +20,27 @@ Si vous n’avez qu’un JPEG, tout ce qui suit s’applique, avec moins de marg
 
 ## L’ordre des réglages
 
-1. **Profil** : *Adobe Portrait* ou *Adobe Color* (Lightroom), ou le profil neutre du boîtier. C’est la base de toutes les couleurs de peau. Comparez deux profils avant de commencer : l’écart sur la peau est souvent plus grand que celui de n’importe quel curseur.
-2. **Balance des blancs** : pipette sur une **zone neutre** (carte grise, blanc d’une chemise, gris d’un mur), puis ajustez à l’œil sur la peau. Une peau doit avoir l’air *vivante*, ni grise ni orange.
+1. **Profil** : le point de départ des couleurs (voir ci-dessous). Dans Photopea, cette étape n’existe pas : passez directement à la balance des blancs.
+2. **Balance des blancs** : pipette sur une **zone neutre** (carte grise, blanc d’une chemise, gris d’un mur), puis ajustez à l’œil sur la peau. Une peau doit avoir l’air *vivante*, ni grise ni orange. Dans Photopea, réglez *Temperature* et *Tint* à l’œil en regardant cette zone neutre.
 3. **Exposition** : réglez sur le visage, pas sur le fond.
 4. **Hautes lumières et ombres** : récupérez le détail du front et des pommettes (hautes lumières −20 à −50 comme point de départ), ouvrez légèrement les ombres.
 5. **Blancs et noirs** : fixez les extrémités de l’histogramme sans les écraser. Maintenez Alt (Lightroom) en glissant pour voir les zones qui écrêtent.
-6. **TSL (teinte, saturation, luminance)** : c’est là que se travaille la peau.
+6. **TSL (teinte, saturation, luminance)** : c’est là que se travaille la peau. Dans Photopea, après avoir validé Camera Raw : **Calque › Nouveau calque de réglage › Teinte/saturation** (voir plus bas).
 7. **Netteté et bruit** : légers, la finition se fait à l’export.
-8. **Corrections de l’objectif** : profil de l’objectif (vignetage, distorsion), et suppression des franges colorées sur les contours à contre-jour.
+8. **Corrections de l’objectif** : profil de l’objectif (vignetage, distorsion), et suppression des franges colorées sur les contours à contre-jour. Dans Photopea : **Filtre › Correction de l’objectif**.
+
+### Le profil, c’est quoi ?
+
+Un RAW n’est pas encore une image : ce sont des mesures. Le **profil** est la « recette » qui transforme ces mesures en couleurs, **avant** tout curseur. Deux profils donnent, sur la même photo, deux peaux différentes : plus chaude ou plus froide, plus ou moins contrastée, plus ou moins saturée.
+
+Où le choisir :
+
+- **Lightroom Classic** : module *Développement*, panneau *Réglages de base*, menu **Profil**.
+- **Lightroom** et **Camera Raw** (Photoshop) : panneau *Modifier*, menu **Profil**.
+
+Les trois à comparer pour un portrait : **Adobe Color** (le profil par défaut, polyvalent), **Adobe Portrait** (pensé pour les peaux), **Adobe Neutral** (peu de contraste, point de départ très plat). Selon votre appareil, le menu propose aussi des profils qui imitent les styles de votre boîtier (groupe *Camera Matching* en anglais) ; l’un d’eux peut servir de troisième profil.
+
+**Choisissez le profil en premier et n’y revenez plus** : il change toutes les couleurs, donc tous vos réglages suivants en dépendent.
 
 ### Pourquoi la balance avant l’exposition
 
@@ -39,6 +58,8 @@ Les carnations se situent presque toutes dans les **orangés**, avec un peu de r
 | Peau verdâtre (lumière LED bon marché) | Teinte jaune vers l’orange, saturation jaune | −5 à −10 / −5 à −10 |
 
 **Pourquoi la luminance orange éclaire la peau sans tout éclaircir** : elle ne touche que les pixels de la famille orange. Le fond, les vêtements et les yeux ne bougent pas. C’est un éclairage ciblé, beaucoup plus propre qu’une exposition globale.
+
+**Dans Photopea** : **Calque › Nouveau calque de réglage › Teinte/saturation**. Le menu *Gamme* propose Master, Rouge, Jaune, Vert, Cyan, Bleu et Magenta, **mais pas Orange**. La peau se trouve entre le rouge et le jaune : réglez **Rouge** et **Jaune**, par petites touches, en regardant la peau. Le curseur *Luminosité* y joue le rôle de la luminance. Le calque de réglage se masque ou se supprime à tout moment.
 
 :::terrain
 **Peaux foncées** : ne baissez pas trop la saturation orange, la peau devient **grise et cendrée** ; augmentez prudemment la luminance orange pour faire briller la peau plutôt que d’augmenter l’exposition globale. Si votre logiciel propose des masques automatiques « Personne › Peau du visage », utilisez-les pour un ajustement local, jamais pour éclaircir la carnation.
@@ -61,7 +82,7 @@ Une séance, c’est souvent cent images sous la même lumière. Développez **u
 **Corriger avant de styliser.** Après le développement, vous devez avoir une image neutre, saine et réaliste. L’ambiance (chaude, froide, cinéma) viendra à la fin, sur une base propre.
 :::
 
-::labo{outil="comparer" portrait="peau-mate-boucles"}
+::labocouleur{panneau="secondaire" image="peau-foncee-lumiere-chaude" consigne="Entraînez-vous sans logiciel : onglet Primaire pour la température et l’exposition, onglet TSL, bande orange, pour la peau. Ignorez les scopes pour l’instant."}
 
 :::erreurs
 - **Régler la balance des blancs sur le fond coloré** au lieu d’une zone neutre.
@@ -71,12 +92,25 @@ Une séance, c’est souvent cent images sous la même lumière. Développez **u
 :::
 
 :::atelier{duree="45 min"}
-**Le même RAW, trois profils.**
+**Le même portrait, trois points de départ.** But : voir à quel point le point de départ change la peau, avant tout réglage.
 
-1. Ouvrez un de vos portraits RAW (ou, à défaut, un JPEG) dans Camera Raw (Photopea : Filtre › Camera Raw).
-2. Faites trois copies et appliquez trois profils différents, sans toucher à rien d’autre.
-3. Notez sur chacun la couleur de la peau, le contraste et la saturation des vêtements.
-4. Choisissez le profil le plus juste et développez l’image jusqu’au bout dans l’ordre de la leçon.
+**Avec Lightroom ou Camera Raw (fichier RAW)**
+
+1. Ouvrez un de vos portraits RAW.
+2. Faites trois versions : dans Lightroom Classic, clic droit sur la photo › *Créer une copie virtuelle*, deux fois.
+3. Appliquez un profil différent à chaque version : **Adobe Color**, **Adobe Portrait**, **Adobe Neutral**. Ne touchez à **aucun curseur** (ni exposition, ni balance, ni saturation) : seul le profil change.
+
+**Avec Photopea (RAW ou JPEG)** — Photopea n’a pas de profils : on compare trois balances des blancs à la place.
+
+1. Ouvrez votre portrait (*Fichier › Ouvrir*).
+2. **Calque › Dupliquer le calque**, deux fois : vous avez trois calques identiques.
+3. Sur chaque calque, **Filtre › Camera Raw**, et ne bougez que *Temperature* : 0 sur le premier, −15 sur le deuxième, +15 sur le troisième. Rien d’autre.
+4. Cliquez sur l’œil des calques du dessus pour passer de l’un à l’autre.
+
+**Ensuite, pour tout le monde**
+
+- Notez sur chaque version la couleur de la peau, le contraste et la saturation des vêtements.
+- Choisissez la version la plus juste et développez l’image jusqu’au bout dans l’ordre de la leçon.
 :::
 
 :::exercice

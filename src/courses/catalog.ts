@@ -1,10 +1,12 @@
 // Catalogue public : titres, résumés et programme. Le texte des leçons et les quiz n'en font
 // pas partie : ils sont servis par le Worker (worker/content.ts) aux seuls comptes autorisés.
 import type { Course, Lesson, Module } from './types'
+import { TEACHER_COURSES } from './formateur'
 
 const lesson = (id: string, title: string, minutes: number, summary: string): Lesson => ({ id, title, minutes, summary })
 
-export const COURSES: Course[] = [
+/** Ateliers pratiques : tutos, astuces, labos et exercices pour pratiquer le cours. */
+export const ATELIERS: Course[] = [
   {
     id: 'fondamentaux',
     title: 'Fondamentaux de l’image',
@@ -386,35 +388,216 @@ export const COURSES: Course[] = [
   },
   {
     id: 'montage',
-    title: 'Montage vidéo & effets',
-    tagline: 'Raconter, rythmer, faire entendre et finir : grammaire, DaVinci Resolve, interview, musique, mixage, export et effets visuels.',
+    title: 'Montage : langage et narration',
+    tagline: 'Le montage comme une école de cinéma : son histoire, ses théories, sa grammaire, ses figures créatives, la narration, le rythme et le son — dans le logiciel de votre choix.',
     level: 'Débutant → avancé',
-    hours: 16,
+    hours: 40,
     status: 'available',
     accent: '#8bd17c',
-    tools: ['DaVinci Resolve (gratuit)', 'CapCut ou Shotcut sur PC modestes'],
-    outcomes: ['Comprendre la grammaire du montage et les figures', 'Organiser et dérusher un projet dans DaVinci Resolve', 'Monter une interview avec coupes J et L', 'Monter sur la musique avec tension et respiration', 'Mixer voix, musique et ambiances à la bonne sonie', 'Exporter et livrer au bon format', 'Réaliser titres, stabilisation, suivi et incrustation'],
+    tools: ['DaVinci Resolve (gratuit)', 'Premiere Pro', 'CapCut'],
+    outcomes: [
+      'Situer le montage dans son histoire et citer ses grandes théories (Koulechov, Eisenstein, Bazin, Murch)',
+      'Organiser, dérusher et monter un projet dans Resolve, Premiere ou CapCut',
+      'Maîtriser la grammaire : valeurs de plans, raccords, règle des 180°, ellipses, montage alterné et parallèle',
+      'Utiliser les figures créatives : match cut, jump cut, smash cut, montage-séquence, transitions de tournage',
+      'Construire un récit, doser l’émotion et le rythme, monter sur la musique',
+      'Faire du son la moitié du film : ambiances, bruitages, sound design, mixage',
+      'Exporter et livrer comme un professionnel',
+    ],
     modules: [
-      { id: 'grammaire', title: 'Grammaire du montage', summary: 'Coupes, raccords, figures, point de vue, rythme.', lessons: [
-        lesson('grammaire', 'La grammaire du montage', 30, 'Ce que fait une coupe, la coupe invisible, les figures, le rythme.'),
+      { id: 'fondations', title: 'Fondations : définitions, histoire, théories', summary: 'Ce qu’est le montage, d’où il vient, ce qu’en ont dit ses grands penseurs.', lessons: [
+        lesson('definitions-histoire', 'Le montage : définitions et histoire', 45, 'Des frères Lumière au montage numérique : comment le cinéma a inventé la coupe.'),
+        lesson('theories', 'Les grandes théories du montage', 45, 'Koulechov, Eisenstein, Poudovkine, Bazin, Murch : pourquoi une coupe crée du sens.'),
       ] },
-      { id: 'organisation', title: 'Organisation et dérushage', summary: 'Resolve, dossiers, chutiers, proxies, sélection.', lessons: [
-        lesson('organisation', 'Organiser et dérusher dans Resolve', 35, 'Les pages de Resolve, ranger, importer, proxies, dérusher, sauvegarder.'),
+      { id: 'outils', title: 'Outils et méthode', summary: 'Les logiciels, leur histoire, l’organisation d’un projet professionnel.', lessons: [
+        lesson('logiciels', 'Les logiciels de montage : prise en main', 50, 'Histoire des outils, interfaces de Resolve, Premiere et CapCut, premier montage.'),
+        lesson('organisation', 'Organiser, dérusher, sélectionner', 45, 'Arborescence, import, proxies, dérushage, synchronisation, multicaméra, sauvegardes.'),
       ] },
-      { id: 'interview', title: 'Monter une interview', summary: 'Radio edit, plans de coupe, coupes J et L.', lessons: [
-        lesson('interview', 'Monter une interview', 35, 'Construire le récit par la parole, cacher les coupes, éthique.'),
+      { id: 'langage', title: 'Le langage des plans et des raccords', summary: 'La matière du monteur et les règles qui rendent une coupe invisible.', lessons: [
+        lesson('plans-valeurs', 'Plans, valeurs, angles et mouvements', 45, 'Lire un plan comme un monteur : ce que chaque valeur et chaque angle racontent.'),
+        lesson('grammaire', 'Les raccords et la règle des 180°', 50, 'Raccords de regard, de mouvement, de direction, dans l’axe ; continuité et ruptures voulues.'),
+        lesson('temps-ellipses', 'Le temps au montage', 45, 'Ellipse, temps réel, dilatation, flash-back, montage alterné et parallèle.'),
       ] },
-      { id: 'rythme', title: 'Rythme et musique', summary: 'Structure musicale, coupes, tension, vitesses.', lessons: [
-        lesson('rythme-musique', 'Monter sur la musique', 30, 'Lire une musique, couper sans mécanique, tension et respiration.'),
+      { id: 'creativite', title: 'Figures créatives', summary: 'Les figures de style du montage et les transitions inventives.', lessons: [
+        lesson('figures-style', 'Match cut, jump cut, smash cut, montage-séquence', 50, 'Les figures qui font la signature d’un monteur, et quand les oser.'),
+        lesson('transitions-creatives', 'Transitions créatives', 45, 'Transitions préparées au tournage et au montage : masquage, mouvement, son, lumière.'),
       ] },
-      { id: 'son', title: 'Le son au montage', summary: 'Pistes, nettoyage, EQ, compression, ducking, sonie.', lessons: [
-        lesson('son-montage', 'Mixer dans Fairlight', 30, 'L’ordre du mixage, la musique sous la voix, les niveaux.'),
+      { id: 'narration', title: 'Raconter : récit, émotion, rythme', summary: 'La structure du récit, la règle des six, le tempo et la musique.', lessons: [
+        lesson('structure-recit', 'La structure du récit', 45, 'Trois actes, arc, enjeu, accroche, chute : construire une histoire au montage.'),
+        lesson('rythme-emotion', 'Émotion et rythme', 45, 'La règle des six, choisir le moment de couper, respiration, accélération, silence.'),
+        lesson('rythme-musique', 'Monter sur la musique', 45, 'Lire une musique, couper sans mécanique, tension et respiration, adapter la durée.'),
       ] },
-      { id: 'formats', title: 'Formats et export', summary: 'Codecs, débits, livrables, vérification, livraison.', lessons: [
-        lesson('export', 'Exporter et livrer', 30, 'Conteneurs, codecs, préréglages, vérification, livraison, archives.'),
+      { id: 'son', title: 'Le son, moitié du film', summary: 'Dialogues, ambiances, bruitages, sound design et mixage.', lessons: [
+        lesson('son-montage', 'Sound design et mixage', 50, 'Les couches du son, coupes J et L, bruitages, silence, mixage et sonie.'),
       ] },
-      { id: 'fx', title: 'Effets visuels et projet final', summary: 'Titres, stabilisation, suivi, incrustation.', lessons: [
-        lesson('effets', 'Titres et effets visuels', 40, 'Fusion, titres, stabilisation, suivi, fond vert, sobriété.'),
+      { id: 'livraison', title: 'Finir et livrer', summary: 'Exporter, vérifier, livrer, archiver.', lessons: [
+        lesson('export', 'Exporter et livrer', 40, 'Conteneurs, codecs, débits, versions, vérification, livraison et archives.'),
+      ] },
+    ],
+  },
+  {
+    id: 'montage-genres',
+    title: 'Montage par genre : les projets',
+    tagline: 'Neuf genres, neuf métiers : analyse d’œuvres réelles, méthode professionnelle et projet complet pour chacun.',
+    level: 'Intermédiaire → avancé',
+    hours: 45,
+    status: 'available',
+    accent: '#5fcf9f',
+    tools: ['DaVinci Resolve', 'Premiere Pro', 'CapCut'],
+    outcomes: [
+      'Monter un film corporate, de mariage, un clip, une pub, un aftermovie, un documentaire, une fiction et des formats réseaux',
+      'Analyser une œuvre professionnelle plan par plan',
+      'Adapter rythme, structure et son aux codes de chaque genre — puis s’en affranchir',
+      'Constituer un portfolio de projets variés',
+    ],
+    modules: [
+      { id: 'corporate', title: 'Film corporate et institutionnel', summary: 'Présenter une entreprise, ses métiers, ses valeurs.', lessons: [
+        lesson('corporate-methode', 'Le film corporate : codes et méthode', 45, 'Brief, message, interview, plans d’illustration, rythme, validation client.'),
+        lesson('corporate-projet', 'Projet : film d’entreprise de 2 minutes', 60, 'Du dérushage à la livraison, avec la grille d’évaluation.'),
+      ] },
+      { id: 'mariage', title: 'Film de mariage', summary: 'Teaser, film long, discours, émotions.', lessons: [
+        lesson('mariage-methode', 'Le film de mariage : codes et méthode', 50, 'Styles, structure, sons des discours, musique, cérémonies traditionnelles et religieuses.'),
+        lesson('mariage-projet', 'Projet : teaser et film de mariage', 60, 'Un teaser de 60 secondes et un film de 8 à 12 minutes.'),
+      ] },
+      { id: 'clip', title: 'Clip musical', summary: 'Performance, narration, effets stylisés.', lessons: [
+        lesson('clip-methode', 'Le clip musical : codes et méthode', 50, 'Histoire du clip, performance et récit, montage au rythme, play-back, synchronisation.'),
+        lesson('clip-projet', 'Projet : clip d’un titre complet', 60, 'Synchroniser, construire, styliser un clip de 3 minutes.'),
+      ] },
+      { id: 'pub', title: 'Publicité et branding', summary: 'Spots de 15, 30, 60 secondes, film de marque.', lessons: [
+        lesson('pub-methode', 'La publicité : codes et méthode', 50, 'Message unique, accroche, rythme publicitaire, packshot, logo, versions courtes.'),
+        lesson('pub-projet', 'Projet : spot de 30 s et ses déclinaisons', 60, 'Un spot de 30 s décliné en 15 s, 6 s et format vertical.'),
+      ] },
+      { id: 'aftermovie', title: 'Aftermovie et concert', summary: 'Énergie, multicaméra, son live.', lessons: [
+        lesson('aftermovie-methode', 'Aftermovie et concert : codes et méthode', 50, 'Énergie, foule, multicaméra, son live, montage au tempo.'),
+        lesson('aftermovie-projet', 'Projet : aftermovie et captation', 60, 'Un aftermovie de 90 secondes et un titre live en multicaméra.'),
+      ] },
+      { id: 'documentaire', title: 'Documentaire et interview', summary: 'Le récit par la parole et le réel.', lessons: [
+        lesson('documentaire-methode', 'Documentaire et interview : codes et méthode', 50, 'Histoire du documentaire, radio edit, plans de coupe, coupes J et L, éthique.'),
+        lesson('documentaire-projet', 'Projet : portrait documentaire', 60, 'Un portrait de 5 minutes construit par la parole.'),
+      ] },
+      { id: 'fiction', title: 'Court-métrage de fiction', summary: 'Découpage, jeu, tension dramatique.', lessons: [
+        lesson('fiction-methode', 'La fiction : codes et méthode', 50, 'Scénario, découpage, choix des prises, jeu, champ-contrechamp, tension.'),
+        lesson('fiction-projet', 'Projet : monter une scène dialoguée', 60, 'Monter une scène, puis la remonter pour changer son sens.'),
+      ] },
+      { id: 'reseaux', title: 'Formats réseaux sociaux', summary: 'Reels, TikTok, YouTube.', lessons: [
+        lesson('reseaux-methode', 'Les formats réseaux : codes et méthode', 45, 'Accroche, vertical, sous-titres animés, rythme, boucles, tendances.'),
+        lesson('reseaux-projet', 'Projet : série de trois Reels', 60, 'Trois formats courts pour un même sujet, avec statistiques à analyser.'),
+      ] },
+      { id: 'experimental', title: 'Projet très créatif', summary: 'Montage expérimental, art vidéo, signature personnelle.', lessons: [
+        lesson('experimental-methode', 'Le montage expérimental', 50, 'Avant-gardes, montage associatif, collage, rythme libre : chercher sa signature.'),
+        lesson('experimental-projet', 'Projet : une œuvre personnelle', 60, 'Un film court libre, présenté avec une note d’intention.'),
+      ] },
+    ],
+  },
+  {
+    id: 'vfx-1',
+    title: 'Effets visuels · Niveau 1 — Effets pour vidéastes',
+    tagline: 'Débutant : l’histoire des effets spéciaux et les effets dont tout vidéaste a besoin, en mariage, pub, clip et réseaux.',
+    level: 'Niveau 1 · Débutant',
+    hours: 20,
+    status: 'soon',
+    accent: '#c58bf0',
+    tools: ['DaVinci Resolve / Fusion', 'Premiere Pro / After Effects', 'CapCut'],
+    outcomes: [
+      'Raconter l’histoire des effets spéciaux et visuels, de Méliès au numérique',
+      'Créer des titres et des tiers inférieurs propres et lisibles',
+      'Stabiliser, masquer, flouter et suivre un élément',
+      'Jouer avec le temps : ralenti, rampe de vitesse, arrêt sur image, time-lapse',
+      'Réaliser des transitions créatives sans tomber dans l’effet gratuit',
+    ],
+    modules: [
+      { id: 'bases', title: 'Définitions et histoire', summary: 'Effets spéciaux, effets visuels, et un siècle d’inventions.', lessons: [
+        lesson('definitions-histoire', 'Effets spéciaux et visuels : définitions et histoire', 45, 'De Méliès à l’image de synthèse : comment le cinéma a appris à truquer.'),
+      ] },
+      { id: 'titres', title: 'Titres et typographie', summary: 'Lisibilité, hiérarchie, animation simple.', lessons: [
+        lesson('titres-typo', 'Titres, tiers inférieurs et typographie', 45, 'Choisir, composer et animer du texte à l’écran.'),
+      ] },
+      { id: 'corriger', title: 'Corriger et cacher', summary: 'Stabiliser, masquer, flouter, suivre.', lessons: [
+        lesson('stabilisation', 'Stabiliser une image', 40, 'Comment fonctionne la stabilisation, ses réglages, ses limites.'),
+        lesson('masques-suivi', 'Masques, flous et suivi simple', 45, 'Flouter un visage, isoler une zone, accrocher un élément qui bouge.'),
+      ] },
+      { id: 'temps', title: 'Jouer avec le temps', summary: 'Ralenti, accéléré, rampes, arrêt sur image.', lessons: [
+        lesson('vitesse-temps', 'Ralenti, rampe de vitesse et time-lapse', 45, 'Cadences, interpolation, speed ramp, freeze frame, hyperlapse.'),
+      ] },
+      { id: 'transitions', title: 'Transitions et effets de style', summary: 'Créatifs, mais au service du film.', lessons: [
+        lesson('transitions-fx', 'Transitions et effets de style', 45, 'Zoom, fouet, glitch, light leaks, masques en mouvement : comment et quand.'),
+      ] },
+      { id: 'pratique', title: 'Recettes par genre', summary: 'Les effets utiles en mariage, pub, clip et réseaux.', lessons: [
+        lesson('recettes-genres', 'Recettes d’effets par genre', 50, 'Des effets éprouvés pour chaque genre, et un projet de synthèse.'),
+      ] },
+    ],
+  },
+  {
+    id: 'vfx-2',
+    title: 'Effets visuels · Niveau 2 — Compositing et motion design',
+    tagline: 'Intermédiaire : la théorie du compositing, l’incrustation, la rotoscopie, le suivi, le nettoyage d’image et l’animation graphique.',
+    level: 'Niveau 2 · Intermédiaire',
+    hours: 35,
+    status: 'soon',
+    accent: '#9d7bf0',
+    tools: ['Fusion (DaVinci Resolve)', 'After Effects'],
+    outcomes: [
+      'Comprendre la couche alpha, la prémultiplication et l’ordre des opérations',
+      'Travailler en nœuds (Fusion) et en calques (After Effects)',
+      'Incruster un fond vert proprement, rotoscoper, suivre en 2D et en planaire',
+      'Effacer un objet et intégrer un élément : couleur, grain, flou, lumière',
+      'Animer selon les principes de l’animation et concevoir du motion design',
+    ],
+    modules: [
+      { id: 'compositing', title: 'La théorie du compositing', summary: 'Alpha, nœuds et calques, espace de travail.', lessons: [
+        lesson('compositing-theorie', 'Le compositing : définitions, histoire, théorie', 50, 'Du trucage optique au compositing numérique : alpha, prémultiplication, opérations.'),
+        lesson('fusion-after-effects', 'Prise en main de Fusion et d’After Effects', 50, 'Nœuds contre calques : la même incrustation construite dans les deux logiciels.'),
+      ] },
+      { id: 'incrustation', title: 'Incrustation et rotoscopie', summary: 'Fond vert avancé et détourage image par image.', lessons: [
+        lesson('keying', 'L’incrustation sur fond vert, en profondeur', 50, 'Tournage, keyers, matte, bords, spill, cheveux, intégration.'),
+        lesson('rotoscopie', 'La rotoscopie', 50, 'Histoire, méthode, splines, flou de mouvement, organisation du travail.'),
+      ] },
+      { id: 'suivi', title: 'Suivi et nettoyage', summary: 'Tracking 2D, planaire, retouche d’image vidéo.', lessons: [
+        lesson('tracking', 'Le suivi 2D et planaire', 50, 'Points, plans, stabilisation inverse, remplacement d’écran.'),
+        lesson('nettoyage', 'Nettoyer une image : effacer un objet', 50, 'Clean plate, paint, remplissage selon le contenu, retrait de câbles et de logos.'),
+      ] },
+      { id: 'integration', title: 'Intégration', summary: 'Faire croire qu’un élément a été filmé.', lessons: [
+        lesson('integration', 'Couleur, grain, flou et lumière', 50, 'Les règles de l’intégration : noirs, blancs, couleur, grain, profondeur, ombres.'),
+      ] },
+      { id: 'motion', title: 'Motion design', summary: 'Animer avec intention.', lessons: [
+        lesson('animation-principes', 'Les principes de l’animation', 50, 'Les douze principes, courbes de vitesse, anticipation, rebond.'),
+        lesson('motion-design', 'Motion design : typographie et graphisme animés', 55, 'Typographie cinétique, infographie, logo animé, formes et rythme.'),
+      ] },
+    ],
+  },
+  {
+    id: 'vfx-3',
+    title: 'Effets visuels · Niveau 3 — 3D et intégration',
+    tagline: 'Avancé : Blender, suivi de caméra 3D, éclairage HDRI, rendu en passes, intégration d’objets, extension de décor et simulations.',
+    level: 'Niveau 3 · Avancé',
+    hours: 40,
+    status: 'soon',
+    accent: '#7b6cf0',
+    tools: ['Blender (gratuit)', 'Fusion', 'After Effects'],
+    outcomes: [
+      'Prendre en main Blender : interface, modélisation, matériaux, lumière, rendu',
+      'Suivre une caméra en 3D et reconstruire la scène filmée',
+      'Éclairer un objet 3D comme le plan réel (HDRI) et le rendre en passes',
+      'Intégrer un objet 3D, étendre un décor, créer particules et simulations',
+    ],
+    modules: [
+      { id: 'blender', title: 'Blender', summary: 'Le logiciel 3D gratuit des indépendants.', lessons: [
+        lesson('blender-bases', 'Blender : définitions, histoire et prise en main', 55, 'La 3D en images de synthèse, l’histoire de Blender, l’interface, la navigation.'),
+        lesson('modelisation-materiaux', 'Modéliser, texturer, éclairer, rendre', 55, 'Maillages, modificateurs, matériaux, lumières, Eevee et Cycles.'),
+      ] },
+      { id: 'matchmove', title: 'Suivi de caméra 3D', summary: 'Reconstruire la caméra du tournage.', lessons: [
+        lesson('suivi-camera-3d', 'Le suivi de caméra 3D (matchmove)', 55, 'Parallaxe, points de suivi, résolution de la caméra, orientation de la scène.'),
+      ] },
+      { id: 'lumiere-rendu', title: 'Lumière et rendu', summary: 'Éclairer comme le réel, rendre pour le compositing.', lessons: [
+        lesson('hdri-eclairage', 'Éclairer avec une HDRI', 50, 'Capturer ou choisir une HDRI, ombres de contact, catch de lumière.'),
+        lesson('passes-rendu', 'Le rendu en passes', 50, 'Passes et AOV, EXR multicouche, recomposer l’image dans Fusion ou After Effects.'),
+      ] },
+      { id: 'integration-3d', title: 'Intégration 3D', summary: 'Objets, décors, mondes.', lessons: [
+        lesson('integration-objets', 'Intégrer un objet 3D dans un plan réel', 55, 'Du suivi au compositing final, pas à pas.'),
+        lesson('extension-decor', 'Étendre un décor', 55, 'Matte painting, projection de caméra, ciel, bâtiments.'),
+      ] },
+      { id: 'simulation', title: 'Particules et simulations', summary: 'Fumée, feu, poussière, tissus.', lessons: [
+        lesson('particules-simulations', 'Particules et simulations', 55, 'Systèmes de particules, fumée et feu, corps rigides, tissus : principes et limites.'),
       ] },
     ],
   },
@@ -490,6 +673,18 @@ export const COURSES: Course[] = [
   },
 ]
 
+/** Tout le catalogue : les cours du formateur d'abord, puis les ateliers pratiques. */
+export const COURSES: Course[] = [...TEACHER_COURSES, ...ATELIERS]
+export { TEACHER_COURSES }
+
+/** Adresse d'un cours ou d'une leçon : /cours/… pour les cours du formateur, /parcours/… pour les ateliers. */
+export function coursePath(target: Course | string, lessonId?: string) {
+  const id = typeof target === 'string' ? target : target.id
+  const item = typeof target === 'string' ? COURSES.find((entry) => entry.id === target) : target
+  const base = item?.section === 'formateur' ? '/cours' : '/parcours'
+  return lessonId ? `${base}/${id}/${lessonId}` : `${base}/${id}`
+}
+
 export function course(id: string) {
   return COURSES.find((item) => item.id === id)
 }
@@ -509,5 +704,5 @@ export function allLessons(target: Course): { module: Module; lesson: Lesson }[]
 
 /** Chaque module rédigé d'un parcours disponible se termine par un quiz (contrôlé par content.test.ts). */
 export function hasQuiz(target: Course, module: Module) {
-  return target.status === 'available' && module.lessons.length > 0
+  return target.status === 'available' && !target.reference && module.lessons.length > 0
 }

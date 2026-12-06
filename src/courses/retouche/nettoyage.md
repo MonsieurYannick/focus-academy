@@ -4,9 +4,9 @@ Le nettoyage est le premier geste de retouche, et souvent le seul qu’un client
 
 | Outil (Photopea / Photoshop) | Ce qu’il fait | Pour |
 |---|---|---|
-| **Correcteur localisé** (*Spot Healing*) | remplace la zone par une texture devinée automatiquement | petits boutons isolés sur peau uniforme |
+| **Correcteur localisé** (*Spot Healing* ; dans Photopea : *Correcteur de tons directs*) | remplace la zone par une texture devinée automatiquement | petits boutons isolés sur peau uniforme |
 | **Correcteur** (*Healing Brush*, Alt + clic pour la source) | copie la **texture** d’une zone choisie et garde la couleur et la luminosité d’arrivée | la plupart des défauts de peau |
-| **Tampon** (*Clone Stamp*) | copie **tout** (texture, couleur, luminosité) | près des contours (lèvres, yeux, cheveux), où le correcteur bave |
+| **Tampon** (*Clone Stamp* ; dans Photopea : outil *Duplication*) | copie **tout** (texture, couleur, luminosité) | près des contours (lèvres, yeux, cheveux), où le correcteur bave |
 | **Pièce** (*Patch*) | remplace une zone sélectionnée | grandes zones (cernes légers, taches plus larges) |
 
 ### Pourquoi le correcteur passe inaperçu
@@ -15,7 +15,7 @@ Le correcteur ne colle pas les pixels de la source : il prend leur **texture** (
 
 Revers de la médaille : le correcteur « devine » sa couleur à partir du **bord** du pinceau. Si ce bord touche une lèvre, un sourcil ou une mèche, il aspire cette couleur dans la peau : c’est la bavure typique. D’où la règle : **tampon près des contours**.
 
-::labo{outil="correcteur" portrait="homme-peau-mate-sourire"}
+::labo{outil="correcteur" portrait="homme-peau-mate-sourire" consigne="Cliquez sur les petits défauts temporaires (boutons, taches) un par un ; laissez grains de beauté et rides."}
 
 ## La méthode
 

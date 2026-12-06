@@ -51,7 +51,7 @@ export function evaluate(course: Course, rows: { kind: string; key: string; valu
   }
 }
 
-const availableCourse = (courseId: string) => COURSES.find((item) => item.id === courseId && item.status === 'available') ?? null
+const availableCourse = (courseId: string) => COURSES.find((item) => item.id === courseId && item.status === 'available' && !item.reference) ?? null
 
 async function progressRows(env: Env, userId: string) {
   const result = await env.DB.prepare("SELECT kind, key, value FROM progress WHERE user_id = ? AND kind IN ('lesson', 'quiz')").bind(userId).all<{ kind: string; key: string; value: string }>()
@@ -74,7 +74,7 @@ export async function myCertificates(env: Env, user: UserRow) {
   const rows = await progressRows(env, user.id)
   const certificates = await env.DB.prepare('SELECT * FROM certificates WHERE user_id = ?').bind(user.id).all<CertificateRow>()
   const byCourse = new Map(certificates.results.map((row) => [row.course_id, row]))
-  return COURSES.filter((course) => course.status === 'available').map((course) => {
+  return COURSES.filter((course) => course.status === 'available' && !course.reference).map((course) => {
     const certificate = byCourse.get(course.id)
     return { courseId: course.id, courseTitle: course.title, hours: course.hours, eligibility: evaluate(course, rows), certificate: certificate ? publicFields(certificate) : null }
   })

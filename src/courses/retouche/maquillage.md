@@ -29,7 +29,7 @@ Prélevez toujours la couleur **sur l’image** (la partie la plus réussie du r
 
 ## La fluidification (Liquify)
 
-**Filtre › Fluidité** (Photopea et Photoshop). Outils principaux : *Déformation avant*, *Contraction*, *Dilatation*.
+**Filtre › Fluidité** (Photopea et Photoshop). Outils principaux : *Déformation avant*, *Contraction*, *Dilatation* dans Photoshop ; dans Photopea, les mêmes s’appellent **Étaler**, **Réduire** et **Augmenter** (et **Reconstruire** pour revenir en arrière par endroits).
 
 Usages professionnels acceptés :
 

@@ -53,7 +53,7 @@ Le parcours Retouche y est entièrement consacré. Rappel des principes : textur
 - **Préparation** de la peau et tests au début ; coiffures montrées **sous tous les angles**.
 :::
 
-::labo{outil="comparer" portrait="peau-foncee-beaute"}
+::labo{outil="comparer" portrait="peau-foncee-beaute" consigne="Photo déjà retouchée, sans « avant » : ouvrez-la en grand et observez la peau (joues, front, nez). Rien à régler."}
 
 :::terrain
 **Les salons de coiffure et d’esthétique.** Beaucoup de salons d’Abidjan publient leurs réalisations au téléphone, sous des néons. Une séance mensuelle « réalisations du mois » avec une lumière soignée et un fond uni fait une différence visible immédiatement sur leurs réseaux. C’est un client régulier, proche de chez vous, et une excellente porte d’entrée dans la beauté.
