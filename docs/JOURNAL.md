@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut. Modèle : **Demande · Changements · Décisions · Vérifié · Non vérifié · Commit/déploiement · Reste**. Ne pas réécrire une ancienne entrée ; ajouter une correction. Heures UTC.
 
+## 06/12/2026 — Push autorisé en permanence ; branches poussées sur GitHub
+
+- **Demande :** « fais-le toi-même, je te donne cette autorisation désormais ».
+- **Changements :** `CLAUDE.md` (deux dossiers) : règle « Pousser aussi » après chaque commit ; le push sort de la liste « Demander avant ».
+- **Vérifié :** `git push -u origin rebuild-studio-3d production` réussi (nouvelles branches sur `github.com/MonsieurYannick/focus-academy`, suivi configuré). Correction de l’entrée précédente : le push n’est plus en attente.
+
 ## 06/12/2026 — Nouvelle règle : toujours commiter ; premier commit des deux dossiers
 
 - **Demande :** « il faut toujours le faire absolument, je ne veux plus revenir sur ça » (après le constat que rien n’était commité).
