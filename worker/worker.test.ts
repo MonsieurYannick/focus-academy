@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { hashPassword, hmacSha512, inviteCode, randomHex, safeEqual, temporaryPassword } from './crypto'
 import { gradeQuiz, lessonContent, QUIZZES } from './content'
+import { COURSES } from '../src/courses/catalog'
 import { hasFullAccess, validEmail } from './auth'
 
 describe('mots de passe et secrets', () => {
@@ -44,8 +45,8 @@ describe('contenu protégé', () => {
   it('leçon ou parcours inconnus', () => {
     expect(lessonContent('photo', 'inexistante')).toBeNull()
     expect(lessonContent('parcours-inconnu', 'grammaire')).toBeNull()
-    // Le parcours montage, longtemps « bientôt », est disponible depuis le 24/11/2026.
-    expect(lessonContent('montage', 'grammaire')?.body).toBeTruthy()
+    // Un parcours « bientôt » (status 'soon') ne sert aucune leçon.
+    expect(COURSES.filter((course) => course.status === 'soon').every((course) => course.modules.every((module) => module.lessons.every((lesson) => lessonContent(course.id, lesson.id) === null)))).toBe(true)
   })
 
   it('correction du quiz par le serveur', () => {

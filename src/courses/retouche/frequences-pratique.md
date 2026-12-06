@@ -38,7 +38,7 @@ Plutôt que de peindre directement sur la basse fréquence, créez un **calque v
 Zone par zone, sélection progressive, petite dose, vérification constante avant/après. **La basse fréquence corrige la couleur, la haute fréquence corrige la texture.** Si vous floutez la texture, vous êtes revenu au filtre « plastique ».
 :::
 
-::labo{outil="frequences" portrait="peau-mate-boucles"}
+::labo{outil="frequences" portrait="peau-mate-boucles" consigne="Uniformisez les tons sans perdre la texture, puis comparez dans Avant / après."}
 
 Dans le labo, essayez le même portrait avec trois réglages de « Rayon de séparation » et d’« Étendue du lissage » : notez à partir de quand le volume des pommettes commence à s’aplatir.
 

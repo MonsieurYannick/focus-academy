@@ -71,7 +71,23 @@ Les temps sont des ordres de grandeur pour un retoucheur entraîné : au début,
 - **Respecter ce que la personne veut garder** : demandez-lui avant la retouche ce qu’elle aime et ce qu’elle souhaite atténuer.
 :::
 
-::labo{outil="comparer" portrait="peau-foncee-beaute"}
+### Apprendre à voir une retouche haut de gamme
+
+Avant de savoir retoucher, il faut savoir **voir** une retouche. Le labo contient une photo de beauté **déjà retouchée par un professionnel** (« Référence high-end ») : il n'existe pas de version « avant », on ne peut donc pas comparer. On l'**observe**, en zoomant, comme un retoucheur regarde le travail d'un confrère.
+
+Vous n'avez pas encore appris les techniques (elles viennent dans les modules suivants) : à ce stade, il suffit de **remarquer** ce qui paraît trop régulier pour être naturel. Regardez dans cet ordre :
+
+1. **La peau, de loin puis de près** : le teint est-il parfaitement égal d'une zone à l'autre ? Voit-on encore des pores et du grain en zoomant, ou la peau est-elle lisse comme du plastique ?
+2. **Les imperfections passagères** : boutons, petites taches, rougeurs, poils isolés, cernes marqués. Y en a-t-il ?
+3. **Les lumières et les ombres du visage** (front, arête du nez, pommettes, menton, épaule) : sont-elles très régulières, comme « sculptées » ? C'est souvent le signe d'un travail appelé *dodge & burn*, que vous apprendrez au module « Dodge & burn » ; pour l'instant, notez seulement ce que vous voyez.
+4. **Les yeux** : blanc de l'œil très propre, iris très net, cils et sourcils très nets ?
+5. **Les contours et les cheveux** : mèches qui dépassent, contours du visage et des épaules, transitions avec le fond.
+
+:::astuce
+**Maquillage ou retouche ?** Une partie de ce que vous voyez vient du maquillage (enlumineur sur les pommettes, gloss sur les lèvres, lentilles de couleur, ongles), pas de l'ordinateur. Distinguer les deux fait partie de l'exercice : le maquillage se voit aussi en vrai ; la retouche corrige ce que le maquillage ne cache pas.
+:::
+
+::labo{outil="comparer" portrait="peau-foncee-beaute" consigne="Photo déjà retouchée, sans « avant » : ouvrez-la en grand pour l’exercice ci-dessous. Rien à régler. Les outils du labo viendront aux modules suivants."}
 
 ## Le matériel
 
@@ -91,8 +107,21 @@ Les temps sont des ordres de grandeur pour un retoucheur entraîné : au début,
 :::exercice
 **Lire une retouche.**
 
-- [ ] Dans le labo, ouvrez le portrait « Référence high-end » : repérez trois signes qui montrent qu’il est déjà retouché.
-- [ ] Ouvrez « Peau claire, texture naturelle » à 100 % : listez ce qui est temporaire (à corriger) et ce qui est permanent (à respecter).
+- [ ] Dans le labo, ouvrez le portrait « Référence high-end (déjà retouchée) » cliquez sur **« Ouvrir en grand pour zoomer »** sous les portraits, puis zoomez (Ctrl + molette de la souris sur ordinateur, deux doigts sur téléphone). Avec la liste « Apprendre à voir une retouche haut de gamme » ci-dessus, notez **dans votre carnet** trois indices qui laissent penser que la photo est retouchée. Puis ouvrez la correction ci-dessous.
+- [ ] Dans le labo, choisissez « Peau claire, texture naturelle », ouvrez-la en grand et zoomez : listez ce qui est temporaire (à corriger) et ce qui est permanent (à respecter).
 - [ ] Trouvez dans un magazine ou sur Instagram une image retouchée à l’excès et notez les indices (peau sans pores, yeux trop blancs, contours lissés, grain incohérent).
 - [ ] Ouvrez Photopea, créez la structure de calques du tableau ci-dessus (vides) et enregistrez-la comme modèle PSD.
+:::
+
+
+:::correction{titre="Correction de l’exercice « Référence high-end »"}
+Sans l’original, on ne peut pas savoir avec certitude ce que le retoucheur a fait : on relève des **indices**. Sur ce portrait, on peut notamment remarquer :
+
+- **Un teint très égal** du front au menton et sur l’épaule, sans rougeur ni zone plus sombre irrégulière, tout en gardant du grain de peau : signe d’une uniformisation des tons qui a respecté la texture (séparation de fréquences ou méthode équivalente).
+- **Aucune imperfection passagère** visible (bouton, petite tache, poil isolé) sur le visage, le cou ou l’épaule : signe d’un nettoyage au correcteur.
+- **Des lumières très régulières** sur l’arête du nez, les pommettes et l’épaule, et des ombres douces et nettes autour : en partie l’éclairage et l’enlumineur, et probablement un travail de dodge & burn pour régulariser le modelé.
+- **Des yeux très propres** : blanc de l’œil net, regard très défini (les lentilles bleues, elles, sont du maquillage).
+- **Des contours propres** : mèches et bords du visage maîtrisés sur un fond très doux.
+
+Trois de ces indices, bien décrits, suffisent. L’essentiel est de séparer ce qui vient du **maquillage** et de la **lumière** de ce qui vient probablement de la **retouche**.
 :::

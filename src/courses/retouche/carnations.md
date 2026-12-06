@@ -55,7 +55,7 @@ Corrigez la cause (balance, teinte des ombres) plutôt que de désaturer.
 **Dépigmentation et taches** : certaines peaux présentent des zones plus claires (vitiligo, ou dépigmentation due à des produits éclaircissants) ou plus foncées (cicatrices, hyperpigmentation). Ce sont des caractéristiques de la personne ou de son histoire : on demande avant d’atténuer quoi que ce soit, et on n’efface jamais une différence de couleur sans accord.
 :::
 
-::labo{outil="frequences" portrait="peau-foncee-maquillage"}
+::labo{outil="frequences" portrait="peau-foncee-maquillage" consigne="Égalisez les différences de ton (basse fréquence) sans éclaircir la carnation ; vérifiez dans Avant / après."}
 
 :::erreurs
 - **Éclaircir la peau** « pour qu’elle ressorte » : c’est une faute professionnelle.
@@ -67,7 +67,7 @@ Corrigez la cause (balance, teinte des ombres) plutôt que de désaturer.
 :::atelier{duree="60 min"}
 **Voir les couleurs sans la lumière.**
 
-1. Ouvrez « Peau mate, cheveux bouclés » dans Photopea.
+1. Ouvrez « Peau mate, cheveux bouclés » dans Photopea : ouvrez-la dans le labo retouche sans rien régler, cliquez sur **Exporter**, puis dans Photopea **Fichier › Ouvrir**.
 2. Ajoutez un calque rempli de gris moyen (R = V = B = 128) en mode **Luminosité** : notez les zones de teinte différente.
 3. Changez son mode en **Couleur** : vous ne voyez plus que les valeurs. Notez les zones plus sombres.
 4. Corrigez une rougeur en teinte, une zone sombre en valeur, puis harmonisez la saturation, chaque étape sur son calque.

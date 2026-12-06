@@ -20,7 +20,8 @@ Demande explicite du 23/11/2026 : *absolument tout* ce qui est fait doit être d
 - **Pas de Netlify.** Hébergement : Cloudflare Workers (assets statiques).
 - **Ne pas reproduire** un logiciel existant (nom, interface, visuels), même si set.a.light 3D a servi d'inspiration.
 - **Déployer toujours** (demande du 25/11/2026 : « il faut toujours déployer ») : tout changement terminé, testé et construit sans erreur est mis en ligne sans redemander (migrations D1 `--remote` comprises), puis vérifié en ligne et noté au journal.
-- **Demander avant :** commit, push, téléchargement d'une ressource, suppression, et tout ce qui couperait l'accès des élèves actuels.
+- **Commiter toujours** (demande du 06/12/2026 : « il faut toujours le faire absolument ») : chaque changement terminé et testé est commité sans redemander, dans le dossier où il a été fait (copie de production ou dossier de travail), journal compris. Jamais de fichier secret.
+- **Demander avant :** push, téléchargement d'une ressource, suppression, et tout ce qui couperait l'accès des élèves actuels.
 - **Secrets :** `opencode.jsonc`, `.env.local` et `.dev.vars` contiennent de vrais identifiants ou des secrets locaux. Ils sont ignorés par git ; ne jamais les afficher, copier ou commiter.
 - **Contenu pédagogique :** ne pas inventer de chiffres, de mesures ou de caractéristiques. Citer une source ou présenter la valeur comme une estimation.
 

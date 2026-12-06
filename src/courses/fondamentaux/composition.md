@@ -75,7 +75,11 @@ La seule règle absolue : **chaque élément du cadre doit y être pour une rais
 - Une règle se brise **pour une raison**, jamais par négligence.
 :::
 
-::mission{id="shallow-dof"}
+:::atelier{duree="15 min"}
+**Composer dans le studio 3D.** Ouvrez le décor ci-dessous, gardez la lumière telle quelle et ne déplacez que l’appareil. Faites trois cadrages du même sujet : sur un tiers, au centre, avec beaucoup d’espace négatif. Dans la vue Photo, notez ce que chacun raconte.
+:::
+
+::decor{id="living"}
 
 :::erreurs
 - **Horizon penché** sans intention : activez le niveau électronique ou la grille.

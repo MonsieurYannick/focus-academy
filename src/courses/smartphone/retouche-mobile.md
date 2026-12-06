@@ -57,7 +57,7 @@ Pour un catalogue ou une séance, la cohérence compte plus que la perfection de
 - **Jamais** d’éclaircissement de carnation ni de peau plastique.
 :::
 
-::labo{outil="comparer" portrait="peau-mate-boucles"}
+::labocouleur{panneau="primaire" image="peau-mate-boucles" consigne="Refaites l’ordre de la leçon sur un portrait : balance (Température, Teinte), exposition, puis couleurs ciblées dans l’onglet TSL. Ignorez les scopes."}
 
 :::erreurs
 - **Commencer par un filtre** au lieu de corriger.

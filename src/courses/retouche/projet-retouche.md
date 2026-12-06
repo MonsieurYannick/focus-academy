@@ -10,7 +10,7 @@ La marque **« Karité Lagune »** (déjà rencontrée dans le parcours Photo) p
 
 Message de la marque : *« une peau soignée, lumineuse et vraie »*. Interdits : peau plastique, éclaircissement des carnations, modification des visages.
 
-::labo{outil="comparer" portrait="peau-foncee-lumiere-chaude"}
+::labo{outil="comparer" portrait="peau-foncee-lumiere-chaude" consigne="Retouchez d’abord le portrait avec les outils du labo (correcteur, fréquences, dodge & burn), puis revenez sur Avant / après pour juger."}
 
 ## Étape 1 — Préparer
 
@@ -83,5 +83,5 @@ Le meilleur compliment pour une retouche beauté : *« Elle a une peau magnifiqu
 
 - [ ] Comparez le temps réellement passé à votre budget : où avez-vous perdu du temps ?
 - [ ] Montrez vos images à une personne extérieure, sans avant/après : que remarque-t-elle en premier ?
-- [ ] Notez trois gestes à automatiser (actions Photopea, modèle de calques) pour votre prochaine commande.
+- [ ] Notez trois gestes à automatiser (modèle de calques PSD, actions si vous utilisez Photoshop) pour votre prochaine commande.
 :::

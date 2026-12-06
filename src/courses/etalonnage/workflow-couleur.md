@@ -73,9 +73,9 @@ Les angles de cette table sont ceux des roues de **Color Grading** de Lightroom 
 | Ombres / hautes lumières colorées | Color Grading | Color Balance 3 voies |
 | Contraste sans saturation | Courbe légère | **Luma Curve** |
 
-Ne copiez pas des valeurs d’un logiciel à l’autre : même intention, rendu différent. Sans logiciel payant, **Camera Raw dans Photopea** (Filtre › Camera Raw) pour la photo et **DaVinci Resolve** gratuit pour la vidéo couvrent l’essentiel de ce workflow.
+Ne copiez pas des valeurs d’un logiciel à l’autre : même intention, rendu différent. Sans logiciel payant : **DaVinci Resolve** gratuit couvre tout ce workflow pour la vidéo. Pour la photo, **Photopea** le couvre en partie : son Filtre › Camera Raw n’a ni profil ni TSL ; la TSL se fait avec **Calque › Nouveau calque de réglage › Teinte/saturation** (gammes Rouge, Jaune… sans Orange) et les corrections locales avec un calque de réglage et un masque.
 
-::labocouleur{panneau="primaire" image="peau-claire-yeux-bleus"}
+::labocouleur{panneau="primaire" image="peau-claire-yeux-bleus" consigne="Suivez l’ordre du workflow sur ce portrait : balance, exposition, contraste, puis TSL."}
 
 :::erreurs
 - **Commencer par un preset** : il colore une image non corrigée, et chaque correction ultérieure le déforme.
@@ -97,7 +97,7 @@ Ne copiez pas des valeurs d’un logiciel à l’autre : même intention, rendu 
 :::exercice
 **Une photo, trois intentions.**
 
-- [ ] Prenez un seul portrait et faites trois versions : **naturel propre**, **clean luxe**, **golden luxe**, dans le labo (onglet Looks) ou dans votre logiciel.
+- [ ] Prenez un seul portrait et faites trois versions : **naturel propre**, **clean luxe**, **golden luxe**, dans le labo (onglet Looks : *Clean luxe* et *Golden luxe* y sont des préréglages, à ajuster ensuite) ou dans votre logiciel. Les looks sont étudiés en détail au module 6.
 - [ ] Pour chacune, écrivez en une phrase : pourquoi les ombres ont changé, pourquoi les peaux sont restées crédibles ou non, quelle décision fait l’ambiance.
 - [ ] Comparez chacune à l’original à 100 % : la peau est-elle toujours vivante ?
 :::

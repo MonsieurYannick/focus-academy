@@ -11,7 +11,7 @@ La séparation de fréquences est la technique qui distingue un retoucheur d’u
 
 Le vocabulaire vient du traitement du signal. Le long d’une ligne de l’image, une ombre de joue varie lentement (sur des dizaines ou des centaines de pixels) : c’est une variation de **basse fréquence**. Un pore varie très vite (sur quelques pixels) : c’est une variation de **haute fréquence**. Le flou gaussien agit comme un filtre qui ne laisse passer que les variations lentes. Le **rayon** du flou fixe la frontière entre les deux : tout ce qui est plus petit que lui part dans la haute fréquence.
 
-::labo{outil="frequences" portrait="peau-claire-texture"}
+::labo{outil="frequences" portrait="peau-claire-texture" consigne="Faites varier le lissage des tons, puis vérifiez que les pores restent visibles en ouvrant la photo en grand."}
 
 Dans le labo, réglez « Lisser les tons » à 70 %, puis comparez les vues **Résultat** et **Plastique** : le flou a la même étendue et le même dosage, mais dans la vue Plastique il s’applique à toute l’image et emporte les pores. Zoomez sur une joue pour juger de la texture conservée.
 
@@ -22,6 +22,7 @@ Dans le labo, réglez « Lisser les tons » à 70 %, puis comparez les vues **R�
 3. **Réaffichez et sélectionnez « Haute fréquence »** : **Image › Appliquer une image**.
    - Image 8 bits : Calque *Basse fréquence*, Fusion *Soustraction*, Échelle **2**, Décalage **128**.
    - Image 16 bits : Calque *Basse fréquence*, Fusion *Addition*, cochez **Inverser**, Échelle **2**, Décalage **0**.
+   - **Dans Photopea**, le champ s’appelle *Mode de fusion* et les modes **Soustraire** (8 bits) et **Additionner** (16 bits). Échelle et Décalage ne deviennent réglables qu’une fois ce mode choisi.
 4. Passez le mode de fusion de « Haute fréquence » en **Lumière linéaire**. L’image doit redevenir identique à l’original : c’est votre contrôle.
 5. Groupez les deux calques (« Séparation de fréquences »).
 
@@ -62,7 +63,7 @@ Certains retoucheurs montent **deux séparations** successives (un petit et un g
 :::atelier{duree="45 min"}
 **Construire et vérifier sa séparation.**
 
-1. Ouvrez « Peau claire, texture naturelle » dans Photopea (téléchargez-la depuis le labo, bouton Exporter sans retouche).
+1. Ouvrez « Peau claire, texture naturelle » dans Photopea (ouvrez-la dans le labo retouche sans rien régler, cliquez sur **Exporter** pour l’enregistrer, puis dans Photopea **Fichier › Ouvrir**).
 2. Vérifiez sa profondeur (Image › Mode) : 8 bits pour un JPEG.
 3. Montez la séparation de fréquences en suivant les étapes ci-dessus.
 4. Masquez/affichez le groupe : l’image ne doit pas changer à l’œil, même à 200 %.

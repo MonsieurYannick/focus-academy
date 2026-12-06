@@ -56,7 +56,7 @@ Méthode : calques superposés, **masques** pour ne garder que la meilleure part
 
 ## Gagner du temps sur un catalogue
 
-- **Actions** (Photopea et Photoshop permettent d’enregistrer une suite d’opérations) : recadrage au bon format, fond blanc, export.
+- **Actions** (Photoshop permet d’enregistrer une suite d’opérations) : recadrage au bon format, fond blanc, export. Photopea n’a pas de panneau Actions : notez votre suite d’étapes dans une fiche et partez toujours du même modèle PSD.
 - **Modèle** de document au format de la boutique, avec repères de marges.
 - **Nommage** : référence produit + vue (`REF1234_face.jpg`, `REF1234_dos.jpg`).
 

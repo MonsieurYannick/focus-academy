@@ -64,7 +64,7 @@ function Quiz({ courseId, module, questions }: { courseId: string; module: Modul
   </section>
 }
 
-interface LessonContent { body: string | null; moduleId: string; quiz: QuizQuestionPublic[] | null }
+interface LessonContent { body: string | null; moduleId: string; quiz: QuizQuestionPublic[] | null; media?: Record<string, string> }
 
 /** Le texte de la leçon est demandé au serveur, qui vérifie l'accès du compte. */
 function useLessonContent(courseId: string, lessonId: string) {
@@ -113,7 +113,7 @@ export function LessonPage() {
       <div className="mt-8">
         {error ? <p role="alert" className="rounded-xl border border-rose-400/40 bg-rose-400/10 px-4 py-3 text-[14px] text-rose-100">{error}</p>
           : !content ? <p className="flex items-center gap-2 text-mute"><Loader2 size={16} className="animate-spin" /> Chargement de la leçon…</p>
-          : body ? <LessonBody markdown={body} checkPrefix={`${course.id}/${lesson.id}`} /> : <p className="text-soft">Cette leçon est en cours de rédaction.</p>}
+          : body ? <LessonBody markdown={body} checkPrefix={`${course.id}/${lesson.id}`} media={content.media} /> : <p className="text-soft">Cette leçon est en cours de rédaction.</p>}
       </div>
 
       <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-panel px-5 py-4">

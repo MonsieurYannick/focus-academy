@@ -63,7 +63,7 @@ Les mêmes principes s’appliquent, avec des règles particulières : **silence
 - Attendre la **bonne lumière** sur le visage ; raconter **ambiance, artiste, musiciens, public, coulisses**.
 :::
 
-::labocouleur{panneau="secondaire" image="interview"}
+::labocouleur{panneau="secondaire" image="interview" consigne="Sous une lumière de scène colorée, ramenez la peau vers un ton crédible avec l’onglet TSL (bandes rouge, orange, magenta)."}
 
 :::terrain
 **Les concerts en plein air.** Festivals et concerts géants en plein air ajoutent la poussière, la chaleur, parfois la pluie, et une foule dense. Protégez le matériel (housse de pluie, sachet plastique de secours), gardez votre sac devant vous, repérez une sortie, buvez de l’eau. La sécurité passe avant l’image.

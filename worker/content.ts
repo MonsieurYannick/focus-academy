@@ -15,6 +15,10 @@ import { VIDEO_QUIZZES } from '../src/courses/video/quizzes'
 import { RESEAUX_QUIZZES } from '../src/courses/reseaux/quizzes'
 import { MONTAGE_QUIZZES } from '../src/courses/montage/quizzes'
 import { DRONE_QUIZZES } from '../src/courses/drone/quizzes'
+import { MONTAGE_GENRES_QUIZZES } from '../src/courses/montage-genres/quizzes'
+import { VFX1_QUIZZES } from '../src/courses/vfx-1/quizzes'
+import { VFX2_QUIZZES } from '../src/courses/vfx-2/quizzes'
+import { VFX3_QUIZZES } from '../src/courses/vfx-3/quizzes'
 
 const bodies = import.meta.glob('../src/courses/*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
@@ -32,6 +36,10 @@ export const QUIZZES: Record<string, Record<string, QuizQuestion[]>> = {
   reseaux: RESEAUX_QUIZZES,
   montage: MONTAGE_QUIZZES,
   drone: DRONE_QUIZZES,
+  'montage-genres': MONTAGE_GENRES_QUIZZES,
+  'vfx-1': VFX1_QUIZZES,
+  'vfx-2': VFX2_QUIZZES,
+  'vfx-3': VFX3_QUIZZES,
 }
 
 export function findModule(courseId: string, moduleId: string) {
@@ -58,3 +66,21 @@ export function gradeQuiz(courseId: string, moduleId: string, answers: unknown) 
 }
 
 export const VALID_LESSON_KEYS = new Set(COURSES.flatMap((course) => course.modules.flatMap((module) => module.lessons.map((lesson) => `${course.id}/${lesson.id}`))))
+
+export interface MediaSlotInfo { slot: string; legende: string; courseId: string; courseTitle: string; lessonId: string; lessonTitle: string }
+
+/** Emplacements ::media{id="…" legende="…"} d'un texte de leçon. */
+export function mediaSlotsIn(body: string | null) {
+  const slots: { slot: string; legende: string }[] = []
+  for (const [, attributes] of (body ?? '').matchAll(/::media\{([^}]*)\}/g)) {
+    const slot = attributes.match(/id="([^"]+)"/)?.[1]
+    if (slot) slots.push({ slot, legende: attributes.match(/legende="([^"]*)"/)?.[1] ?? '' })
+  }
+  return slots
+}
+
+/** Tous les emplacements médias de toutes les leçons, pour l'administration. */
+export function allMediaSlots(): MediaSlotInfo[] {
+  return COURSES.flatMap((course) => course.modules.flatMap((module) => module.lessons.flatMap((lesson) =>
+    mediaSlotsIn(bodies[`../src/courses/${course.id}/${lesson.id}.md`] ?? null).map((item) => ({ ...item, courseId: course.id, courseTitle: course.title, lessonId: lesson.id, lessonTitle: lesson.title })))))
+}

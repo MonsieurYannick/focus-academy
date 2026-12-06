@@ -53,7 +53,7 @@ Sur le vectorscope, la peau s’aligne autour de l’axe I (≈ 123°), dans une
 
 ::labocouleur{defi="peau"}
 
-::labocouleur{panneau="secondaire" image="peau-foncee-lumiere-chaude"}
+::labocouleur{panneau="secondaire" image="peau-foncee-lumiere-chaude" consigne="Onglet TSL : corrigez une couleur à la fois, en surveillant la peau à chaque réglage."}
 
 :::erreurs
 - **Décaler la teinte orange de plusieurs dizaines de degrés** : la peau vire au rose ou au jaune.
@@ -65,9 +65,9 @@ Sur le vectorscope, la peau s’aligne autour de l’axe I (≈ 123°), dans une
 :::atelier{duree="60 min"}
 **Protéger la peau pendant un look fort.**
 
-1. Sur un portrait (labo ou Resolve), appliquez un teal & orange appuyé : ombres très teal.
+1. Sur un portrait, appliquez un teal & orange appuyé : dans le labo, onglet **Looks**, préréglage *Teal & orange* ; dans Resolve, ombres poussées vers le bleu-vert.
 2. Observez la peau : ses ombres ont viré vers le vert-bleu.
-3. Qualifiez la peau (ou masquez le visage), et dans ce masque ramenez la teinte vers la zone des tons chair.
+3. Dans Resolve, qualifiez la peau (ou masquez le visage) et, dans ce masque, ramenez la teinte vers la zone des tons chair. Le labo n’a pas de masque : utilisez l’onglet **TSL** (bandes orange et rouge) pour le même but.
 4. Comparez le look avec et sans protection de la peau.
 :::
 

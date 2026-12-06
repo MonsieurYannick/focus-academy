@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Brush, Columns2, Download, Eraser, Layers, RotateCcw, Upload } from 'lucide-react'
+import { Brush, Columns2, Download, Eraser, Layers, Maximize2, RotateCcw, Upload } from 'lucide-react'
 import { Segmented, Slider, Toggle, num } from '../studio/ui/controls'
 import { PORTRAITS, portraitUrl } from './portraits'
 import { applyExposure, blurPlane, clonePlane, compose, fromImageData, healSpot, helperView, highPassView, mix, paintDodgeBurn, separate, toImageData, type Plane } from './retouch'
 
 type Tool = 'frequences' | 'correcteur' | 'dodge-burn' | 'comparer'
 type FrequencyView = 'resultat' | 'basse' | 'haute' | 'flou'
+
+/** Portrait déjà retouché par un professionnel : référence d'observation, sans « avant ». */
+const REFERENCE_ID = 'peau-foncee-beaute'
 
 const TOOLS: { id: Tool; label: string; hint: string }[] = [
   { id: 'frequences', label: 'Fréquences', hint: 'Séparez la couleur et les tons (basse fréquence) de la texture (haute fréquence), puis lissez les tons sans toucher aux pores.' },
@@ -57,6 +60,8 @@ export function RetouchLab() {
   const layer = useRef<Float32Array | null>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const painting = useRef(false)
+  // Le dodge & burn a-t-il été peint depuis le chargement du portrait ?
+  const [painted, setPainted] = useState(false)
 
   // Chargement du portrait (ou de la photo de l'élève, qui reste dans le navigateur).
   useEffect(() => {
@@ -67,6 +72,7 @@ export function RetouchLab() {
       setOriginal(plane)
       layer.current = new Float32Array(plane.r.length)
       setHeals([])
+      setPainted(false)
       setLayerVersion((value) => value + 1)
       setLoading(false)
     }).catch(() => setLoading(false))
@@ -142,6 +148,7 @@ export function RetouchLab() {
     const point = toImage(event)
     const signed = (event.altKey ? (mode === 'dodge' ? -1 : 1) : (mode === 'dodge' ? 1 : -1)) * flow
     paintDodgeBurn(layer.current, original.width, original.height, point.x, point.y, brush * point.ratio, signed)
+    setPainted(true)
     setLayerVersion((value) => value + 1)
   }
 
@@ -167,7 +174,7 @@ export function RetouchLab() {
   const onPointerUp = () => { painting.current = false }
 
   const resetAll = () => {
-    setSmooth(0); setTexture(1); setHeals([])
+    setSmooth(0); setTexture(1); setHeals([]); setPainted(false)
     if (layer.current) layer.current.fill(0)
     setLayerVersion((value) => value + 1)
   }
@@ -191,6 +198,8 @@ export function RetouchLab() {
 
   const current = TOOLS.find((item) => item.id === tool)!
   const credit = PORTRAITS.find((item) => item.id === portrait)
+  // Une retouche a-t-elle été faite ? Sinon, l'avant / après montre deux images identiques.
+  const edited = smooth > 0 || heals.length > 0 || Math.abs(texture - 1) > 0.01 || painted
 
   return <div className="mx-auto max-w-7xl px-5 py-8">
     <div className="flex flex-wrap items-end justify-between gap-4">
@@ -229,6 +238,8 @@ export function RetouchLab() {
               <img src={portraitUrl(item.id)} alt={item.label} className="aspect-[3/4] w-full object-cover" loading="lazy" />
             </button>)}
           </div>
+          {!uploaded && <a href={portraitUrl(portrait)} target="_blank" rel="noreferrer" className="mt-2 flex h-9 items-center justify-center gap-2 rounded-lg border border-line text-[12px] font-medium text-soft hover:border-accent hover:text-ink"><Maximize2 size={13} /> Ouvrir en grand pour zoomer</a>}
+          {!uploaded && portrait === REFERENCE_ID && <p className="mt-2 rounded-lg bg-well px-2.5 py-2 text-[11px] leading-relaxed text-soft">Cette photo a déjà été retouchée par un professionnel : il n’existe pas d’« avant ». Elle sert à <b className="text-ink">observer</b> une retouche haut de gamme, en l’ouvrant en grand et en zoomant sur la peau, les yeux, les lumières.</p>}
           {!uploaded && credit && <p className="mt-2 text-[11px] text-mute">Photo : <a href={credit.source} target="_blank" rel="noreferrer" className="underline">{credit.author}</a> (Unsplash)</p>}
           {uploaded && <p className="mt-2 text-[11px] text-mute">Votre photo reste sur cet appareil : elle n’est envoyée nulle part.</p>}
         </div>
@@ -259,7 +270,8 @@ export function RetouchLab() {
           <label className="flex items-center justify-between gap-3 text-[13px] text-soft"><span className="flex items-center gap-2"><Layers size={14} /> Vue d’aide (N&B contrasté)</span><Toggle label="Vue d’aide" checked={helper} onChange={setHelper} /></label>
         </>}
 
-        {tool === 'comparer' && <Slider label="Séparation avant / après" value={split} min={0} max={1} step={0.01} format={(value) => `${Math.round(value * 100)} %`} onChange={setSplit} hint="À gauche l’original, à droite la retouche." />}
+        {tool === 'comparer' && <Slider label="Séparation avant / après" value={split} min={0} max={1} step={0.01} format={(value) => `${Math.round(value * 100)} %`} onChange={setSplit} hint="À gauche l’original, à droite votre retouche." />}
+        {tool === 'comparer' && !edited && <p className="rounded-xl border border-accent/40 bg-accent/[0.08] px-3 py-2.5 text-[12px] leading-relaxed text-soft"><b className="text-ink">Les deux côtés sont identiques :</b> vous n’avez encore rien retouché dans le labo. L’avant / après compare l’original avec <b className="text-ink">votre</b> retouche (fréquences, correcteur, dodge & burn). Faites d’abord une retouche, puis revenez ici.</p>}
 
         <div className="rounded-xl bg-well px-3 py-2.5 text-[12px] leading-relaxed text-mute"><Columns2 size={13} className="mr-1 inline" /> Les réglages se cumulent : fréquences, corrections et dodge & burn forment une seule retouche, que vous comparez puis exportez.</div>
       </aside>

@@ -36,7 +36,7 @@ Le contraste entre le blanc de l’œil et une peau foncée est naturellement fo
 - **Cheveux crépus, tresses, locks** : leur contour est une texture en soi. On nettoie seulement ce qui gêne la lecture (une mèche qui traverse l’œil, un cheveu isolé qui part très loin), on ne « lisse » jamais le volume d’une coiffure naturelle.
 - **Reflets dans les cheveux** : un D&B macro très léger peut renforcer la brillance existante d’une chevelure foncée ; il ne doit pas en créer une nouvelle.
 
-::labo{outil="correcteur" portrait="homme-peau-foncee-sourire"}
+::labo{outil="correcteur" portrait="homme-peau-foncee-sourire" consigne="Entraînez-vous sur les petits défauts : cheveu isolé sur la peau, petite tache près des yeux. Les yeux et les dents se travaillent dans votre logiciel."}
 
 :::retenir
 - Yeux : **nettoyer, éclaircir un peu, garder les ombres du globe**, reflets cohérents dans les deux yeux.

@@ -51,6 +51,8 @@ Une consigne contraignante (une seule focale, une seule source) supprime les dé
 Le studio 3D est votre vitesse lente idéale : vous pouvez déplacer une lumière de 10 cm et voir immédiatement ce qui change, sans modèle qui s’impatiente ni batterie qui se vide. Commencez par la mission ci-dessous, même si vous pensez déjà savoir exposer : elle vous apprend à lire la barre de mesure du studio, utilisée dans tout le parcours.
 :::
 
+Le posemètre est expliqué en détail au module 2 ; la mission vous guide pas à pas et vérifie chaque étape.
+
 ::mission{id="meter-basics"}
 
 ## Le carnet de prise de vue

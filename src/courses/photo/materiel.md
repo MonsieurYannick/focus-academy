@@ -84,7 +84,7 @@ Organisation simple qui tient dans le temps :
 
 - [ ] Listez votre matériel actuel et classez-le dans le tableau des budgets.
 - [ ] Pour chaque pièce, notez son point faible (ex. « zoom de kit : f/5,6 à 55 mm »).
-- [ ] Cherchez dans le mode d’emploi de votre boîtier : vitesse de synchro, plage de température de fonctionnement, taille du capteur. Notez la page.
+- [ ] Cherchez dans le mode d’emploi de votre boîtier : vitesse de synchro (expliquée au module 2), plage de température de fonctionnement, taille du capteur. Notez la page.
 - [ ] Dans le studio 3D, testez la même photo avec votre boîtier puis un boîtier supérieur : qu’est-ce qui change vraiment ?
 - [ ] Écrivez vos trois prochains achats, dans l’ordre, en justifiant chacun par un usage.
 - [ ] Mettez en place la règle 3-2-1 pour vos photos actuelles et le rangement au sec de votre matériel.
